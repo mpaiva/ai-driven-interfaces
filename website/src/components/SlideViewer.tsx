@@ -1365,27 +1365,32 @@ function SlideIllustration({ order }: { order: number }) {
 
         <text x="365" y="24" text-anchor="middle" fill={F.accent} font-size="9" font-family="var(--font-sans)" font-weight="600">New</text>
         <rect x="266" y="34" width="198" height="260" rx="6" fill="none" stroke={F.accent} stroke-width="1.5" />
-        {/* Audit log entries */}
-        <text x="365" y="56" text-anchor="middle" fill={F.accent} font-size="8" font-family="var(--font-sans)" font-weight="600">Activity Log</text>
+
+        {/* Audit log panel */}
+        <text x="365" y="52" text-anchor="middle" fill={F.accent} font-size="8" font-family="var(--font-sans)" font-weight="600">AI Activity Log</text>
+        <line x1="278" y1="58" x2="452" y2="58" stroke={F.accent} stroke-width="0.5" opacity="0.3" />
+
+        {/* Log entries with undo buttons */}
         {[
-          ['Status → Interviewing', '2m ago'],
-          ['Added note', '5m ago'],
-          ['Created record', '1h ago'],
-        ].map(([action, time], i) => (
+          ['Status → Interviewing', 'Maria Pereira', '2m ago'],
+          ['Added interview note', 'Maria Pereira', '5m ago'],
+          ['Created requisition', 'Sr. Engineer', '1h ago'],
+          ['Archived candidate', 'James Chen', '2h ago'],
+        ].map(([action, subject, time], i) => (
           <g key={i}>
-            <rect x="278" y={66 + i * 40} width="174" height="32" rx="4" fill={F.bg} stroke={F.accent} stroke-width={i === 0 ? 1.2 : 0.8} opacity={i === 0 ? 1 : 0.6} />
-            <text x="290" y={80 + i * 40} fill={F.accent} font-size="7" font-family="var(--font-sans)">{action}</text>
-            <text x="290" y={92 + i * 40} fill={F.accent} font-size="5" font-family="var(--font-sans)" opacity="0.5">{time}</text>
-            <rect x="416" y={72 + i * 40} width="28" height="14" rx="3" fill={F.accent} opacity="0.15" stroke={F.accent} stroke-width="0.6" />
-            <text x="430" y={82 + i * 40} text-anchor="middle" fill={F.accent} font-size="5" font-family="var(--font-sans)">Undo</text>
+            <rect x="278" y={66 + i * 42} width="174" height="34" rx="4" fill={F.bg} stroke={F.accent} stroke-width={i === 0 ? 1.2 : 0.6} opacity={i === 0 ? 1 : 0.5} />
+            <text x="288" y={80 + i * 42} fill={i === 0 ? F.text : F.muted} font-size="7" font-family="var(--font-sans)" font-weight="500">{action}</text>
+            <text x="288" y={92 + i * 42} fill={F.muted} font-size="5.5" font-family="var(--font-sans)">{subject} · {time}</text>
+            <rect x="418" y={72 + i * 42} width="28" height="16" rx="3" fill={F.accent} opacity={i === 0 ? 0.2 : 0.1} stroke={F.accent} stroke-width="0.6" />
+            <text x="432" y={83 + i * 42} text-anchor="middle" fill={F.accent} font-size="5.5" font-family="var(--font-sans)">Undo</text>
           </g>
         ))}
-        <text x="365" y="260" text-anchor="middle" fill={F.accent} font-size="7" font-family="var(--font-sans)">Selective, timestamped undo</text>
-        {/* Prompt bar */}
-        <rect x="276" y="264" width="178" height="20" rx="4" fill="none" stroke={F.accent} stroke-width="0.8" opacity="0.5" />
-        <text x="290" y="278" fill={F.accent} font-size="6" font-family="var(--font-sans)" opacity="0.4">Ask anything...</text>
-        <circle cx="448" cy="274" r="6" fill={F.accent} opacity="0.4" />
-        <path d="M448 278 L448 271 M446 273 L448 270 L450 273" stroke="white" stroke-width="1" stroke-linecap="round" fill="none" />
+
+        {/* Prompt bar at bottom */}
+        <rect x="276" y="260" width="178" height="22" rx="4" fill="none" stroke={F.accent} stroke-width="1" />
+        <text x="290" y="275" fill={F.accent} font-size="7" font-family="var(--font-sans)" opacity="0.5">Ask anything...</text>
+        <circle cx="448" cy="271" r="7" fill={F.accent} />
+        <path d="M448 275 L448 268 M445 270 L448 267 L451 270" stroke="white" stroke-width="1.2" stroke-linecap="round" fill="none" />
       </svg>
     ),
     30: () => (
