@@ -152,15 +152,34 @@ function SlideIllustration({ order }: { order: number }) {
       </svg>
     ),
     2: () => (
-      // Blank slate: the actual UI with empty canvas
-      <svg viewBox="0 0 400 300" class="w-full" aria-hidden="true">
-        <AppFrame h={300}>
-          {/* Empty canvas */}
-          <text x="200" y="130" text-anchor="middle" fill={F.border} font-size="18" font-family="var(--font-sans)" font-weight="300">The interface has no opinion</text>
-          <text x="200" y="150" text-anchor="middle" fill={F.border} font-size="18" font-family="var(--font-sans)" font-weight="300">until you speak.</text>
-          <PromptBar y={242} />
-          <BottomBar y={272} />
-        </AppFrame>
+      // Blank slate: empty canvas, same frame as slide 0
+      <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
+        <rect x="16" y="6" width="448" height="368" rx="10" fill="none" stroke={F.border} stroke-width="1.5" />
+
+        {/* Empty canvas — message centered */}
+        <text x="240" y="175" text-anchor="middle" fill={F.border} font-size="18" font-family="var(--font-sans)" font-weight="300">The interface has no opinion</text>
+        <text x="240" y="200" text-anchor="middle" fill={F.border} font-size="18" font-family="var(--font-sans)" font-weight="300">until you speak.</text>
+
+        {/* Prompt bar */}
+        <line x1="16" y1="306" x2="464" y2="306" stroke={F.border} stroke-width="1" />
+        <rect x="32" y="316" width="20" height="20" rx="4" fill="none" stroke={F.border} stroke-width="1.2" />
+        <line x1="37" y1="323" x2="47" y2="323" stroke={F.border} stroke-width="1" />
+        <line x1="37" y1="328" x2="47" y2="328" stroke={F.border} stroke-width="1" />
+        <text x="64" y="330" fill={F.muted} font-size="9" font-family="var(--font-sans)">Ask anything... (/ for commands, ↑↓ for history)</text>
+        <circle cx="448" cy="326" r="12" fill={F.accent} />
+        <path d="M448 331 L448 322 M444 325 L448 321 L452 325" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+
+        {/* Bottom bar */}
+        <line x1="16" y1="346" x2="464" y2="346" stroke={F.border} stroke-width="1" />
+        <circle cx="36" cy="360" r="10" fill={F.accent} />
+        <text x="36" y="364" text-anchor="middle" fill="white" font-size="8" font-family="var(--font-sans)" font-weight="700">AI</text>
+        <text x="54" y="364" fill={F.text} font-size="10" font-family="var(--font-sans)" font-weight="600">Recruiting</text>
+        <text x="114" y="364" fill={F.muted} font-size="8" font-family="var(--font-sans)">&#8964;</text>
+        {[0,1,2,3,4].map(i => (
+          <circle key={i} cx={240 + (i - 2) * 32} cy={360} r="9" fill="none" stroke={F.border} stroke-width="1.2" />
+        ))}
+        <circle cx="448" cy="360" r="10" fill={F.bg} stroke={F.border} stroke-width="1.2" />
+        <text x="448" y="364" text-anchor="middle" fill={F.muted} font-size="8" font-family="var(--font-sans)" font-weight="600">MP</text>
       </svg>
     ),
     3: () => (
