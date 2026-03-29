@@ -22,7 +22,7 @@ function SlideIllustration({ order }: { order: number }) {
   const illustrations: Record<number, () => preact.JSX.Element> = {
     0: () => (
       // Cover: simple centered prompt bar
-      <svg viewBox="0 0 400 240" class="w-full h-full" aria-hidden="true">
+      <svg viewBox="0 0 400 240" class="w-full" aria-hidden="true">
         <rect x="80" y="100" width="240" height="36" rx="18" fill="none" stroke={shared.accent} stroke-width="2" />
         <text x="200" y="122" text-anchor="middle" fill={shared.muted} font-size="12" font-family="var(--font-sans)">What do you need?</text>
         <circle cx="300" cy="118" r="10" fill={shared.accent} />
@@ -31,7 +31,7 @@ function SlideIllustration({ order }: { order: number }) {
     ),
     1: () => (
       // Traditional layout: banner, nav, main, footer
-      <svg viewBox="0 0 400 240" aria-hidden="true">
+      <svg viewBox="0 0 400 240" class="w-full" aria-hidden="true">
         <rect x="40" y="16" width="320" height="208" rx="4" fill="none" stroke={shared.border} stroke-width="1.5" />
         <rect x="40" y="16" width="320" height="32" rx="4" fill={shared.bg} stroke={shared.border} stroke-width="1" />
         <text x="56" y="37" fill={shared.muted} font-size="10" font-family="var(--font-sans)">Logo</text>
@@ -46,7 +46,7 @@ function SlideIllustration({ order }: { order: number }) {
     ),
     2: () => (
       // Blank slate: just a prompt
-      <svg viewBox="0 0 400 240" aria-hidden="true">
+      <svg viewBox="0 0 400 240" class="w-full" aria-hidden="true">
         <rect x="40" y="16" width="320" height="208" rx="4" fill="none" stroke={shared.border} stroke-width="1.5" />
         <rect x="80" y="180" width="240" height="32" rx="16" fill="none" stroke={shared.accent} stroke-width="2" />
         <circle cx="296" cy="196" r="10" fill={shared.accent} />
@@ -57,7 +57,7 @@ function SlideIllustration({ order }: { order: number }) {
     ),
     3: () => (
       // Prompt as entry point with conversation starters
-      <svg viewBox="0 0 400 240" aria-hidden="true">
+      <svg viewBox="0 0 400 240" class="w-full" aria-hidden="true">
         <rect x="80" y="180" width="240" height="32" rx="16" fill="none" stroke={shared.accent} stroke-width="2" />
         <text x="200" y="200" text-anchor="middle" fill={shared.muted} font-size="10" font-family="var(--font-sans)">Type your intent...</text>
         {[0,1,2].map(i => (
@@ -71,7 +71,7 @@ function SlideIllustration({ order }: { order: number }) {
     ),
     4: () => (
       // Content flows upward
-      <svg viewBox="0 0 400 240" aria-hidden="true">
+      <svg viewBox="0 0 400 240" class="w-full" aria-hidden="true">
         <rect x="80" y="200" width="240" height="28" rx="14" fill="none" stroke={shared.accent} stroke-width="2" />
         <text x="200" y="218" text-anchor="middle" fill={shared.muted} font-size="10" font-family="var(--font-sans)">Prompt input</text>
         {[0,1,2].map(i => (
@@ -87,7 +87,7 @@ function SlideIllustration({ order }: { order: number }) {
     ),
     5: () => (
       // Bottom bar as control center
-      <svg viewBox="0 0 400 240" aria-hidden="true">
+      <svg viewBox="0 0 400 240" class="w-full" aria-hidden="true">
         <rect x="40" y="16" width="320" height="208" rx="4" fill="none" stroke={shared.border} stroke-width="1.5" />
         <rect x="40" y="188" width="320" height="36" rx="4" fill={shared.bg} stroke={shared.accent} stroke-width="2" />
         {['Reqs', 'Pipeline', 'Reports', 'Settings'].map((label, i) => (
@@ -104,7 +104,7 @@ function SlideIllustration({ order }: { order: number }) {
     ),
     6: () => (
       // Three-column canvas
-      <svg viewBox="0 0 400 240" aria-hidden="true">
+      <svg viewBox="0 0 400 240" class="w-full" aria-hidden="true">
         <rect x="40" y="16" width="80" height="176" rx="4" fill={shared.bg} stroke={shared.border} stroke-width="1.5" />
         <text x="80" y="108" text-anchor="middle" fill={shared.muted} font-size="9" font-family="var(--font-sans)">TOC &amp;</text>
         <text x="80" y="120" text-anchor="middle" fill={shared.muted} font-size="9" font-family="var(--font-sans)">Pins</text>
@@ -119,7 +119,7 @@ function SlideIllustration({ order }: { order: number }) {
     ),
     7: () => (
       // Generative UI: AI composes a card
-      <svg viewBox="0 0 400 240" aria-hidden="true">
+      <svg viewBox="0 0 400 240" class="w-full" aria-hidden="true">
         <rect x="120" y="30" width="160" height="120" rx="8" fill="none" stroke={shared.accent} stroke-width="2" />
         <circle cx="160" cy="65" r="16" fill={shared.bg} stroke={shared.border} stroke-width="1.5" />
         <text x="160" y="69" text-anchor="middle" fill={shared.muted} font-size="10">MP</text>
@@ -138,7 +138,7 @@ function SlideIllustration({ order }: { order: number }) {
     ),
     8: () => (
       // Pin to canvas
-      <svg viewBox="0 0 400 240" aria-hidden="true">
+      <svg viewBox="0 0 400 240" class="w-full" aria-hidden="true">
         <rect x="140" y="40" width="120" height="60" rx="4" fill="none" stroke={shared.border} stroke-width="1.5" />
         <text x="200" y="74" text-anchor="middle" fill={shared.muted} font-size="9" font-family="var(--font-sans)">Candidate card</text>
         <path d="M248" y="56" fill={shared.accent} />
@@ -152,7 +152,7 @@ function SlideIllustration({ order }: { order: number }) {
     ),
     9: () => (
       // Skip links evolved
-      <svg viewBox="0 0 400 240" aria-hidden="true">
+      <svg viewBox="0 0 400 240" class="w-full" aria-hidden="true">
         <g opacity="0.4">
           <rect x="40" y="20" width="140" height="200" rx="4" fill="none" stroke={shared.border} stroke-width="1.5" />
           <rect x="40" y="20" width="140" height="30" rx="4" fill={shared.bg} stroke={shared.border} />
@@ -173,14 +173,14 @@ function SlideIllustration({ order }: { order: number }) {
 
   // Default illustration for slides without a custom one
   const defaultIllustration = () => (
-    <svg viewBox="0 0 400 240" class="w-full h-full" aria-hidden="true">
+    <svg viewBox="0 0 400 240" class="w-full" aria-hidden="true">
       <rect x="100" y="60" width="200" height="120" rx="8" fill="none" stroke={shared.border} stroke-width="1.5" stroke-dasharray="6 3" />
       <text x="200" y="125" text-anchor="middle" fill={shared.muted} font-size="11" font-family="var(--font-sans)">Slide {order}</text>
     </svg>
   );
 
   const render = illustrations[order] || defaultIllustration;
-  return <div class="w-full max-w-[400px] mx-auto">{render()}</div>;
+  return <div class="w-full mx-auto">{render()}</div>;
 }
 
 export default function SlideViewer({ slides }: Props) {
