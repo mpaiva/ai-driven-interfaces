@@ -79,7 +79,7 @@ const slides = [
   { file: '12e-pattern-09.md', slug: 'pattern-loading-skeleton', title: 'Pattern: Loading Skeleton', order: 30 },
   { file: '12e-pattern-10.md', slug: 'pattern-prompt-suggestion', title: 'Pattern: Prompt Suggestion', order: 31 },
   { file: '12e-pattern-11.md', slug: 'pattern-follow-up-chips', title: 'Pattern: Follow-Up Chips', order: 32 },
-  { file: '12e-pattern-12.md', slug: 'pattern-trust-signals', title: 'Trust Signals: Confidence & Warnings', order: 33 },
+  { file: '12e-pattern-12.md', slug: 'pattern-trust-signals', title: 'Confidence & Hallucination Signals', order: 33 },
   { file: '12e-pattern-13.md', slug: 'pattern-source-attribution', title: 'Pattern: Source Attribution', order: 34 },
   { file: '12e-pattern-14.md', slug: 'pattern-sensitive-action', title: 'Pattern: Sensitive Action Confirmation', order: 35 },
   { file: '12e-pattern-16.md', slug: 'pattern-voice-input', title: 'Pattern: Voice Input', order: 36 },

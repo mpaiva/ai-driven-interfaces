@@ -1,4 +1,4 @@
-# Trust Signals: Confidence & Warnings
+# Confidence & Hallucination Signals
 
 > Patterns 12 + 15 · AI-Native + Trust & Safety
 

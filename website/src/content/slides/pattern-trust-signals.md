@@ -1,10 +1,10 @@
 ---
-title: "Trust Signals: Confidence & Warnings"
+title: "Confidence & Hallucination Signals"
 order: 33
 slug: "pattern-trust-signals"
 type: "slide"
 ---
-# Trust Signals: Confidence & Warnings
+# Confidence & Hallucination Signals
 
 > Patterns 12 + 15 · AI-Native + Trust & Safety
 
