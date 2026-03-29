@@ -71,58 +71,58 @@ function SlideIllustration({ order }: { order: number }) {
 
   const illustrations: Record<number, () => preact.JSX.Element> = {
     0: () => (
-      // Cover: the actual blank slate — generous whitespace, centered content, accurate bars
-      <svg viewBox="0 0 480 360" class="w-full" aria-hidden="true">
+      // Cover: the actual blank slate — matches prototype proportions
+      <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
         {/* App frame */}
-        <rect x="20" y="8" width="440" height="344" rx="8" fill="none" stroke={F.border} stroke-width="1.5" />
+        <rect x="16" y="6" width="448" height="368" rx="10" fill="none" stroke={F.border} stroke-width="1.5" />
 
-        {/* === Large empty canvas above === */}
+        {/* === Canvas area (large empty space + centered content) === */}
 
-        {/* Centered blank slate content */}
-        <text x="240" y="168" text-anchor="middle" fill={F.text} font-size="15" font-family="var(--font-sans)" font-weight="700">What do you need today?</text>
-        <text x="240" y="190" text-anchor="middle" fill={F.muted} font-size="10" font-family="var(--font-sans)">Ask anything or start with one of these</text>
+        {/* Centered blank slate */}
+        <text x="240" y="175" text-anchor="middle" fill={F.text} font-size="16" font-family="var(--font-sans)" font-weight="700">What do you need today?</text>
+        <text x="240" y="198" text-anchor="middle" fill={F.muted} font-size="10" font-family="var(--font-sans)">Ask anything or start with one of these</text>
 
-        {/* Conversation starters — 2x2 grid, wider chips */}
+        {/* Conversation starters — 2x2 grid, tighter horizontal gap */}
         {[['Open requisitions', 'Find candidates'], ['Hiring pipeline', 'Candidate profile']].map((row, ri) =>
           row.map((label, ci) => {
-            const cx = 142 + ci * 116;
-            const cy = 210 + ri * 36;
+            const cx = 155 + ci * 104;
+            const cy = 218 + ri * 36;
             return (
               <g key={`${ri}-${ci}`}>
-                <rect x={cx} y={cy} width={108} height={28} rx="14" fill="none" stroke={F.border} stroke-width="1.2" />
-                <text x={cx + 54} y={cy + 18} text-anchor="middle" fill={F.text} font-size="9" font-family="var(--font-sans)">{label}</text>
+                <rect x={cx} y={cy} width={98} height={28} rx="14" fill="none" stroke={F.border} stroke-width="1.2" />
+                <text x={cx + 49} y={cy + 18} text-anchor="middle" fill={F.text} font-size="9" font-family="var(--font-sans)">{label}</text>
               </g>
             );
           })
         )}
 
-        {/* === Prompt bar === */}
-        <line x1="20" y1="296" x2="460" y2="296" stroke={F.border} stroke-width="0.5" />
+        {/* === Prompt bar — separated by top border === */}
+        <line x1="16" y1="306" x2="464" y2="306" stroke={F.border} stroke-width="1" />
         {/* List icon */}
-        <rect x="34" y="306" width="18" height="18" rx="3" fill="none" stroke={F.border} stroke-width="1.2" />
-        <line x1="38" y1="312" x2="48" y2="312" stroke={F.border} stroke-width="1" />
-        <line x1="38" y1="317" x2="48" y2="317" stroke={F.border} stroke-width="1" />
-        {/* Input field */}
-        <text x="62" y="320" fill={F.muted} font-size="9" font-family="var(--font-sans)">Ask anything... (/ for commands, ↑↓ for history)</text>
+        <rect x="32" y="316" width="20" height="20" rx="4" fill="none" stroke={F.border} stroke-width="1.2" />
+        <line x1="37" y1="323" x2="47" y2="323" stroke={F.border} stroke-width="1" />
+        <line x1="37" y1="328" x2="47" y2="328" stroke={F.border} stroke-width="1" />
+        {/* Placeholder text */}
+        <text x="64" y="330" fill={F.muted} font-size="9" font-family="var(--font-sans)">Ask anything... (/ for commands, ↑↓ for history)</text>
         {/* Send button */}
-        <circle cx="444" cy="315" r="11" fill={F.accent} />
-        <path d="M441 311 L444 319 M444 311 L444 319 M447 311 L444 319" stroke="white" stroke-width="0" />
-        <path d="M440 315 L448 315 M444 311 L444 319" stroke="white" stroke-width="2" stroke-linecap="round" />
+        <circle cx="448" cy="326" r="12" fill={F.accent} />
+        <path d="M444 326 L452 326 M448 322 L448 330" stroke="white" stroke-width="2" stroke-linecap="round" />
 
-        {/* === Bottom bar === */}
-        <line x1="20" y1="330" x2="460" y2="330" stroke={F.border} stroke-width="0.5" />
+        {/* === Bottom bar — separated by top border === */}
+        <line x1="16" y1="346" x2="464" y2="346" stroke={F.border} stroke-width="1" />
         {/* AI badge */}
-        <circle cx="38" cy="343" r="10" fill={F.accent} />
-        <text x="38" y="347" text-anchor="middle" fill="white" font-size="7" font-family="var(--font-sans)" font-weight="700">AI</text>
+        <circle cx="36" cy="360" r="10" fill={F.accent} />
+        <text x="36" y="364" text-anchor="middle" fill="white" font-size="8" font-family="var(--font-sans)" font-weight="700">AI</text>
         {/* Module name */}
-        <text x="56" y="347" fill={F.text} font-size="10" font-family="var(--font-sans)" font-weight="600">Recruiting</text>
-        {/* Nav icons */}
+        <text x="54" y="364" fill={F.text} font-size="10" font-family="var(--font-sans)" font-weight="600">Recruiting</text>
+        <text x="114" y="364" fill={F.muted} font-size="8" font-family="var(--font-sans)">&#8964;</text>
+        {/* Nav icons — centered cluster */}
         {[0,1,2,3,4].map(i => (
-          <circle key={i} cx={260 + i * 30} cy={343} r="8" fill="none" stroke={F.border} stroke-width="1.2" />
+          <circle key={i} cx={240 + (i - 2) * 32} cy={360} r="9" fill="none" stroke={F.border} stroke-width="1.2" />
         ))}
         {/* User avatar */}
-        <circle cx="444" cy="343" r="10" fill={F.bg} stroke={F.border} stroke-width="1.2" />
-        <text x="444" y="347" text-anchor="middle" fill={F.muted} font-size="7" font-family="var(--font-sans)" font-weight="600">MP</text>
+        <circle cx="448" cy="360" r="10" fill={F.bg} stroke={F.border} stroke-width="1.2" />
+        <text x="448" y="364" text-anchor="middle" fill={F.muted} font-size="8" font-family="var(--font-sans)" font-weight="600">MP</text>
       </svg>
     ),
     1: () => (
