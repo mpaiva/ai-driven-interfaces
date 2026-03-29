@@ -1450,23 +1450,26 @@ function SlideIllustration({ order }: { order: number }) {
 
         <text x="365" y="24" text-anchor="middle" fill={F.accent} font-size="9" font-family="var(--font-sans)" font-weight="600">New</text>
         <rect x="266" y="34" width="198" height="260" rx="6" fill="none" stroke={F.accent} stroke-width="1.5" />
-        {/* Prompt bar */}
-        <rect x="276" y="60" width="178" height="24" rx="12" fill="none" stroke={F.accent} stroke-width="1" />
-        <text x="292" y="76" fill={F.accent} font-size="7" font-family="var(--font-sans)">show me...</text>
-        {/* AI-powered dropdown */}
-        <rect x="276" y="86" width="178" height="110" rx="4" fill={F.bg} stroke={F.accent} stroke-width="1.2" />
+
+        {/* AI-powered suggestion dropdown — above the prompt */}
+        <rect x="276" y="136" width="178" height="110" rx="4" fill={F.bg} stroke={F.accent} stroke-width="1.2" />
         {[
           ['show me open roles in eng', 'tool: requisitions'],
           ['show me top candidates', 'tool: candidates'],
           ['show me pipeline summary', 'tool: analytics'],
         ].map(([label, tool], i) => (
           <g key={i}>
-            <text x="290" y={106 + i * 32} fill={F.accent} font-size="7" font-family="var(--font-sans)">{label}</text>
-            <rect x="290" y={110 + i * 32} width="60" height="12" rx="6" fill={F.accent} opacity="0.1" />
-            <text x="320" y={120 + i * 32} text-anchor="middle" fill={F.accent} font-size="5" font-family="var(--font-mono)">{tool}</text>
+            <text x="290" y={158 + i * 32} fill={F.accent} font-size="7" font-family="var(--font-sans)">{label}</text>
+            <rect x="290" y={162 + i * 32} width="60" height="12" rx="6" fill={F.accent} opacity="0.1" />
+            <text x="320" y={172 + i * 32} text-anchor="middle" fill={F.accent} font-size="5" font-family="var(--font-mono)">{tool}</text>
           </g>
         ))}
-        <text x="365" y="230" text-anchor="middle" fill={F.accent} font-size="7" font-family="var(--font-sans)">Context-aware + tool-grounded</text>
+
+        {/* Prompt bar at bottom */}
+        <rect x="276" y="260" width="178" height="22" rx="4" fill="none" stroke={F.accent} stroke-width="1" />
+        <text x="290" y="275" fill={F.accent} font-size="7" font-family="var(--font-sans)">show me...</text>
+        <circle cx="448" cy="271" r="7" fill={F.accent} />
+        <path d="M448 275 L448 268 M445 270 L448 267 L451 270" stroke="white" stroke-width="1.2" stroke-linecap="round" fill="none" />
       </svg>
     ),
     32: () => (
