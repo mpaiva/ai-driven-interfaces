@@ -955,6 +955,8 @@ export default function SlideViewer({ slides }: Props) {
 
   const slide = slides[current];
   const total = slides.length;
+  const dividerOrders = new Set([1, 5, 11, 15]);
+  const isDivider = dividerOrders.has(slide.order);
 
   const prev = useCallback(() => setCurrent(i => Math.max(0, i - 1)), []);
   const next = useCallback(() => setCurrent(i => Math.min(total - 1, i + 1)), [total]);
@@ -1082,27 +1084,46 @@ export default function SlideViewer({ slides }: Props) {
       aria-roledescription="slide viewer"
       aria-label={`Slide ${current + 1} of ${total}: ${slide.title}`}
     >
-      {/* Slide content: illustration left, text right (stacks on mobile) */}
-      <div class={`${isFullscreen ? 'flex-1 flex items-center justify-center p-6 md:p-12' : 'p-4 md:p-8'}`}>
-        <div class={`flex flex-col md:flex-row gap-6 md:gap-8 items-start ${isFullscreen ? 'max-w-6xl w-full' : 'w-full'}`}>
-          {/* Illustration (left) */}
-          <div class={`w-full md:w-1/2 shrink-0 ${isFullscreen ? 'md:w-[55%]' : ''}`}>
-            <div class="aspect-video">
-              <SlideIllustration order={slide.order} />
-            </div>
-          </div>
-
-          {/* Text content (right) */}
-          <div class="w-full md:w-1/2 flex flex-col justify-center">
-            <h2 class={`font-bold text-[var(--color-primary)] mb-3 ${isFullscreen ? 'text-2xl md:text-4xl' : 'text-lg md:text-xl'}`}>
+      {/* Slide content */}
+      {isDivider ? (
+        /* Section dividers: centered, full-width, no illustration */
+        <div class={`flex items-center justify-center ${isFullscreen ? 'flex-1 p-8 md:p-16' : 'py-16 md:py-24 px-6'}`}>
+          <div class="text-center max-w-xl">
+            <p class={`text-[var(--color-border)] font-light mb-4 ${isFullscreen ? 'text-7xl md:text-9xl' : 'text-5xl md:text-7xl'}`}>
+              {['', 'I', '', '', '', 'II', '', '', '', '', '', 'III', '', '', '', 'IV'][slide.order] || ''}
+            </p>
+            <h2 class={`font-bold text-[var(--color-primary)] mb-3 ${isFullscreen ? 'text-3xl md:text-5xl' : 'text-2xl md:text-3xl'}`}>
               {slide.title}
             </h2>
-            <div class={`${isFullscreen ? 'text-base md:text-lg' : 'text-sm'}`}>
+            <div class="w-16 h-0.5 bg-[var(--color-accent)] mx-auto mb-4 rounded-full" />
+            <div class={`text-[var(--color-text-muted)] ${isFullscreen ? 'text-lg md:text-xl' : 'text-sm md:text-base'}`}>
               {renderContent(slide.content)}
             </div>
           </div>
         </div>
-      </div>
+      ) : (
+        /* Content slides: illustration left, text right (stacks on mobile) */
+        <div class={`${isFullscreen ? 'flex-1 flex items-center justify-center p-6 md:p-12' : 'p-4 md:p-8'}`}>
+          <div class={`flex flex-col md:flex-row gap-6 md:gap-8 items-start ${isFullscreen ? 'max-w-6xl w-full' : 'w-full'}`}>
+            {/* Illustration (left) */}
+            <div class={`w-full md:w-1/2 shrink-0 ${isFullscreen ? 'md:w-[55%]' : ''}`}>
+              <div class="aspect-video">
+                <SlideIllustration order={slide.order} />
+              </div>
+            </div>
+
+            {/* Text content (right) */}
+            <div class="w-full md:w-1/2 flex flex-col justify-center">
+              <h2 class={`font-bold text-[var(--color-primary)] mb-3 ${isFullscreen ? 'text-2xl md:text-4xl' : 'text-lg md:text-xl'}`}>
+                {slide.title}
+              </h2>
+              <div class={`${isFullscreen ? 'text-base md:text-lg' : 'text-sm'}`}>
+                {renderContent(slide.content)}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Controls */}
       <div class="flex items-center justify-between px-4 py-3 border-t border-[var(--color-border)] bg-[var(--color-surface-alt)]">
