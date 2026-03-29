@@ -1703,29 +1703,52 @@ function SlideIllustration({ order }: { order: number }) {
 
         <text x="365" y="24" text-anchor="middle" fill={F.accent} font-size="9" font-family="var(--font-sans)" font-weight="600">New</text>
         <rect x="266" y="34" width="198" height="260" rx="6" fill="none" stroke={F.accent} stroke-width="1.5" />
-        {/* Continuous audio session */}
-        <rect x="286" y="50" width="158" height="180" rx="8" fill={F.bg} stroke={F.accent} stroke-width="1.2" />
-        {/* Status: Listening */}
-        <circle cx="365" cy="72" r="6" fill={F.accent} opacity="0.6" />
-        <text x="365" y="90" text-anchor="middle" fill={F.accent} font-size="8" font-family="var(--font-sans)" font-weight="600">Listening...</text>
-        {/* Waveform */}
-        {[0,1,2,3,4,5,6,7].map(i => {
-          const h = [8,16,12,20,14,18,10,6][i];
-          return <rect key={i} x={310 + i * 14} y={108 - h/2} width="4" height={h} rx="2" fill={F.accent} opacity="0.5" />;
+
+        {/* Voice + Vision session panel */}
+        <rect x="278" y="44" width="174" height="200" rx="8" fill={F.bg} stroke={F.accent} stroke-width="1.2" />
+
+        {/* Camera feed / vision area */}
+        <rect x="288" y="52" width="154" height="56" rx="4" fill={F.accent} opacity="0.06" stroke={F.accent} stroke-width="0.6" />
+        <text x="365" y="74" text-anchor="middle" fill={F.accent} font-size="7" font-family="var(--font-sans)" opacity="0.5">Camera feed</text>
+        {/* Camera icon */}
+        <circle cx="432" cy="62" r="6" fill={F.accent} opacity="0.15" />
+        <circle cx="432" cy="62" r="3" fill="none" stroke={F.accent} stroke-width="0.8" />
+        <rect x="427" y="58" width="10" height="8" rx="1.5" fill="none" stroke={F.accent} stroke-width="0.6" />
+        {/* Live badge */}
+        <rect x="292" y="56" width="24" height="10" rx="5" fill="#dc2626" />
+        <text x="304" y="64" text-anchor="middle" fill="white" font-size="5" font-family="var(--font-sans)" font-weight="700">LIVE</text>
+
+        {/* Waveform below camera */}
+        {[0,1,2,3,4,5,6,7,8,9].map(i => {
+          const h = [6,14,10,18,12,16,8,20,10,6][i];
+          return <rect key={i} x={302 + i * 13} y={126 - h/2} width="3" height={h} rx="1.5" fill={F.accent} opacity="0.5" />;
         })}
-        {/* Transcript lines */}
-        <text x="298" y="136" fill={F.accent} font-size="6" font-family="var(--font-sans)" opacity="0.5">You: show me open roles</text>
-        <text x="298" y="150" fill={F.accent} font-size="6" font-family="var(--font-sans)" opacity="0.7">AI: Found 5 open roles...</text>
-        <text x="298" y="164" fill={F.accent} font-size="6" font-family="var(--font-sans)" opacity="0.5">You: which have the most...</text>
-        {/* Status toggle */}
-        <rect x="320" y="196" width="90" height="22" rx="11" fill={F.accent} opacity="0.15" stroke={F.accent} stroke-width="0.8" />
-        <text x="365" y="211" text-anchor="middle" fill={F.accent} font-size="7" font-family="var(--font-sans)">End session</text>
-        <text x="365" y="266" text-anchor="middle" fill={F.accent} font-size="7" font-family="var(--font-sans)">Continuous with transcript</text>
-        {/* Prompt bar */}
-        <rect x="276" y="264" width="178" height="20" rx="4" fill="none" stroke={F.accent} stroke-width="0.8" opacity="0.5" />
-        <text x="290" y="278" fill={F.accent} font-size="6" font-family="var(--font-sans)" opacity="0.4">Ask anything...</text>
-        <circle cx="448" cy="274" r="6" fill={F.accent} opacity="0.4" />
-        <path d="M448 278 L448 271 M446 273 L448 270 L450 273" stroke="white" stroke-width="1" stroke-linecap="round" fill="none" />
+
+        {/* Transcript */}
+        <text x="288" y="150" fill={F.muted} font-size="6" font-family="var(--font-sans)">You: what am I looking at?</text>
+        <text x="288" y="164" fill={F.accent} font-size="6" font-family="var(--font-sans)">AI: That's the pipeline dashboard...</text>
+        <text x="288" y="178" fill={F.muted} font-size="6" font-family="var(--font-sans)">You: show me the bottleneck</text>
+        <text x="288" y="192" fill={F.accent} font-size="6" font-family="var(--font-sans)">AI: Phone screen stage has 23 waiting...</text>
+
+        {/* Mode toggles at bottom of session */}
+        <rect x="292" y="214" width="36" height="16" rx="8" fill={F.accent} />
+        <text x="310" y="225" text-anchor="middle" fill="white" font-size="5.5" font-family="var(--font-sans)" font-weight="600">Voice</text>
+        <rect x="332" y="214" width="38" height="16" rx="8" fill={F.accent} />
+        <text x="351" y="225" text-anchor="middle" fill="white" font-size="5.5" font-family="var(--font-sans)" font-weight="600">Vision</text>
+        <rect x="374" y="214" width="64" height="16" rx="8" fill="none" stroke={F.accent} stroke-width="0.8" />
+        <text x="406" y="225" text-anchor="middle" fill={F.accent} font-size="5.5" font-family="var(--font-sans)">End session</text>
+
+        {/* Prompt bar at bottom */}
+        <rect x="276" y="260" width="178" height="22" rx="4" fill="none" stroke={F.accent} stroke-width="1" />
+        <text x="290" y="275" fill={F.accent} font-size="7" font-family="var(--font-sans)" opacity="0.5">Voice + Vision active</text>
+        {/* Mic icon */}
+        <circle cx="426" cy="271" r="6" fill={F.accent} />
+        <rect x="424.5" y="268" width="3" height="4" rx="1.5" fill="white" />
+        <path d="M423 272 Q423 275 426 275 Q429 275 429 272" fill="none" stroke="white" stroke-width="0.8" />
+        <line x1="426" y1="275" x2="426" y2="276.5" stroke="white" stroke-width="0.8" />
+        {/* Send icon */}
+        <circle cx="444" cy="271" r="6" fill={F.accent} />
+        <path d="M444 275 L444 268 M442 270 L444 267 L446 270" stroke="white" stroke-width="1" stroke-linecap="round" fill="none" />
       </svg>
     ),
     38: () => (
