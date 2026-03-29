@@ -1,6 +1,6 @@
 ---
 title: "The Bottom Bar as Control Center"
-order: 6
+order: 7
 slug: "the-bottom-bar-as-control-center"
 type: "slide"
 ---

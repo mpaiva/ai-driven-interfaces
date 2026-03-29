@@ -1,6 +1,6 @@
 ---
 title: "Content Flows Upward"
-order: 5
+order: 6
 slug: "bottom-up-mental-model"
 type: "slide"
 ---

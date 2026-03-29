@@ -1,6 +1,6 @@
 ---
 title: "The AI Composes the Interface"
-order: 9
+order: 10
 slug: "generative-ui-components"
 type: "slide"
 ---

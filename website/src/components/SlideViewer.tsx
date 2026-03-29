@@ -236,7 +236,7 @@ function SlideIllustration({ order }: { order: number }) {
         <text x="240" y="370" text-anchor="middle" fill={F.text} font-size="10" font-family="var(--font-sans)" font-weight="500">Two models of interface design</text>
       </svg>
     ),
-    3: () => (
+    4: () => (
       // Blank slate: empty canvas, same frame as slide 0
       <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
         <rect x="16" y="6" width="448" height="368" rx="10" fill="none" stroke={F.border} stroke-width="1.5" />
@@ -267,7 +267,7 @@ function SlideIllustration({ order }: { order: number }) {
         <text x="448" y="364" text-anchor="middle" fill={F.muted} font-size="8" font-family="var(--font-sans)" font-weight="600">MP</text>
       </svg>
     ),
-    4: () => (
+    5: () => (
       // Prompt as entry point with conversation starters
       <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
         {/* App frame */}
@@ -318,7 +318,7 @@ function SlideIllustration({ order }: { order: number }) {
         <text x="448" y="364" text-anchor="middle" fill={F.muted} font-size="8" font-family="var(--font-sans)" font-weight="600">MP</text>
       </svg>
     ),
-    5: () => (
+    6: () => (
       // Content flows upward from the prompt
       <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
         {/* App frame */}
@@ -362,7 +362,7 @@ function SlideIllustration({ order }: { order: number }) {
         <text x="448" y="364" text-anchor="middle" fill={F.muted} font-size="8" font-family="var(--font-sans)" font-weight="600">MP</text>
       </svg>
     ),
-    6: () => (
+    7: () => (
       // Bottom bar as control center with panel sliding up, icons in nav
       <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
         {/* App frame */}
@@ -437,7 +437,7 @@ function SlideIllustration({ order }: { order: number }) {
         <text x="448" y="364" text-anchor="middle" fill={F.muted} font-size="8" font-family="var(--font-sans)" font-weight="600">MP</text>
       </svg>
     ),
-    7: () => (
+    8: () => (
       // Three-column canvas with side panels visible
       <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
         {/* App frame */}
@@ -497,7 +497,7 @@ function SlideIllustration({ order }: { order: number }) {
         <text x="448" y="364" text-anchor="middle" fill={F.muted} font-size="8" font-family="var(--font-sans)" font-weight="600">MP</text>
       </svg>
     ),
-    8: () => (
+    9: () => (
       // Transition: What fills the canvas?
       <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
         {/* App frame */}
@@ -544,7 +544,7 @@ function SlideIllustration({ order }: { order: number }) {
         <text x="448" y="364" text-anchor="middle" fill={F.muted} font-size="8" font-family="var(--font-sans)" font-weight="600">MP</text>
       </svg>
     ),
-    9: () => (
+    10: () => (
       // Generative UI: prompt → MCP tool → rendered card
       <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
         {/* Step 1: Prompt */}
@@ -602,7 +602,7 @@ function SlideIllustration({ order }: { order: number }) {
         <text x="392" y="173" text-anchor="middle" fill="white" font-size="9" font-family="var(--font-sans)">View</text>
       </svg>
     ),
-    10: () => (
+    11: () => (
       // Pin to canvas — card in center, pinned copy in left panel
       <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
         {/* App frame */}
@@ -668,7 +668,7 @@ function SlideIllustration({ order }: { order: number }) {
         <text x="448" y="364" text-anchor="middle" fill={F.muted} font-size="8" font-family="var(--font-sans)" font-weight="600">MP</text>
       </svg>
     ),
-    11: () => (
+    12: () => (
       // Skip links evolved: side-by-side comparison, old vs new
       <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
         {/* Labels */}
@@ -728,7 +728,7 @@ function SlideIllustration({ order }: { order: number }) {
         <text x="240" y="196" text-anchor="middle" fill={F.muted} font-size="12" font-family="var(--font-sans)" font-weight="700">vs</text>
       </svg>
     ),
-    12: () => (
+    13: () => (
       // New landmark vocabulary: accurate 5-region layout
       // Three columns on top, full-width prompt bar, full-width control center
       <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
@@ -774,7 +774,7 @@ function SlideIllustration({ order }: { order: number }) {
         <text x="240" y="366" text-anchor="middle" fill={F.text} font-size="10" font-family="var(--font-sans)">No &lt;header&gt; or &lt;footer&gt; — only &lt;section&gt; and &lt;nav&gt; with aria-label</text>
       </svg>
     ),
-    13: () => (
+    14: () => (
       // Response history as TOC: left panel with numbered anchors
       <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
         {/* Left panel — TOC */}
@@ -812,7 +812,7 @@ function SlideIllustration({ order }: { order: number }) {
         <text x="240" y="364" text-anchor="middle" fill={F.muted} font-size="9" font-family="var(--font-sans)">Click TOC item → focus jumps to that response section</text>
       </svg>
     ),
-    14: () => (
+    15: () => (
       // Coexistence: modal floating over the canvas
       <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
         {/* Canvas behind (dimmed) */}
@@ -851,7 +851,7 @@ function SlideIllustration({ order }: { order: number }) {
         <text x="240" y="357" text-anchor="middle" fill={F.muted} font-size="9" font-family="var(--font-sans)">"Create a new requisition"</text>
       </svg>
     ),
-    15: () => (
+    3: () => (
       // From pages to canvases: transformation arrow
       <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
         {/* Left: old page model */}

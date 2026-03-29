@@ -1,6 +1,6 @@
 ---
 title: "The Prompt as Entry Point"
-order: 4
+order: 5
 slug: "the-prompt-as-entry-point"
 type: "slide"
 ---

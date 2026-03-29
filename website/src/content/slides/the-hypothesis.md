@@ -1,6 +1,6 @@
 ---
 title: "What If You Started With Nothing?"
-order: 3
+order: 4
 slug: "the-hypothesis"
 type: "slide"
 ---

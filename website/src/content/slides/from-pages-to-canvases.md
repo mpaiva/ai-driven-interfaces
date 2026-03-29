@@ -1,6 +1,6 @@
 ---
 title: "From Pages to Canvases"
-order: 15
+order: 3
 slug: "from-pages-to-canvases"
 type: "slide"
 ---
