@@ -518,7 +518,7 @@ const REQS = [
 
 function candidateHTML(c) {
   const pinned = S.pinned.some(p=>p.id===c.id);
-  return `<div class="candidate-card" id="cc-${c.id}">
+  return `<div class="candidate-card" data-cid="${c.id}">
     <div class="avatar">${c.initials}</div>
     <div style="flex:1">
       <div class="cname">${c.name}</div>
@@ -880,15 +880,15 @@ function togglePin(id) {
   const c = CANDIDATES.find(c=>c.id===id);
   const idx = S.pinned.findIndex(p=>p.id===id);
   if (idx===-1) { S.pinned.push(c); } else { S.pinned.splice(idx,1); }
-  document.querySelectorAll(`#cc-${id} .pin-btn`).forEach(btn=>{
+  document.querySelectorAll(`[data-cid="${id}"] .pin-btn`).forEach(btn=>{
     btn.className = 'pin-btn ' + (idx===-1?'pinned':'');
     btn.textContent = idx===-1?'★':'☆';
     btn.setAttribute('aria-label', idx===-1 ? 'Unpin '+c.name : 'Pin '+c.name+' to canvas');
     btn.setAttribute('aria-pressed', String(idx===-1));
   });
   refreshPinned();
-  if (S.pinned.length > 0) { showNotifMsg('Profile pinned — view in response history'); }
-  if (idx===-1) showNotifMsg('Profile saved to canvas');
+  syncAllPanels();
+  showNotifMsg(idx===-1 ? c.name + ' pinned' : c.name + ' unpinned');
 }
 
 function refreshPinned() {
@@ -1062,13 +1062,40 @@ function getReqData(preset) {
   }).map(r => `<div class="req-row"><div class="rdot ${r.status}"></div><div><div class="rname">${r.title}</div><div style="font-size:10px;color:var(--color-text-tertiary)">${r.dept} · ${r.status}</div></div></div>`);
 }
 
+function syncAllPanels() {
+  var p1 = document.getElementById('panel-1-preset');
+  var p2 = document.getElementById('panel-2-preset');
+  if (p1) { var m=MODULES[S.module],fn=window[m.panels[0].dataFn]; if(fn){var r=fn(p1.value);document.getElementById('panel-1-list').innerHTML=r.join('');document.getElementById('panel-1-count').textContent=r.length;} }
+  if (p2) { var m=MODULES[S.module],fn=window[m.panels[1].dataFn]; if(fn){var r=fn(p2.value);document.getElementById('panel-2-list').innerHTML=r.join('');document.getElementById('panel-2-count').textContent=r.length;} }
+}
+
+function unpinAndRefresh(id) {
+  const c = CANDIDATES.find(c => c.id === id);
+  const idx = S.pinned.findIndex(p => p.id === id);
+  if (idx !== -1) S.pinned.splice(idx, 1);
+  // Sync stars in response cards
+  document.querySelectorAll(`[data-cid="${id}"] .pin-btn`).forEach(btn => {
+    btn.className = 'pin-btn';
+    btn.textContent = '☆';
+    btn.setAttribute('aria-label', 'Pin ' + c.name + ' to canvas');
+    btn.setAttribute('aria-pressed', 'false');
+  });
+  showNotifMsg(`${c.name} unpinned`);
+  syncAllPanels();
+}
+
 function getCandData(preset) {
+  const isPinned = preset === 'Pinned';
   return CANDIDATES.filter(c => {
     if (preset === 'Shortlisted') return c.shortlisted;
     if (preset === 'Interviewing') return c.interviewing;
-    if (preset === 'Pinned') return S.pinned.some(p => p.id === c.id);
+    if (isPinned) return S.pinned.some(p => p.id === c.id);
     return true;
-  }).map(c => `<div class="req-row"><div class="avatar" style="width:24px;height:24px;font-size:9px">${c.initials}</div><div><div class="rname">${c.name}</div><div style="font-size:10px;color:var(--color-text-tertiary)">${c.role}</div></div></div>`);
+  }).map(c => {
+    const pinned = S.pinned.some(p => p.id === c.id);
+    const unpinBtn = pinned ? `<button class="unpin-btn" onclick="unpinAndRefresh(${c.id})" aria-label="Unpin ${c.name}" style="margin-left:auto">&#10005;</button>` : '';
+    return `<div class="req-row"><div class="avatar" style="width:24px;height:24px;font-size:9px">${c.initials}</div><div style="flex:1"><div class="rname">${c.name}</div><div style="font-size:10px;color:var(--color-text-tertiary)">${c.role}</div></div>${unpinBtn}</div>`;
+  });
 }
 
 function getGenericData(preset) {
