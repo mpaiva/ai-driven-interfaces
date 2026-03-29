@@ -249,6 +249,171 @@ function SlideIllustration({ order }: { order: number }) {
         <text x="200" y="138" text-anchor="middle" fill={shared.muted} font-size="10" font-family="var(--font-sans)" font-weight="700">vs</text>
       </svg>
     ),
+    10: () => (
+      // New landmark vocabulary: 5-region layout with HTML labels
+      <svg viewBox="0 0 400 260" class="w-full" aria-hidden="true">
+        {/* Frame */}
+        <rect x="60" y="10" width="280" height="210" rx="6" fill="none" stroke={shared.border} stroke-width="1.5" />
+
+        {/* Left panel */}
+        <rect x="60" y="10" width="70" height="170" rx="6" fill={shared.bg} stroke={shared.border} stroke-width="1.5" />
+        <text x="95" y="55" text-anchor="middle" fill={shared.muted} font-size="7" font-family="var(--font-mono)">&lt;section&gt;</text>
+        <text x="95" y="68" text-anchor="middle" fill={shared.text} font-size="8" font-family="var(--font-sans)" font-weight="500">Left panel</text>
+        <text x="95" y="82" text-anchor="middle" fill={shared.muted} font-size="6.5" font-family="var(--font-sans)">Pins &amp; TOC</text>
+
+        {/* Center: AI output (main) */}
+        <rect x="134" y="10" width="136" height="170" rx="0" fill="none" stroke={shared.accent} stroke-width="2" />
+        <text x="202" y="55" text-anchor="middle" fill={shared.accent} font-size="7" font-family="var(--font-mono)">&lt;main&gt;</text>
+        <text x="202" y="70" text-anchor="middle" fill={shared.accent} font-size="9" font-family="var(--font-sans)" font-weight="600">AI Output</text>
+        <text x="202" y="84" text-anchor="middle" fill={shared.muted} font-size="6.5" font-family="var(--font-sans)">aria-label="AI output"</text>
+
+        {/* Right panel */}
+        <rect x="274" y="10" width="66" height="170" rx="6" fill={shared.bg} stroke={shared.border} stroke-width="1.5" />
+        <text x="307" y="55" text-anchor="middle" fill={shared.muted} font-size="7" font-family="var(--font-mono)">&lt;section&gt;</text>
+        <text x="307" y="68" text-anchor="middle" fill={shared.text} font-size="8" font-family="var(--font-sans)" font-weight="500">Right panel</text>
+        <text x="307" y="82" text-anchor="middle" fill={shared.muted} font-size="6.5" font-family="var(--font-sans)">Filters</text>
+
+        {/* Prompt input */}
+        <rect x="134" y="184" width="136" height="36" rx="6" fill="none" stroke={shared.accent} stroke-width="1.5" />
+        <text x="202" y="200" text-anchor="middle" fill={shared.muted} font-size="7" font-family="var(--font-mono)">&lt;section&gt;</text>
+        <text x="202" y="213" text-anchor="middle" fill={shared.text} font-size="8" font-family="var(--font-sans)" font-weight="500">Prompt input</text>
+
+        {/* Bottom bar / control center */}
+        <rect x="60" y="184" width="70" height="36" rx="6" fill={shared.bg} stroke={shared.accent} stroke-width="1.5" />
+        <text x="95" y="200" text-anchor="middle" fill={shared.accent} font-size="7" font-family="var(--font-mono)">&lt;nav&gt;</text>
+        <text x="95" y="212" text-anchor="middle" fill={shared.accent} font-size="7" font-family="var(--font-sans)" font-weight="500">Control</text>
+
+        <rect x="274" y="184" width="66" height="36" rx="6" fill={shared.bg} stroke={shared.border} stroke-width="1" />
+        <text x="307" y="206" text-anchor="middle" fill={shared.muted} font-size="7" font-family="var(--font-sans)">User</text>
+
+        {/* Callout */}
+        <text x="200" y="248" text-anchor="middle" fill={shared.text} font-size="9" font-family="var(--font-sans)">No &lt;header&gt; or &lt;footer&gt; — only &lt;section&gt; with aria-label</text>
+      </svg>
+    ),
+    11: () => (
+      // Response history as TOC: left panel with numbered anchors
+      <svg viewBox="0 0 400 240" class="w-full" aria-hidden="true">
+        {/* Left panel — TOC */}
+        <rect x="20" y="10" width="120" height="200" rx="6" fill={shared.bg} stroke={shared.accent} stroke-width="2" />
+        <text x="80" y="30" text-anchor="middle" fill={shared.accent} font-size="9" font-family="var(--font-sans)" font-weight="600">Response TOC</text>
+        <line x1="32" y1="38" x2="128" y2="38" stroke={shared.border} stroke-width="1" />
+
+        {/* TOC items */}
+        {['Open roles', 'Pipeline stats', 'Top candidate', 'Salary data'].map((label, i) => (
+          <g key={i}>
+            <text x="38" y={58 + i * 28} fill={shared.accent} font-size="9" font-family="var(--font-sans)" font-weight="600">{i + 1}.</text>
+            <text x="52" y={58 + i * 28} fill={i === 2 ? shared.accent : shared.muted} font-size="8.5" font-family="var(--font-sans)" font-weight={i === 2 ? '600' : '400'} text-decoration={i === 2 ? 'none' : 'none'}>{label}</text>
+            {i === 2 && <rect x="30" y={46 + i * 28} width="106" height="16" rx="3" fill={shared.accent} opacity="0.08" />}
+          </g>
+        ))}
+
+        {/* Connecting lines to center */}
+        <path d="M140 100 L160 100" stroke={shared.accent} stroke-width="1.5" stroke-dasharray="3 2" />
+
+        {/* Center panel — response sections */}
+        <rect x="160" y="10" width="220" height="200" rx="6" fill="none" stroke={shared.border} stroke-width="1.5" />
+
+        {/* Response sections stacked */}
+        {[0, 1, 2, 3].map(i => (
+          <g key={i}>
+            <rect x="172" y={22 + i * 46} width="196" height="38" rx="4" fill="none" stroke={i === 2 ? shared.accent : shared.border} stroke-width={i === 2 ? 2 : 1} />
+            <text x="182" y={38 + i * 46} fill={i === 2 ? shared.accent : shared.text} font-size="9" font-family="var(--font-sans)" font-weight="600">
+              {'H1: ' + ['Open roles', 'Pipeline stats', 'Top candidate', 'Salary data'][i]}
+            </text>
+            <text x="182" y={52 + i * 46} fill={shared.muted} font-size="7" font-family="var(--font-sans)">tabindex="-1" · each response is a chapter</text>
+          </g>
+        ))}
+
+        {/* Label */}
+        <text x="200" y="232" text-anchor="middle" fill={shared.muted} font-size="8" font-family="var(--font-sans)">Click TOC item → focus jumps to that response section</text>
+      </svg>
+    ),
+    12: () => (
+      // Coexistence: modal floating over the canvas
+      <svg viewBox="0 0 400 240" class="w-full" aria-hidden="true">
+        {/* Canvas behind (dimmed) */}
+        <rect x="30" y="10" width="340" height="190" rx="6" fill="none" stroke={shared.border} stroke-width="1.5" opacity="0.4" />
+        <rect x="30" y="168" width="340" height="32" rx="6" fill={shared.bg} stroke={shared.border} stroke-width="1" opacity="0.4" />
+        <text x="200" y="80" text-anchor="middle" fill={shared.muted} font-size="9" font-family="var(--font-sans)" opacity="0.4">Canvas (behind)</text>
+
+        {/* Modal overlay */}
+        <rect x="80" y="30" width="240" height="160" rx="10" fill={shared.bg} stroke={shared.accent} stroke-width="2" />
+
+        {/* Modal header */}
+        <text x="100" y="54" fill={shared.text} font-size="11" font-family="var(--font-sans)" font-weight="700">Create Requisition</text>
+        <text x="304" y="54" text-anchor="end" fill={shared.muted} font-size="10" font-family="var(--font-sans)">Step 1 of 3</text>
+
+        <line x1="92" y1="64" x2="308" y2="64" stroke={shared.border} stroke-width="1" />
+
+        {/* Form fields */}
+        <text x="100" y="84" fill={shared.muted} font-size="8" font-family="var(--font-sans)">Job title</text>
+        <rect x="100" y="88" width="200" height="22" rx="4" fill="none" stroke={shared.border} stroke-width="1" />
+        <text x="108" y="103" fill={shared.text} font-size="9" font-family="var(--font-sans)">Senior Engineer</text>
+
+        <text x="100" y="124" fill={shared.muted} font-size="8" font-family="var(--font-sans)">Department</text>
+        <rect x="100" y="128" width="200" height="22" rx="4" fill="none" stroke={shared.border} stroke-width="1" />
+        <text x="108" y="143" fill={shared.text} font-size="9" font-family="var(--font-sans)">Engineering</text>
+
+        {/* Buttons */}
+        <rect x="206" y="160" width="46" height="20" rx="4" fill="none" stroke={shared.border} stroke-width="1" />
+        <text x="229" y="174" text-anchor="middle" fill={shared.muted} font-size="8" font-family="var(--font-sans)">Cancel</text>
+        <rect x="258" y="160" width="46" height="20" rx="4" fill={shared.accent} />
+        <text x="281" y="174" text-anchor="middle" fill="white" font-size="8" font-family="var(--font-sans)">Next</text>
+
+        {/* Arrow from prompt to modal */}
+        <path d="M200 208 L200 194" stroke={shared.accent} stroke-width="1.5" />
+        <path d="M196 198 L200 190 L204 198" fill="none" stroke={shared.accent} stroke-width="1.5" />
+        <rect x="100" y="210" width="200" height="24" rx="12" fill="none" stroke={shared.accent} stroke-width="1.5" />
+        <text x="200" y="226" text-anchor="middle" fill={shared.muted} font-size="8" font-family="var(--font-sans)">"Create a new requisition"</text>
+      </svg>
+    ),
+    13: () => (
+      // From pages to canvases: transformation arrow
+      <svg viewBox="0 0 400 240" class="w-full" aria-hidden="true">
+        {/* Left: old page model */}
+        <rect x="20" y="30" width="130" height="160" rx="6" fill="none" stroke={shared.border} stroke-width="1.5" />
+        <rect x="20" y="30" width="130" height="24" rx="6" fill={shared.bg} stroke={shared.border} stroke-width="1" />
+        <text x="85" y="46" text-anchor="middle" fill={shared.muted} font-size="8" font-family="var(--font-sans)">Banner</text>
+        <rect x="20" y="56" width="130" height="16" fill={shared.bg} stroke={shared.border} stroke-width="1" />
+        <text x="85" y="68" text-anchor="middle" fill={shared.muted} font-size="7" font-family="var(--font-sans)">Nav</text>
+        <rect x="28" y="78" width="114" height="76" rx="2" fill="none" stroke={shared.border} stroke-width="1" stroke-dasharray="3 2" />
+        <text x="85" y="120" text-anchor="middle" fill={shared.muted} font-size="9" font-family="var(--font-sans)">Static page</text>
+        <rect x="20" y="162" width="130" height="28" rx="6" fill={shared.bg} stroke={shared.border} stroke-width="1" />
+        <text x="85" y="180" text-anchor="middle" fill={shared.muted} font-size="7" font-family="var(--font-sans)">Footer</text>
+
+        <text x="85" y="210" text-anchor="middle" fill={shared.muted} font-size="9" font-family="var(--font-sans)" font-weight="500">Documents</text>
+
+        {/* Arrow */}
+        <path d="M164 110 L236 110" stroke={shared.accent} stroke-width="2" />
+        <path d="M230 106 L238 110 L230 114" fill="none" stroke={shared.accent} stroke-width="2" />
+
+        {/* Right: new canvas model */}
+        <rect x="250" y="30" width="130" height="160" rx="6" fill="none" stroke={shared.accent} stroke-width="2" />
+
+        {/* Three columns */}
+        <rect x="250" y="30" width="30" height="126" rx="6" fill={shared.bg} stroke={shared.accent} stroke-width="1" opacity="0.5" />
+        <rect x="282" y="30" width="68" height="126" rx="0" fill="none" stroke={shared.accent} stroke-width="1.5" />
+        <rect x="352" y="30" width="28" height="126" rx="6" fill={shared.bg} stroke={shared.accent} stroke-width="1" opacity="0.5" />
+
+        {/* Labels */}
+        <text x="316" y="80" text-anchor="middle" fill={shared.accent} font-size="8" font-family="var(--font-sans)">AI output</text>
+        <path d="M316 86 L316 68" stroke={shared.accent} stroke-width="1" stroke-dasharray="2 2" />
+        <path d="M313 72 L316 66 L319 72" fill="none" stroke={shared.accent} stroke-width="1" />
+
+        {/* Prompt */}
+        <rect x="266" y="160" width="98" height="22" rx="11" fill="none" stroke={shared.accent} stroke-width="1.5" />
+        <text x="315" y="175" text-anchor="middle" fill={shared.accent} font-size="7" font-family="var(--font-sans)">Prompt</text>
+
+        {/* Control center */}
+        <rect x="250" y="160" width="130" height="30" rx="6" fill={shared.bg} stroke={shared.accent} stroke-width="1.5" />
+
+        <text x="315" y="210" text-anchor="middle" fill={shared.accent} font-size="9" font-family="var(--font-sans)" font-weight="600">Responses</text>
+
+        {/* Bottom labels */}
+        <text x="85" y="232" text-anchor="middle" fill={shared.muted} font-size="8" font-family="var(--font-sans)">Pre-authored, static</text>
+        <text x="315" y="232" text-anchor="middle" fill={shared.accent} font-size="8" font-family="var(--font-sans)">Composed on demand</text>
+      </svg>
+    ),
   };
 
   // Default illustration for slides without a custom one
@@ -305,35 +470,87 @@ export default function SlideViewer({ slides }: Props) {
 
   // Parse markdown content into HTML-safe text
   function renderContent(md: string) {
-    // Strip speaker notes and sketch placeholders
+    // Strip speaker notes, sketch placeholders, dividers, and table syntax
     const lines = md.split('\n').filter(line =>
       !line.startsWith('*Speaker notes:') &&
       !line.startsWith('**Sketch') &&
       !line.startsWith('*Speaker') &&
-      line.trim() !== '---'
+      !line.startsWith('**Landmark') &&
+      line.trim() !== '---' &&
+      !/^\|[-| ]+\|$/.test(line.trim()) // table separator rows like |---|---|
     );
 
-    return lines.map((line, i) => {
-      if (line.startsWith('# ')) return null; // Title already shown
-      if (line.startsWith('> ')) return <p key={i} class="text-sm text-[var(--color-accent)] mb-3 italic">{line.slice(2)}</p>;
-      if (line.startsWith('| ')) {
-        // Table row — render as-is in a code-like block
-        return <p key={i} class="font-mono text-xs text-[var(--color-text-muted)]">{line}</p>;
-      }
-      if (line.trim() === '') return null;
+    // Collect table rows to render as a proper table
+    const elements: preact.JSX.Element[] = [];
+    let tableRows: string[][] = [];
 
-      // Bold text
-      const parts = line.split(/(\*\*[^*]+\*\*)/g);
-      return (
+    function flushTable() {
+      if (tableRows.length === 0) return;
+      const headers = tableRows[0];
+      const body = tableRows.slice(1);
+      elements.push(
+        <table key={`tbl-${elements.length}`} class="w-full text-sm mb-4 border-collapse">
+          <thead>
+            <tr>
+              {headers.map((h, j) => (
+                <th key={j} class="text-left px-3 py-1.5 font-semibold text-[var(--color-primary)] border-b border-[var(--color-border)]">{h}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {body.map((row, ri) => (
+              <tr key={ri}>
+                {row.map((cell, ci) => (
+                  <td key={ci} class="px-3 py-1.5 text-[var(--color-text)] border-b border-[var(--color-border)]">
+                    {cell.startsWith('`') && cell.endsWith('`')
+                      ? <code class="text-xs font-mono bg-[var(--color-surface-alt)] px-1 py-0.5 rounded">{cell.slice(1, -1)}</code>
+                      : cell}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      );
+      tableRows = [];
+    }
+
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i];
+
+      // Table row
+      if (line.startsWith('| ')) {
+        const cells = line.split('|').slice(1, -1).map(c => c.trim());
+        tableRows.push(cells);
+        continue;
+      }
+
+      flushTable();
+
+      if (line.startsWith('# ')) continue; // Title already shown in header
+      if (line.startsWith('> ')) {
+        elements.push(<p key={i} class="text-sm text-[var(--color-accent)] mb-3 italic">{line.slice(2)}</p>);
+        continue;
+      }
+      if (line.trim() === '') continue;
+
+      // Inline code and bold
+      const parts = line.split(/(\*\*[^*]+\*\*|`[^`]+`)/g);
+      elements.push(
         <p key={i} class="text-[var(--color-text)] mb-2 leading-relaxed">
-          {parts.map((part, j) =>
-            part.startsWith('**') && part.endsWith('**')
-              ? <strong key={j} class="text-[var(--color-primary)] font-semibold">{part.slice(2, -2)}</strong>
-              : part
-          )}
+          {parts.map((part, j) => {
+            if (part.startsWith('**') && part.endsWith('**'))
+              return <strong key={j} class="text-[var(--color-primary)] font-semibold">{part.slice(2, -2)}</strong>;
+            if (part.startsWith('`') && part.endsWith('`'))
+              return <code key={j} class="text-xs font-mono bg-[var(--color-surface-alt)] px-1 py-0.5 rounded">{part.slice(1, -1)}</code>;
+            return part;
+          })}
         </p>
       );
-    });
+    }
+    flushTable();
+
+    return elements;
   }
 
   return (
