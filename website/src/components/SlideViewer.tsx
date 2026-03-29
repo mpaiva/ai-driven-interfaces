@@ -970,6 +970,29 @@ function SlideIllustration({ order }: { order: number }) {
         <text x="378" y="362" text-anchor="middle" fill={F.accent} font-size="9" font-family="var(--font-sans)">Composed on demand</text>
       </svg>
     ),
+    23: () => (
+      // 20 pattern examples — numbered grid
+      <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
+        {/* 4x5 grid of pattern numbers */}
+        {Array.from({length: 20}, (_, i) => {
+          const col = i % 5;
+          const row = Math.floor(i / 5);
+          const cx = 80 + col * 80;
+          const cy = 60 + row * 80;
+          // Highlight a few to show variety
+          const highlights = new Set([0, 4, 9, 11, 13, 16, 19]);
+          const isHL = highlights.has(i);
+          return (
+            <g key={i}>
+              <circle cx={cx} cy={cy} r="26" fill={isHL ? F.accent : 'none'} fill-opacity={isHL ? 0.1 : 0} stroke={isHL ? F.accent : F.border} stroke-width={isHL ? 2 : 1.2} />
+              <text x={cx} y={cy + 5} text-anchor="middle" fill={isHL ? F.accent : F.muted} font-size="12" font-family="var(--font-sans)" font-weight={isHL ? '700' : '400'}>{i + 1}</text>
+            </g>
+          );
+        })}
+        {/* Bottom label */}
+        <text x="240" y="360" text-anchor="middle" fill={F.muted} font-size="9" font-family="var(--font-sans)">20 examples from the full catalog of 71 patterns</text>
+      </svg>
+    ),
     22: () => (
       // 71 Patterns overview — grid of category labels
       <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">

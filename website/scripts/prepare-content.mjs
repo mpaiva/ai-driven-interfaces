@@ -69,6 +69,7 @@ const slides = [
   { file: '12-coexistence-with-existing-patterns.md', slug: 'coexistence-with-existing-patterns', title: 'It Hosts Existing Patterns', order: 20 },
   { file: '12b-section-the-patterns.md', slug: 'section-the-patterns', title: 'The Patterns', order: 21 },
   { file: '12c-71-patterns.md', slug: '71-patterns', title: '71 Patterns, Five Categories', order: 22 },
+  { file: '12d-20-pattern-examples.md', slug: '20-pattern-examples', title: '20 Patterns at a Glance', order: 23 },
 ];
 
 /**
