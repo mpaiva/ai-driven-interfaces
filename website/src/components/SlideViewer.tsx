@@ -1381,8 +1381,8 @@ function SlideIllustration({ order }: { order: number }) {
             <rect x="278" y={66 + i * 42} width="174" height="34" rx="4" fill={F.bg} stroke={F.accent} stroke-width={i === 0 ? 1.2 : 0.6} opacity={i === 0 ? 1 : 0.5} />
             <text x="288" y={80 + i * 42} fill={i === 0 ? F.text : F.muted} font-size="7" font-family="var(--font-sans)" font-weight="500">{action}</text>
             <text x="288" y={92 + i * 42} fill={F.muted} font-size="5.5" font-family="var(--font-sans)">{subject} · {time}</text>
-            <rect x="418" y={72 + i * 42} width="28" height="16" rx="3" fill={F.accent} opacity={i === 0 ? 0.2 : 0.1} stroke={F.accent} stroke-width="0.6" />
-            <text x="432" y={83 + i * 42} text-anchor="middle" fill={F.accent} font-size="5.5" font-family="var(--font-sans)">Undo</text>
+            <rect x="410" y={72 + i * 42} width="38" height="16" rx="3" fill={F.accent} opacity={i === 0 ? 0.2 : 0.1} stroke={F.accent} stroke-width="0.6" />
+            <text x="429" y={83 + i * 42} text-anchor="middle" fill={F.accent} font-size="5.5" font-family="var(--font-sans)">Restore</text>
           </g>
         ))}
 
