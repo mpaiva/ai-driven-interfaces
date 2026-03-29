@@ -1,11 +1,15 @@
-# Modal Dialog
+# Your Design System Already Works Here
 
-> Pattern 1 · Established
+> Why Existing Components Are the Foundation
 
-**Today:** User navigates to a page, finds a button, clicks it to open a modal. On dismiss, focus returns to a button that may have scrolled away.
+This is not a new design system. It is a new way to reach the components you already have.
 
-**In the new model:** User types "create a requisition" and the modal opens directly. On dismiss, focus returns to the prompt input — a stable, always-present target.
+Your modals, forms, tables, wizards, cards, toasts, and drawers — they all work exactly as they do today. The structure does not change. The focus management does not change. The ARIA contracts do not change.
+
+What changes is how the user gets there. Instead of navigating to a page and clicking a button, they say what they need. The AI picks the right component, populates it with real data, and presents it on the canvas.
+
+The design system becomes a vocabulary the AI speaks. Every component you have already built is a word in that vocabulary. The more components you have, the more the AI can say.
 
 ---
 
-*Speaker notes: 30 sec. Quick comparison. Emphasize that the prompt input is a permanent focus anchor, solving one of the oldest accessibility pain points with modals.*
+*Speaker notes: 2 min. This is the reassurance slide. Designers in the audience are wondering if they need to throw away everything they have built. The answer is no. Their work becomes more valuable, not less — every component is now reachable by conversation. Transition: "Let me show you what that looks like for specific patterns."*

@@ -1067,51 +1067,73 @@ function SlideIllustration({ order }: { order: number }) {
       </svg>
     ),
     24: () => (
-      // Modal Dialog — Today: nav→button→modal. New: prompt→modal directly
+      // Design system rationale: components flow into the AI canvas
       <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
-        {/* Left panel: Today */}
-        <text x="115" y="24" text-anchor="middle" fill={F.muted} font-size="9" font-family="var(--font-sans)" font-weight="600">Today</text>
-        <rect x="16" y="34" width="198" height="260" rx="6" fill="none" stroke={F.border} stroke-width="1.2" />
-        {/* Nav bar */}
-        <rect x="16" y="34" width="198" height="24" rx="6" fill={F.bg} stroke={F.border} stroke-width="1" />
-        {['Home','Jobs','Settings'].map((l, i) => (
-          <text key={i} x={50 + i * 60} y={50} text-anchor="middle" fill={F.muted} font-size="7" font-family="var(--font-sans)">{l}</text>
+        {/* Left: Design System component library */}
+        <text x="115" y="20" text-anchor="middle" fill={F.muted} font-size="9" font-family="var(--font-sans)" font-weight="600">Your Design System</text>
+        <rect x="16" y="30" width="198" height="300" rx="8" fill="none" stroke={F.border} stroke-width="1.5" />
+
+        {/* Component cards */}
+        {['Modal', 'Data Table', 'Form', 'Card', 'Wizard', 'Toast'].map((name, i) => {
+          const row = Math.floor(i / 2);
+          const col = i % 2;
+          const x = 28 + col * 96;
+          const y = 44 + row * 88;
+          return (
+            <g key={i}>
+              <rect x={x} y={y} width={86} height={74} rx="4" fill={F.bg} stroke={F.border} stroke-width="1.2" />
+              {/* Mini wireframe inside each */}
+              <rect x={x + 8} y={y + 8} width={70} height="36" rx="2" fill="none" stroke={F.border} stroke-width="0.8" stroke-dasharray="2 2" />
+              <text x={x + 43} y={y + 64} text-anchor="middle" fill={F.text} font-size="8" font-family="var(--font-sans)" font-weight="500">{name}</text>
+            </g>
+          );
+        })}
+
+        <text x="115" y="348" text-anchor="middle" fill={F.muted} font-size="7" font-family="var(--font-sans)">Already built. Already accessible.</text>
+
+        {/* Arrow: components flow into AI */}
+        <path d="M218 180 L260 180" stroke={F.accent} stroke-width="2" />
+        <path d="M254 176 L262 180 L254 184" fill="none" stroke={F.accent} stroke-width="2" />
+
+        {/* Right: AI canvas using the components */}
+        <text x="365" y="20" text-anchor="middle" fill={F.accent} font-size="9" font-family="var(--font-sans)" font-weight="600">AI Canvas</text>
+        <rect x="266" y="30" width="198" height="300" rx="8" fill="none" stroke={F.accent} stroke-width="2" />
+
+        {/* AI-composed response using real components */}
+        <text x="280" y="52" fill={F.accent} font-size="7" font-family="var(--font-sans)" font-weight="600">AI response:</text>
+
+        {/* A rendered card component */}
+        <rect x="278" y="60" width="174" height="56" rx="4" fill={F.bg} stroke={F.accent} stroke-width="1.2" />
+        <circle cx="296" cy="80" r="10" fill={F.bg} stroke={F.border} stroke-width="1" />
+        <text x="296" y="84" text-anchor="middle" fill={F.accent} font-size="7" font-family="var(--font-sans)" font-weight="600">MP</text>
+        <text x="314" y="78" fill={F.text} font-size="8" font-family="var(--font-sans)" font-weight="600">Maria Pereira</text>
+        <text x="314" y="90" fill={F.muted} font-size="6.5" font-family="var(--font-sans)">94% match · Sr. Engineer</text>
+        <rect x="286" y="100" width="30" height="10" rx="5" fill={F.accent} opacity="0.12" />
+        <text x="301" y="108" text-anchor="middle" fill={F.accent} font-size="5.5" font-family="var(--font-sans)">React</text>
+        <rect x="320" y="100" width="22" height="10" rx="5" fill={F.accent} opacity="0.12" />
+        <text x="331" y="108" text-anchor="middle" fill={F.accent} font-size="5.5" font-family="var(--font-sans)">Go</text>
+
+        {/* A rendered table component */}
+        <rect x="278" y="126" width="174" height="56" rx="4" fill={F.bg} stroke={F.accent} stroke-width="1.2" />
+        <text x="286" y="142" fill={F.text} font-size="7" font-family="var(--font-sans)" font-weight="600">Open Requisitions</text>
+        <line x1="286" y1="148" x2="444" y2="148" stroke={F.border} stroke-width="0.5" />
+        {['Sr. Engineer', 'Designer', 'Analyst'].map((r, i) => (
+          <text key={i} x="286" y={160 + i * 10} fill={F.muted} font-size="6" font-family="var(--font-sans)">{r}</text>
         ))}
-        {/* Page content */}
-        <rect x="36" y="80" width="158" height="12" rx="2" fill={F.border} opacity="0.3" />
-        <rect x="36" y="100" width="120" height="12" rx="2" fill={F.border} opacity="0.2" />
-        {/* Button */}
-        <rect x="36" y="130" width="60" height="20" rx="4" fill={F.border} opacity="0.5" />
-        <text x="66" y="144" text-anchor="middle" fill={F.muted} font-size="7" font-family="var(--font-sans)">Open</text>
-        {/* Arrow to modal */}
-        <path d="M96 150 L96 170" stroke={F.border} stroke-width="1" stroke-dasharray="3 2" />
-        {/* Modal overlay */}
-        <rect x="40" y="175" width="150" height="90" rx="4" fill={F.bg} stroke={F.border} stroke-width="1.5" />
-        <rect x="52" y="185" width="80" height="8" rx="2" fill={F.border} opacity="0.4" />
-        <rect x="52" y="200" width="126" height="6" rx="2" fill={F.border} opacity="0.2" />
-        <rect x="52" y="212" width="126" height="6" rx="2" fill={F.border} opacity="0.2" />
-        <rect x="140" y="240" width="38" height="16" rx="3" fill={F.border} opacity="0.4" />
-        <text x="159" y="252" text-anchor="middle" fill={F.muted} font-size="6" font-family="var(--font-sans)">Close</text>
 
-        {/* Arrow divider */}
-        <text x="240" y="170" text-anchor="middle" fill={F.muted} font-size="18" font-family="var(--font-sans)">→</text>
+        {/* A modal component */}
+        <rect x="298" y="196" width="134" height="60" rx="4" fill={F.bg} stroke={F.accent} stroke-width="1.2" />
+        <text x="310" y="212" fill={F.text} font-size="7" font-family="var(--font-sans)" font-weight="600">Create Requisition</text>
+        <rect x="310" y="220" width="100" height="10" rx="2" fill="none" stroke={F.border} stroke-width="0.5" />
+        <rect x="310" y="236" width="100" height="10" rx="2" fill="none" stroke={F.border} stroke-width="0.5" />
 
-        {/* Right panel: New */}
-        <text x="365" y="24" text-anchor="middle" fill={F.accent} font-size="9" font-family="var(--font-sans)" font-weight="600">New</text>
-        <rect x="266" y="34" width="198" height="260" rx="6" fill="none" stroke={F.accent} stroke-width="1.5" />
-        {/* Empty canvas */}
-        <rect x="286" y="54" width="158" height="140" rx="4" fill="none" stroke={F.accent} stroke-width="1" stroke-dasharray="4 2" opacity="0.3" />
-        {/* Modal directly over canvas */}
-        <rect x="290" y="80" width="150" height="90" rx="4" fill={F.bg} stroke={F.accent} stroke-width="1.5" />
-        <rect x="302" y="90" width="80" height="8" rx="2" fill={F.accent} opacity="0.3" />
-        <rect x="302" y="105" width="126" height="6" rx="2" fill={F.accent} opacity="0.15" />
-        <rect x="302" y="117" width="126" height="6" rx="2" fill={F.accent} opacity="0.15" />
-        <rect x="390" y="145" width="38" height="16" rx="3" fill={F.accent} opacity="0.3" />
         {/* Prompt bar */}
-        <rect x="276" y="254" width="178" height="24" rx="4" fill="none" stroke={F.accent} stroke-width="1" />
-        <text x="320" y="270" fill={F.accent} font-size="7" font-family="var(--font-sans)" opacity="0.6">"open job details"</text>
-        <circle cx="444" cy="266" r="7" fill={F.accent} />
-        <path d="M444 270 L444 263 M441 266 L444 262 L447 266" stroke="white" stroke-width="1.2" stroke-linecap="round" fill="none" />
+        <rect x="276" y="290" width="178" height="20" rx="4" fill="none" stroke={F.accent} stroke-width="0.8" opacity="0.5" />
+        <text x="290" y="304" fill={F.accent} font-size="6" font-family="var(--font-sans)" opacity="0.4">Ask anything...</text>
+        <circle cx="448" cy="300" r="6" fill={F.accent} opacity="0.4" />
+        <path d="M448 304 L448 297 M446 299 L448 296 L450 299" stroke="white" stroke-width="1" stroke-linecap="round" fill="none" />
+
+        <text x="365" y="348" text-anchor="middle" fill={F.accent} font-size="7" font-family="var(--font-sans)">Same components, reached by conversation.</text>
       </svg>
     ),
     25: () => (

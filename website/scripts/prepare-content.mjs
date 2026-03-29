@@ -70,7 +70,7 @@ const slides = [
   { file: '12b-section-the-patterns.md', slug: 'section-the-patterns', title: 'The Patterns', order: 21 },
   { file: '12c-71-patterns.md', slug: '71-patterns', title: '71 Patterns, Five Categories', order: 22 },
   { file: '12d-20-pattern-examples.md', slug: '20-pattern-examples', title: '20 Patterns at a Glance', order: 23 },
-  { file: '12e-pattern-01.md', slug: 'pattern-modal-dialog', title: 'Pattern: Modal Dialog', order: 24 },
+  { file: '12e-pattern-01.md', slug: 'pattern-design-system-rationale', title: 'Your Design System Already Works Here', order: 24 },
   { file: '12e-pattern-02.md', slug: 'pattern-data-table', title: 'Pattern: Data Table', order: 25 },
   { file: '12e-pattern-03.md', slug: 'pattern-multi-step-wizard', title: 'Pattern: Multi-Step Wizard', order: 26 },
   { file: '12e-pattern-04.md', slug: 'pattern-share-response', title: 'Pattern: Share Response', order: 27 },
