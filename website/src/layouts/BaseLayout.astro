@@ -10,6 +10,7 @@ interface Props {
 const { title, description = 'Rethinking the Web Interface for the Age of AI — a UX dissertation by Marcelo Paiva' } = Astro.props;
 const siteTitle = 'AI Interface Thesis';
 const fullTitle = title === siteTitle ? title : `${title} — ${siteTitle}`;
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
@@ -23,6 +24,8 @@ const fullTitle = title === siteTitle ? title : `${title} — ${siteTitle}`;
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="article" />
+    <meta property="og:url" content={canonicalUrl.href} />
+    <link rel="canonical" href={canonicalUrl.href} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -43,7 +46,7 @@ const fullTitle = title === siteTitle ? title : `${title} — ${siteTitle}`;
     >
       Skip to main content
     </a>
-    <div class="fixed top-4 right-4 z-40">
+    <div class="fixed top-4 right-4 z-30">
       <ThemeToggle />
     </div>
     <slot />

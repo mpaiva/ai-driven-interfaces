@@ -70,6 +70,21 @@
   }
 }
 
+/* Prevent prose overflow on narrow screens (tables, code blocks) */
+.prose {
+  overflow-wrap: break-word;
+}
+
+.prose table {
+  display: block;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.prose pre {
+  overflow-x: auto;
+}
+
 /* Typography plugin overrides for dark mode */
 .dark .prose {
   --tw-prose-body: var(--color-text);
