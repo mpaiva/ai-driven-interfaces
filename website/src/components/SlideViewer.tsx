@@ -190,22 +190,63 @@ function SlideIllustration({ order }: { order: number }) {
       </svg>
     ),
     9: () => (
-      // Skip links evolved
-      <svg viewBox="0 0 400 240" class="w-full" aria-hidden="true">
-        <g opacity="0.4">
-          <rect x="40" y="20" width="140" height="200" rx="4" fill="none" stroke={shared.border} stroke-width="1.5" />
-          <rect x="40" y="20" width="140" height="30" rx="4" fill={shared.bg} stroke={shared.border} />
-          <text x="110" y="39" text-anchor="middle" fill={shared.muted} font-size="9">Nav on top = barrier</text>
-          <path d="M110 56 L110 76" stroke="red" stroke-width="2" />
-          <text x="110" y="90" text-anchor="middle" fill="red" font-size="20">&#10007;</text>
-        </g>
-        <rect x="220" y="20" width="140" height="200" rx="4" fill="none" stroke={shared.accent} stroke-width="2" />
-        <rect x="220" y="188" width="140" height="32" rx="4" fill={shared.bg} stroke={shared.accent} stroke-width="1.5" />
-        <text x="290" y="208" text-anchor="middle" fill={shared.accent} font-size="9">Nav at bottom</text>
-        <rect x="240" y="30" width="100" height="24" rx="12" fill="none" stroke={shared.accent} stroke-width="1.5" />
-        <text x="290" y="46" text-anchor="middle" fill={shared.accent} font-size="9">Prompt here</text>
-        <text x="290" y="120" text-anchor="middle" fill={shared.accent} font-size="20">&#10003;</text>
-        <text x="290" y="140" text-anchor="middle" fill={shared.muted} font-size="8">Nothing to skip</text>
+      // Skip links evolved: side-by-side comparison, old vs new
+      <svg viewBox="0 0 400 270" class="w-full" aria-hidden="true">
+        {/* Labels */}
+        <text x="110" y="14" text-anchor="middle" fill="#b91c1c" font-size="10" font-family="var(--font-sans)" font-weight="600">Traditional layout</text>
+        <text x="290" y="14" text-anchor="middle" fill={shared.accent} font-size="10" font-family="var(--font-sans)" font-weight="600">Bottom-up layout</text>
+
+        {/* OLD: nav on top blocks keyboard users */}
+        <rect x="30" y="24" width="160" height="210" rx="6" fill="none" stroke="#b91c1c" stroke-width="1.5" opacity="0.7" />
+
+        {/* Top nav bar — the barrier */}
+        <rect x="30" y="24" width="160" height="32" rx="6" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5" opacity="0.8" />
+        <text x="110" y="44" text-anchor="middle" fill="#b91c1c" font-size="9" font-family="var(--font-sans)" font-weight="500">Navigation bar</text>
+
+        {/* Skip link band */}
+        <rect x="42" y="60" width="136" height="18" rx="3" fill="#fef2f2" stroke="#b91c1c" stroke-width="1" stroke-dasharray="3 2" />
+        <text x="110" y="73" text-anchor="middle" fill="#b91c1c" font-size="7" font-family="var(--font-sans)">← "Skip to content" link needed</text>
+
+        {/* Arrow showing keyboard user must pass nav */}
+        <path d="M110 56 L110 60" stroke="#b91c1c" stroke-width="1.5" />
+        <path d="M52 86 L52 106" stroke="#b91c1c" stroke-width="1.5" stroke-dasharray="3 2" />
+        <path d="M48 102 L52 110 L56 102" fill="none" stroke="#b91c1c" stroke-width="1.5" />
+
+        {/* Content area */}
+        <rect x="42" y="86" width="136" height="100" rx="3" fill="none" stroke={shared.border} stroke-width="1" stroke-dasharray="4 2" />
+        <text x="110" y="140" text-anchor="middle" fill={shared.muted} font-size="9" font-family="var(--font-sans)">Content area</text>
+
+        {/* Footer */}
+        <rect x="30" y="200" width="160" height="34" rx="6" fill={shared.bg} stroke={shared.border} stroke-width="1" />
+        <text x="110" y="221" text-anchor="middle" fill={shared.muted} font-size="8" font-family="var(--font-sans)">Footer</text>
+
+        {/* Problem callout */}
+        <text x="110" y="252" text-anchor="middle" fill="#b91c1c" font-size="9" font-family="var(--font-sans)" font-weight="500">Keyboard users hit nav first</text>
+
+        {/* NEW: nav at bottom, nothing to skip */}
+        <rect x="210" y="24" width="160" height="210" rx="6" fill="none" stroke={shared.accent} stroke-width="2" />
+
+        {/* Prompt at top — first thing you reach */}
+        <rect x="224" y="34" width="132" height="28" rx="14" fill="none" stroke={shared.accent} stroke-width="2" />
+        <text x="290" y="52" text-anchor="middle" fill={shared.accent} font-size="9" font-family="var(--font-sans)" font-weight="500">Prompt input</text>
+        <text x="224" y="76" fill={shared.muted} font-size="7" font-family="var(--font-sans)">← Focus lands here on load</text>
+
+        {/* Content area — open, nothing blocking */}
+        <rect x="222" y="86" width="136" height="100" rx="3" fill="none" stroke={shared.border} stroke-width="1" stroke-dasharray="4 2" />
+        <text x="290" y="130" text-anchor="middle" fill={shared.muted} font-size="9" font-family="var(--font-sans)">AI output</text>
+        <text x="290" y="146" text-anchor="middle" fill={shared.muted} font-size="8" font-family="var(--font-sans)">(grows upward)</text>
+
+        {/* Bottom nav — below content */}
+        <rect x="210" y="198" width="160" height="36" rx="6" fill={shared.bg} stroke={shared.accent} stroke-width="1.5" />
+        {['Reqs', 'Pipe', 'Reports', 'More'].map((label, i) => (
+          <text key={i} x={234 + i * 38} y={220} text-anchor="middle" fill={shared.accent} font-size="7" font-family="var(--font-sans)">{label}</text>
+        ))}
+
+        {/* Solution callout */}
+        <text x="290" y="252" text-anchor="middle" fill={shared.accent} font-size="9" font-family="var(--font-sans)" font-weight="500">Nothing to skip past</text>
+
+        {/* VS divider */}
+        <text x="200" y="138" text-anchor="middle" fill={shared.muted} font-size="10" font-family="var(--font-sans)" font-weight="700">vs</text>
       </svg>
     ),
   };
