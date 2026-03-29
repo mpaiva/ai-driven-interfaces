@@ -1090,7 +1090,7 @@ export default function SlideViewer({ slides }: Props) {
         <div class={`flex items-center justify-center ${isFullscreen ? 'flex-1 p-8 md:p-16' : 'py-16 md:py-24 px-6'}`}>
           <div class="text-center max-w-xl">
             <p class={`text-[var(--color-border)] font-light mb-4 ${isFullscreen ? 'text-7xl md:text-9xl' : 'text-5xl md:text-7xl'}`}>
-              {['', 'I', '', '', '', 'II', '', '', '', '', '', 'III', '', '', '', 'IV'][slide.order] || ''}
+              {['', '1', '', '', '', '2', '', '', '', '', '', '3', '', '', '', '4'][slide.order] || ''}
             </p>
             <h2 class={`font-bold text-[var(--color-primary)] mb-3 ${isFullscreen ? 'text-3xl md:text-5xl' : 'text-2xl md:text-3xl'}`}>
               {slide.title}
