@@ -1500,8 +1500,8 @@ function SlideIllustration({ order }: { order: number }) {
         {/* Follow-up chips */}
         {['See details', 'Compare roles', 'Export CSV'].map((l, i) => (
           <g key={i}>
-            <rect x={284 + i * 56} y="148" width={50} height="20" rx="10" fill={F.accent} opacity="0.12" stroke={F.accent} stroke-width="0.8" />
-            <text x={309 + i * 56} y="162" text-anchor="middle" fill={F.accent} font-size="6" font-family="var(--font-sans)">{l}</text>
+            <rect x={284 + i * 56} y="148" width={50} height="20" rx="10" fill={F.accent} />
+            <text x={309 + i * 56} y="162" text-anchor="middle" fill="white" font-size="6" font-family="var(--font-sans)" font-weight="500">{l}</text>
           </g>
         ))}
         <text x="365" y="200" text-anchor="middle" fill={F.accent} font-size="7" font-family="var(--font-sans)">AI suggests next actions</text>
