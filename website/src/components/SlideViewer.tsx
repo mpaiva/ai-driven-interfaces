@@ -970,29 +970,6 @@ function SlideIllustration({ order }: { order: number }) {
         <text x="378" y="362" text-anchor="middle" fill={F.accent} font-size="9" font-family="var(--font-sans)">Composed on demand</text>
       </svg>
     ),
-    23: () => (
-      // 20 pattern examples — numbered grid
-      <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
-        {/* 4x5 grid of pattern numbers */}
-        {Array.from({length: 20}, (_, i) => {
-          const col = i % 5;
-          const row = Math.floor(i / 5);
-          const cx = 80 + col * 80;
-          const cy = 60 + row * 80;
-          // Highlight a few to show variety
-          const highlights = new Set([0, 4, 9, 11, 13, 16, 19]);
-          const isHL = highlights.has(i);
-          return (
-            <g key={i}>
-              <circle cx={cx} cy={cy} r="26" fill={isHL ? F.accent : 'none'} fill-opacity={isHL ? 0.1 : 0} stroke={isHL ? F.accent : F.border} stroke-width={isHL ? 2 : 1.2} />
-              <text x={cx} y={cy + 5} text-anchor="middle" fill={isHL ? F.accent : F.muted} font-size="12" font-family="var(--font-sans)" font-weight={isHL ? '700' : '400'}>{i + 1}</text>
-            </g>
-          );
-        })}
-        {/* Bottom label */}
-        <text x="240" y="360" text-anchor="middle" fill={F.muted} font-size="9" font-family="var(--font-sans)">20 examples from the full catalog of 71 patterns</text>
-      </svg>
-    ),
     22: () => (
       // 71 Patterns overview — grid of category labels
       <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
@@ -1066,77 +1043,7 @@ function SlideIllustration({ order }: { order: number }) {
         <text x="240" y="248" text-anchor="middle" fill={F.muted} font-size="12" font-family="var(--font-sans)">Why this model is more accessible by design</text>
       </svg>
     ),
-    24: () => (
-      // Design system rationale: components flow into the AI canvas
-      <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
-        {/* Left: Design System component library */}
-        <text x="115" y="20" text-anchor="middle" fill={F.muted} font-size="9" font-family="var(--font-sans)" font-weight="600">Your Design System</text>
-        <rect x="16" y="30" width="198" height="300" rx="8" fill="none" stroke={F.border} stroke-width="1.5" />
-
-        {/* Component cards */}
-        {['Modal', 'Data Table', 'Form', 'Card', 'Wizard', 'Toast'].map((name, i) => {
-          const row = Math.floor(i / 2);
-          const col = i % 2;
-          const x = 28 + col * 96;
-          const y = 44 + row * 88;
-          return (
-            <g key={i}>
-              <rect x={x} y={y} width={86} height={74} rx="4" fill={F.bg} stroke={F.border} stroke-width="1.2" />
-              {/* Mini wireframe inside each */}
-              <rect x={x + 8} y={y + 8} width={70} height="36" rx="2" fill="none" stroke={F.border} stroke-width="0.8" stroke-dasharray="2 2" />
-              <text x={x + 43} y={y + 64} text-anchor="middle" fill={F.text} font-size="8" font-family="var(--font-sans)" font-weight="500">{name}</text>
-            </g>
-          );
-        })}
-
-        <text x="115" y="348" text-anchor="middle" fill={F.muted} font-size="7" font-family="var(--font-sans)">Already built. Already accessible.</text>
-
-        {/* Arrow: components flow into AI */}
-        <path d="M218 180 L260 180" stroke={F.accent} stroke-width="2" />
-        <path d="M254 176 L262 180 L254 184" fill="none" stroke={F.accent} stroke-width="2" />
-
-        {/* Right: AI canvas using the components */}
-        <text x="365" y="20" text-anchor="middle" fill={F.accent} font-size="9" font-family="var(--font-sans)" font-weight="600">AI Canvas</text>
-        <rect x="266" y="30" width="198" height="300" rx="8" fill="none" stroke={F.accent} stroke-width="2" />
-
-        {/* AI-composed response using real components */}
-        <text x="280" y="52" fill={F.accent} font-size="7" font-family="var(--font-sans)" font-weight="600">AI response:</text>
-
-        {/* A rendered card component */}
-        <rect x="278" y="60" width="174" height="56" rx="4" fill={F.bg} stroke={F.accent} stroke-width="1.2" />
-        <circle cx="296" cy="80" r="10" fill={F.bg} stroke={F.border} stroke-width="1" />
-        <text x="296" y="84" text-anchor="middle" fill={F.accent} font-size="7" font-family="var(--font-sans)" font-weight="600">MP</text>
-        <text x="314" y="78" fill={F.text} font-size="8" font-family="var(--font-sans)" font-weight="600">Maria Pereira</text>
-        <text x="314" y="90" fill={F.muted} font-size="6.5" font-family="var(--font-sans)">94% match · Sr. Engineer</text>
-        <rect x="286" y="100" width="30" height="10" rx="5" fill={F.accent} opacity="0.12" />
-        <text x="301" y="108" text-anchor="middle" fill={F.accent} font-size="5.5" font-family="var(--font-sans)">React</text>
-        <rect x="320" y="100" width="22" height="10" rx="5" fill={F.accent} opacity="0.12" />
-        <text x="331" y="108" text-anchor="middle" fill={F.accent} font-size="5.5" font-family="var(--font-sans)">Go</text>
-
-        {/* A rendered table component */}
-        <rect x="278" y="126" width="174" height="56" rx="4" fill={F.bg} stroke={F.accent} stroke-width="1.2" />
-        <text x="286" y="142" fill={F.text} font-size="7" font-family="var(--font-sans)" font-weight="600">Open Requisitions</text>
-        <line x1="286" y1="148" x2="444" y2="148" stroke={F.border} stroke-width="0.5" />
-        {['Sr. Engineer', 'Designer', 'Analyst'].map((r, i) => (
-          <text key={i} x="286" y={160 + i * 10} fill={F.muted} font-size="6" font-family="var(--font-sans)">{r}</text>
-        ))}
-
-        {/* A modal component */}
-        <rect x="298" y="196" width="134" height="60" rx="4" fill={F.bg} stroke={F.accent} stroke-width="1.2" />
-        <text x="310" y="212" fill={F.text} font-size="7" font-family="var(--font-sans)" font-weight="600">Create Requisition</text>
-        <rect x="310" y="220" width="100" height="10" rx="2" fill="none" stroke={F.border} stroke-width="0.5" />
-        <rect x="310" y="236" width="100" height="10" rx="2" fill="none" stroke={F.border} stroke-width="0.5" />
-
-        {/* Prompt bar */}
-        <rect x="276" y="290" width="178" height="20" rx="4" fill="none" stroke={F.accent} stroke-width="0.8" opacity="0.5" />
-        <text x="290" y="304" fill={F.accent} font-size="6" font-family="var(--font-sans)" opacity="0.4">Ask anything...</text>
-        <circle cx="448" cy="300" r="6" fill={F.accent} opacity="0.4" />
-        <path d="M448 304 L448 297 M446 299 L448 296 L450 299" stroke="white" stroke-width="1" stroke-linecap="round" fill="none" />
-
-        <text x="365" y="348" text-anchor="middle" fill={F.accent} font-size="7" font-family="var(--font-sans)">Same components, reached by conversation.</text>
-      </svg>
-    ),
-    25: () => (
+    23: () => (
       // Data Table — Today: default unfiltered. New: prompt→pre-filtered
       <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
         <text x="115" y="24" text-anchor="middle" fill={F.muted} font-size="9" font-family="var(--font-sans)" font-weight="600">Today</text>
@@ -1184,7 +1091,7 @@ function SlideIllustration({ order }: { order: number }) {
         <text x="365" y="248" text-anchor="middle" fill={F.accent} font-size="7" font-family="var(--font-sans)">3 results, pre-filtered</text>
       </svg>
     ),
-    26: () => (
+    24: () => (
       // Multi-Step Wizard — Today: full page. New: floating over canvas
       <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
         <text x="115" y="24" text-anchor="middle" fill={F.muted} font-size="9" font-family="var(--font-sans)" font-weight="600">Today</text>
@@ -1237,7 +1144,7 @@ function SlideIllustration({ order }: { order: number }) {
         <path d="M448 278 L448 271 M446 273 L448 270 L450 273" stroke="white" stroke-width="1" stroke-linecap="round" fill="none" />
       </svg>
     ),
-    27: () => (
+    25: () => (
       // Share Response — Today: generic URL. New: share button→deep link
       <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
         <text x="115" y="24" text-anchor="middle" fill={F.muted} font-size="9" font-family="var(--font-sans)" font-weight="600">Today</text>
@@ -1272,7 +1179,7 @@ function SlideIllustration({ order }: { order: number }) {
         <path d="M448 278 L448 271 M446 273 L448 270 L450 273" stroke="white" stroke-width="1" stroke-linecap="round" fill="none" />
       </svg>
     ),
-    28: () => (
+    26: () => (
       // Copy to Clipboard — Today: manual selection. New: format-aware copy
       <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
         <text x="115" y="24" text-anchor="middle" fill={F.muted} font-size="9" font-family="var(--font-sans)" font-weight="600">Today</text>
@@ -1309,7 +1216,7 @@ function SlideIllustration({ order }: { order: number }) {
         <path d="M448 278 L448 271 M446 273 L448 270 L450 273" stroke="white" stroke-width="1" stroke-linecap="round" fill="none" />
       </svg>
     ),
-    29: () => (
+    27: () => (
       // Breadcrumb — Today: breadcrumb trail. New: TOC in left panel
       <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
         <text x="115" y="24" text-anchor="middle" fill={F.muted} font-size="9" font-family="var(--font-sans)" font-weight="600">Today</text>
@@ -1348,7 +1255,7 @@ function SlideIllustration({ order }: { order: number }) {
         <path d="M448 278 L448 271 M446 273 L448 270 L450 273" stroke="white" stroke-width="1" stroke-linecap="round" fill="none" />
       </svg>
     ),
-    30: () => (
+    28: () => (
       // Inline Edit — Today: navigate→edit→form. New: prompt→confirmation
       <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
         <text x="115" y="24" text-anchor="middle" fill={F.muted} font-size="9" font-family="var(--font-sans)" font-weight="600">Today</text>
@@ -1391,7 +1298,7 @@ function SlideIllustration({ order }: { order: number }) {
         <path d="M448 278 L448 271 M446 273 L448 270 L450 273" stroke="white" stroke-width="1" stroke-linecap="round" fill="none" />
       </svg>
     ),
-    31: () => (
+    29: () => (
       // Undo / Redo — Today: Ctrl+Z linear. New: audit log with reversible entries
       <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
         <text x="115" y="24" text-anchor="middle" fill={F.muted} font-size="9" font-family="var(--font-sans)" font-weight="600">Today</text>
@@ -1435,7 +1342,7 @@ function SlideIllustration({ order }: { order: number }) {
         <path d="M448 278 L448 271 M446 273 L448 270 L450 273" stroke="white" stroke-width="1" stroke-linecap="round" fill="none" />
       </svg>
     ),
-    32: () => (
+    30: () => (
       // Loading Skeleton — Today: shimmer skeletons. New: AI thinking indicator
       <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
         <text x="115" y="24" text-anchor="middle" fill={F.muted} font-size="9" font-family="var(--font-sans)" font-weight="600">Today</text>
@@ -1470,7 +1377,7 @@ function SlideIllustration({ order }: { order: number }) {
         <path d="M448 278 L448 271 M446 273 L448 270 L450 273" stroke="white" stroke-width="1" stroke-linecap="round" fill="none" />
       </svg>
     ),
-    33: () => (
+    31: () => (
       // Prompt Suggestion — Today: search autocomplete. New: AI-powered completions
       <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
         <text x="115" y="24" text-anchor="middle" fill={F.muted} font-size="9" font-family="var(--font-sans)" font-weight="600">Today</text>
@@ -1511,7 +1418,7 @@ function SlideIllustration({ order }: { order: number }) {
         <text x="365" y="230" text-anchor="middle" fill={F.accent} font-size="7" font-family="var(--font-sans)">Context-aware + tool-grounded</text>
       </svg>
     ),
-    34: () => (
+    32: () => (
       // Follow-Up Chips — Today: empty after response. New: chips below response
       <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
         <text x="115" y="24" text-anchor="middle" fill={F.muted} font-size="9" font-family="var(--font-sans)" font-weight="600">Today</text>
@@ -1551,7 +1458,7 @@ function SlideIllustration({ order }: { order: number }) {
         <path d="M448 278 L448 271 M446 273 L448 270 L450 273" stroke="white" stroke-width="1" stroke-linecap="round" fill="none" />
       </svg>
     ),
-    35: () => (
+    33: () => (
       // Confidence Indicator — Today: plain response. New: verified badge
       <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
         <text x="115" y="24" text-anchor="middle" fill={F.muted} font-size="9" font-family="var(--font-sans)" font-weight="600">Today</text>
@@ -1588,7 +1495,7 @@ function SlideIllustration({ order }: { order: number }) {
         <path d="M448 278 L448 271 M446 273 L448 270 L450 273" stroke="white" stroke-width="1" stroke-linecap="round" fill="none" />
       </svg>
     ),
-    36: () => (
+    34: () => (
       // Source Attribution — Today: no source. New: citation markers + panel
       <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
         <text x="115" y="24" text-anchor="middle" fill={F.muted} font-size="9" font-family="var(--font-sans)" font-weight="600">Today</text>
@@ -1627,7 +1534,7 @@ function SlideIllustration({ order }: { order: number }) {
         <path d="M448 278 L448 271 M446 273 L448 270 L450 273" stroke="white" stroke-width="1" stroke-linecap="round" fill="none" />
       </svg>
     ),
-    37: () => (
+    35: () => (
       // Sensitive Action Confirmation — Today: generic dialog. New: detailed confirmation
       <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
         <text x="115" y="24" text-anchor="middle" fill={F.muted} font-size="9" font-family="var(--font-sans)" font-weight="600">Today</text>
@@ -1664,7 +1571,7 @@ function SlideIllustration({ order }: { order: number }) {
         <path d="M448 278 L448 271 M446 273 L448 270 L450 273" stroke="white" stroke-width="1" stroke-linecap="round" fill="none" />
       </svg>
     ),
-    38: () => (
+    36: () => (
       // Hallucination Warning — Today: all equal. New: targeted warning badge
       <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
         <text x="115" y="24" text-anchor="middle" fill={F.muted} font-size="9" font-family="var(--font-sans)" font-weight="600">Today</text>
@@ -1707,7 +1614,7 @@ function SlideIllustration({ order }: { order: number }) {
         <path d="M448 278 L448 271 M446 273 L448 270 L450 273" stroke="white" stroke-width="1" stroke-linecap="round" fill="none" />
       </svg>
     ),
-    39: () => (
+    37: () => (
       // Voice Input — Today: mic button→text field. New: voice surface with waveform
       <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
         <text x="115" y="24" text-anchor="middle" fill={F.muted} font-size="9" font-family="var(--font-sans)" font-weight="600">Today</text>
@@ -1743,7 +1650,7 @@ function SlideIllustration({ order }: { order: number }) {
         <path d="M448 278 L448 271 M446 273 L448 270 L450 273" stroke="white" stroke-width="1" stroke-linecap="round" fill="none" />
       </svg>
     ),
-    40: () => (
+    38: () => (
       // Live Voice Conversation — Today: press-to-talk. New: continuous session
       <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
         <text x="115" y="24" text-anchor="middle" fill={F.muted} font-size="9" font-family="var(--font-sans)" font-weight="600">Today</text>
@@ -1783,7 +1690,7 @@ function SlideIllustration({ order }: { order: number }) {
         <path d="M448 278 L448 271 M446 273 L448 270 L450 273" stroke="white" stroke-width="1" stroke-linecap="round" fill="none" />
       </svg>
     ),
-    41: () => (
+    39: () => (
       // Drag to Prompt — Today: copy-paste. New: drag cards as reference tokens
       <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
         <text x="115" y="24" text-anchor="middle" fill={F.muted} font-size="9" font-family="var(--font-sans)" font-weight="600">Today</text>
@@ -1826,7 +1733,7 @@ function SlideIllustration({ order }: { order: number }) {
         <text x="365" y="220" text-anchor="middle" fill={F.accent} font-size="7" font-family="var(--font-sans)">Drag cards as reference tokens</text>
       </svg>
     ),
-    42: () => (
+    40: () => (
       // Bottom Sheet Snap Points — Today: open/closed. New: peek/half/full
       <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
         <text x="115" y="24" text-anchor="middle" fill={F.muted} font-size="9" font-family="var(--font-sans)" font-weight="600">Today</text>
@@ -1875,7 +1782,7 @@ function SlideIllustration({ order }: { order: number }) {
         <path d="M448 278 L448 271 M446 273 L448 270 L450 273" stroke="white" stroke-width="1" stroke-linecap="round" fill="none" />
       </svg>
     ),
-    43: () => (
+    41: () => (
       // Offline Mode — Today: error screen. New: saved responses + queued prompt
       <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
         <text x="115" y="24" text-anchor="middle" fill={F.muted} font-size="9" font-family="var(--font-sans)" font-weight="600">Today</text>
