@@ -1,6 +1,6 @@
 ---
 title: "Pattern: Share Response"
-order: 27
+order: 25
 slug: "pattern-share-response"
 type: "slide"
 ---

@@ -1,6 +1,6 @@
 ---
 title: "Pattern: Breadcrumb"
-order: 29
+order: 27
 slug: "pattern-breadcrumb"
 type: "slide"
 ---

@@ -1,6 +1,6 @@
 ---
 title: "Pattern: Live Voice Conversation"
-order: 40
+order: 38
 slug: "pattern-live-voice"
 type: "slide"
 ---

@@ -1,6 +1,6 @@
 ---
 title: "Pattern: Follow-Up Chips"
-order: 34
+order: 32
 slug: "pattern-follow-up-chips"
 type: "slide"
 ---

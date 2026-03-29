@@ -1,6 +1,6 @@
 ---
 title: "Pattern: Prompt Suggestion"
-order: 33
+order: 31
 slug: "pattern-prompt-suggestion"
 type: "slide"
 ---

@@ -1,6 +1,6 @@
 ---
 title: "Pattern: Confidence Indicator"
-order: 35
+order: 33
 slug: "pattern-confidence-indicator"
 type: "slide"
 ---

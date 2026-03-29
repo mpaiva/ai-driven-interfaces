@@ -1,6 +1,6 @@
 ---
 title: "Pattern: Multi-Step Wizard"
-order: 26
+order: 24
 slug: "pattern-multi-step-wizard"
 type: "slide"
 ---

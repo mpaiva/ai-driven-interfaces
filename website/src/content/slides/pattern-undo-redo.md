@@ -1,6 +1,6 @@
 ---
 title: "Pattern: Undo / Redo"
-order: 31
+order: 29
 slug: "pattern-undo-redo"
 type: "slide"
 ---

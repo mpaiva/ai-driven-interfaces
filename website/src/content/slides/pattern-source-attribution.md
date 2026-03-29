@@ -1,6 +1,6 @@
 ---
 title: "Pattern: Source Attribution"
-order: 36
+order: 34
 slug: "pattern-source-attribution"
 type: "slide"
 ---

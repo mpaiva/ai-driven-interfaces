@@ -1,6 +1,6 @@
 ---
 title: "Pattern: Sensitive Action Confirmation"
-order: 37
+order: 35
 slug: "pattern-sensitive-action"
 type: "slide"
 ---

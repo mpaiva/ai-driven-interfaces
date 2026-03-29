@@ -1,6 +1,6 @@
 ---
 title: "Pattern: Hallucination Warning"
-order: 38
+order: 36
 slug: "pattern-hallucination-warning"
 type: "slide"
 ---

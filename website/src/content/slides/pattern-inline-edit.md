@@ -1,6 +1,6 @@
 ---
 title: "Pattern: Inline Edit"
-order: 30
+order: 28
 slug: "pattern-inline-edit"
 type: "slide"
 ---

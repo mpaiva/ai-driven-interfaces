@@ -1,6 +1,6 @@
 ---
 title: "Pattern: Voice Input"
-order: 39
+order: 37
 slug: "pattern-voice-input"
 type: "slide"
 ---

@@ -1,6 +1,6 @@
 ---
 title: "Pattern: Copy to Clipboard"
-order: 28
+order: 26
 slug: "pattern-copy-to-clipboard"
 type: "slide"
 ---

@@ -1,6 +1,6 @@
 ---
 title: "Pattern: Data Table"
-order: 25
+order: 23
 slug: "pattern-data-table"
 type: "slide"
 ---

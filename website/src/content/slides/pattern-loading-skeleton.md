@@ -1,6 +1,6 @@
 ---
 title: "Pattern: Loading Skeleton"
-order: 32
+order: 30
 slug: "pattern-loading-skeleton"
 type: "slide"
 ---
