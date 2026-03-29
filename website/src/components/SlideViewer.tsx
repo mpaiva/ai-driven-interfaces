@@ -1388,7 +1388,7 @@ function SlideIllustration({ order }: { order: number }) {
 
         {/* Prompt bar at bottom */}
         <rect x="276" y="260" width="178" height="22" rx="4" fill="none" stroke={F.accent} stroke-width="1" />
-        <text x="290" y="275" fill={F.accent} font-size="7" font-family="var(--font-sans)" opacity="0.5">Ask anything...</text>
+        <text x="290" y="275" fill={F.accent} font-size="7" font-family="var(--font-mono)" opacity="0.7">/activity</text>
         <circle cx="448" cy="271" r="7" fill={F.accent} />
         <path d="M448 275 L448 268 M445 270 L448 267 L451 270" stroke="white" stroke-width="1.2" stroke-linecap="round" fill="none" />
       </svg>
