@@ -1127,29 +1127,38 @@ function SlideIllustration({ order }: { order: number }) {
 
         <text x="365" y="24" text-anchor="middle" fill={F.accent} font-size="9" font-family="var(--font-sans)" font-weight="600">New</text>
         <rect x="266" y="34" width="198" height="260" rx="6" fill="none" stroke={F.accent} stroke-width="1.5" />
-        {/* Canvas behind */}
-        <rect x="276" y="44" width="178" height="200" rx="4" fill="none" stroke={F.accent} stroke-width="0.8" stroke-dasharray="4 2" opacity="0.2" />
-        {/* Floating wizard */}
-        <rect x="290" y="60" width="140" height="150" rx="6" fill={F.bg} stroke={F.accent} stroke-width="1.5" />
-        {/* Steps */}
+
+        {/* Canvas content visible behind wizard (dimmed) */}
+        <rect x="278" y="46" width="174" height="30" rx="3" fill="none" stroke={F.border} stroke-width="0.8" opacity="0.3" />
+        <rect x="286" y="54" width="100" height="5" rx="2" fill={F.border} opacity="0.15" />
+        <rect x="286" y="63" width="70" height="5" rx="2" fill={F.border} opacity="0.1" />
+
+        {/* Floating wizard over the canvas */}
+        <rect x="284" y="86" width="168" height="134" rx="6" fill={F.bg} stroke={F.accent} stroke-width="1.5" />
+        <text x="368" y="102" text-anchor="middle" fill={F.text} font-size="7" font-family="var(--font-sans)" font-weight="600">Onboard Employee</text>
+        {/* Step indicators */}
         {[1,2,3].map((s, i) => (
           <g key={i}>
-            <circle cx={325 + i * 35} cy={78} r="8" fill={i === 0 ? F.accent : 'none'} fill-opacity={i === 0 ? 0.8 : 0} stroke={F.accent} stroke-width="1" />
-            <text x={325 + i * 35} y={82} text-anchor="middle" fill={i === 0 ? 'white' : F.accent} font-size="7" font-family="var(--font-sans)">{s}</text>
+            <circle cx={332 + i * 36} cy={118} r="8" fill={i === 0 ? F.accent : 'none'} fill-opacity={i === 0 ? 0.8 : 0} stroke={F.accent} stroke-width="1" />
+            <text x={332 + i * 36} y={122} text-anchor="middle" fill={i === 0 ? 'white' : F.accent} font-size="7" font-family="var(--font-sans)">{s}</text>
           </g>
         ))}
         {/* Form fields */}
-        <rect x="302" y="96" width="116" height="12" rx="3" fill="none" stroke={F.accent} stroke-width="0.8" />
-        <rect x="302" y="114" width="116" height="12" rx="3" fill="none" stroke={F.accent} stroke-width="0.8" />
-        {/* Minimize indicator at bottom bar */}
-        <rect x="276" y="254" width="178" height="24" rx="4" fill={F.bg} stroke={F.accent} stroke-width="1" />
-        <rect x="340" y="262" width="40" height="4" rx="2" fill={F.accent} opacity="0.4" />
-        <text x="365" y="274" text-anchor="middle" fill={F.accent} font-size="6" font-family="var(--font-sans)">minimize</text>
-        {/* Prompt bar */}
-        <rect x="276" y="264" width="178" height="20" rx="4" fill="none" stroke={F.accent} stroke-width="0.8" opacity="0.5" />
-        <text x="290" y="278" fill={F.accent} font-size="6" font-family="var(--font-sans)" opacity="0.4">Ask anything...</text>
-        <circle cx="448" cy="274" r="6" fill={F.accent} opacity="0.4" />
-        <path d="M448 278 L448 271 M446 273 L448 270 L450 273" stroke="white" stroke-width="1" stroke-linecap="round" fill="none" />
+        <text x="298" y="145" fill={F.muted} font-size="6" font-family="var(--font-sans)">Name</text>
+        <rect x="298" y="148" width="140" height="12" rx="3" fill="none" stroke={F.accent} stroke-width="0.8" />
+        <text x="298" y="173" fill={F.muted} font-size="6" font-family="var(--font-sans)">Department</text>
+        <rect x="298" y="176" width="140" height="12" rx="3" fill="none" stroke={F.accent} stroke-width="0.8" />
+        {/* Minimize + Next buttons */}
+        <rect x="298" y="198" width="56" height="14" rx="3" fill="none" stroke={F.accent} stroke-width="0.8" />
+        <text x="326" y="208" text-anchor="middle" fill={F.accent} font-size="6" font-family="var(--font-sans)">Minimize</text>
+        <rect x="388" y="198" width="50" height="14" rx="3" fill={F.accent} />
+        <text x="413" y="208" text-anchor="middle" fill="white" font-size="6" font-family="var(--font-sans)">Next</text>
+
+        {/* Prompt bar at bottom */}
+        <rect x="276" y="260" width="178" height="22" rx="4" fill="none" stroke={F.accent} stroke-width="1" />
+        <text x="290" y="275" fill={F.accent} font-size="7" font-family="var(--font-sans)" opacity="0.5">"onboard new employee"</text>
+        <circle cx="448" cy="271" r="7" fill={F.accent} />
+        <path d="M448 275 L448 268 M445 270 L448 267 L451 270" stroke="white" stroke-width="1.2" stroke-linecap="round" fill="none" />
       </svg>
     ),
     25: () => (
