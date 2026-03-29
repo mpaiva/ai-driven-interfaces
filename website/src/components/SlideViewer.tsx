@@ -1501,7 +1501,7 @@ function SlideIllustration({ order }: { order: number }) {
         {['See details', 'Compare roles', 'Export CSV'].map((l, i) => (
           <g key={i}>
             <rect x={284 + i * 56} y="148" width={50} height="20" rx="10" fill={F.accent} />
-            <text x={309 + i * 56} y="162" text-anchor="middle" fill="white" font-size="6" font-family="var(--font-sans)" font-weight="500">{l}</text>
+            <text x={309 + i * 56} y="158" text-anchor="middle" dominant-baseline="central" fill="white" font-size="6" font-family="var(--font-sans)" font-weight="500">{l}</text>
           </g>
         ))}
         <text x="365" y="200" text-anchor="middle" fill={F.accent} font-size="7" font-family="var(--font-sans)">AI suggests next actions</text>
