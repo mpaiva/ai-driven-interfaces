@@ -31,8 +31,10 @@
 body{margin:0;padding:0;height:100vh;overflow:hidden;font-family:var(--font-sans,system-ui,sans-serif)}
 .app{display:flex;flex-direction:column;height:100vh;max-width:1200px;margin:0 auto;background:var(--color-background-primary);border-left:1px solid var(--color-border-tertiary);border-right:1px solid var(--color-border-tertiary);overflow:hidden;position:relative;font-family:var(--font-sans,system-ui,sans-serif)}
 .canvas{flex:1;position:relative;overflow:hidden}
-.side-panel{position:absolute;top:0;bottom:0;width:220px;background:var(--color-background-primary);border-right:1px solid var(--color-border-tertiary);display:flex;flex-direction:column;z-index:4;transform:translateX(-100%);transition:transform 0.25s ease,box-shadow 0.25s ease;overflow:hidden}
+.side-panel{position:absolute;top:0;bottom:0;width:220px;background:var(--color-background-primary);border-right:1px solid var(--color-border-tertiary);display:flex;flex-direction:column;z-index:4;transform:translateX(-100%);transition:transform 0.25s ease,box-shadow 0.25s ease;overflow:hidden;visibility:hidden}
+.side-panel.left.open{visibility:visible}
 .side-panel.right{width:200px;left:auto;right:0;border-right:none;border-left:1px solid var(--color-border-tertiary);transform:translateX(100%)}
+.right-open .side-panel.right{visibility:visible}
 .side-panel.left{left:0}
 .side-panel.left.open{transform:translateX(0);box-shadow:2px 0 8px rgba(0,0,0,.06)}
 .right-open .side-panel.right,.both-open .side-panel.right{transform:translateX(0);box-shadow:-2px 0 8px rgba(0,0,0,.06)}
@@ -154,10 +156,46 @@ body{margin:0;padding:0;height:100vh;overflow:hidden;font-family:var(--font-sans
 .more-menu-item:hover,.more-menu-item.active{background:var(--color-background-secondary);color:var(--color-text-primary)}
 .more-menu-item svg{width:14px;height:14px;flex-shrink:0}
 .more-divider{height:1px;background:var(--color-border-tertiary);margin:4px 0}
+.user-menu{position:fixed;bottom:56px;width:220px;background:var(--color-background-primary);border:1px solid var(--color-border-tertiary);border-radius:10px;padding:6px;z-index:60;box-shadow:0 -4px 16px rgba(0,0,0,.1);display:none;font-family:var(--font-sans,system-ui,sans-serif)}
+.user-menu.open{display:block;animation:slideUp .15s ease}
+.user-menu-header{display:flex;align-items:center;gap:10px;padding:10px;margin-bottom:4px}
+.user-menu-avatar{width:36px;height:36px;border-radius:50%;background:var(--color-background-secondary);border:1px solid var(--color-border-tertiary);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:var(--color-text-secondary);flex-shrink:0}
+.user-menu-info{flex:1;min-width:0}
+.user-menu-name{font-size:13px;font-weight:500;color:var(--color-text-primary)}
+.user-menu-email{font-size:11px;color:var(--color-text-tertiary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prefs-modal{width:94%;max-width:1040px;padding:0;overflow:hidden;min-height:520px;max-height:80vh;display:flex;flex-direction:column}
+.prefs-header{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--color-border-tertiary)}
+.prefs-header h2{margin:0;font-size:15px;font-weight:500;color:var(--color-text-primary)}
+.prefs-layout{display:grid;grid-template-columns:170px 1fr;flex:1;min-height:0}
+.prefs-sidebar{background:var(--color-background-secondary);border-right:1px solid var(--color-border-tertiary);padding:10px 8px;overflow-y:auto;display:flex;flex-direction:column;gap:2px}
+.prefs-nav-item{padding:7px 10px;border-radius:6px;font-size:12px;color:var(--color-text-secondary);cursor:pointer;border:none;background:none;width:100%;text-align:left;font-family:inherit;transition:background .1s;display:flex;align-items:center;gap:8px}
+.prefs-nav-item:hover{background:var(--color-background-primary)}
+.prefs-nav-item.active{background:var(--color-text-info);color:white}
+.prefs-nav-item svg{width:14px;height:14px;flex-shrink:0}
+.prefs-content{padding:16px 20px;overflow-y:auto}
+.prefs-content h3{font-size:14px;font-weight:500;color:var(--color-text-primary);margin-bottom:4px}
+.prefs-content .prefs-desc{font-size:12px;color:var(--color-text-tertiary);margin-bottom:16px}
+.pref-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--color-border-tertiary);gap:16px}
+.pref-row:last-child{border-bottom:none}
+.pref-label{font-size:12px;color:var(--color-text-primary)}
+.pref-sub{font-size:10px;color:var(--color-text-tertiary);margin-top:2px}
+.pref-toggle{position:relative;width:36px;height:20px;flex-shrink:0}
+.pref-toggle input{opacity:0;width:0;height:0}
+.pref-toggle .slider{position:absolute;inset:0;background:var(--color-border-secondary);border-radius:10px;cursor:pointer;transition:background .2s}
+.pref-toggle .slider::before{content:'';position:absolute;width:16px;height:16px;left:2px;top:2px;background:white;border-radius:50%;transition:transform .2s}
+.pref-toggle input:checked+.slider{background:var(--color-text-info)}
+.pref-toggle input:checked+.slider::before{transform:translateX(16px)}
+.pref-radio-group{display:flex;gap:0;border:1px solid var(--color-border-tertiary);border-radius:6px;overflow:hidden;flex-shrink:0}
+.pref-radio{padding:4px 10px;font-size:11px;border:none;background:none;cursor:pointer;font-family:inherit;color:var(--color-text-secondary);border-right:1px solid var(--color-border-tertiary);transition:all .1s}
+.pref-radio:last-child{border-right:none}
+.pref-radio.active{background:var(--color-text-info);color:white}
 .dark :root,.dark{--color-background-primary:#1a1a2e;--color-background-secondary:#16213e;--color-background-info:#1a2744;--color-background-warning:#2e2412;--color-text-primary:#e8eaed;--color-text-secondary:#9aa0a6;--color-text-tertiary:#5f6368;--color-text-info:#8ab4f8;--color-text-warning:#fdd663;--color-border-primary:#e8eaed;--color-border-secondary:#3c4043;--color-border-tertiary:#2d2d3d;--color-border-warning:#5c4a1e}
 .dark body{background:#0f0f1a}
 .dark .nav-logo{background:var(--color-text-primary)}
-.dark .send-btn{background:var(--color-text-primary)}
+.dark .send-btn{background:#e8eaed}
+.dark .send-btn svg{stroke:#1a1a2e}
+.dark *:focus-visible{outline-color:#facc15}
+.dark .prompt-input:focus-visible{border-color:#facc15;box-shadow:0 0 0 3px rgba(250,204,21,.3)}
 .module-option{padding:8px 10px;border-radius:6px;font-size:12px;color:var(--color-text-secondary);cursor:pointer;border:none;background:none;width:100%;text-align:left;font-family:inherit;display:flex;align-items:center;gap:8px;transition:background .15s}
 .module-option:hover{background:var(--color-background-secondary);color:var(--color-text-primary)}
 .module-option.active{color:var(--color-text-primary);font-weight:500}
@@ -213,17 +251,31 @@ body{margin:0;padding:0;height:100vh;overflow:hidden;font-family:var(--font-sans
 .hist-option{padding:6px 10px;border-radius:6px;font-size:12px;color:var(--color-text-secondary);cursor:pointer;border:none;background:none;width:100%;text-align:left;font-family:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hist-option:hover,.hist-option[aria-selected="true"]{background:var(--color-background-secondary);color:var(--color-text-primary)}
 .orientation-announce{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
-.skip-nav{position:fixed;top:0;left:0;right:0;z-index:60;background:var(--color-text-primary);padding:10px 20px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;transform:translateY(-100%);transition:transform .2s ease;box-shadow:0 4px 16px rgba(0,0,0,.2);font-family:var(--font-sans,system-ui,sans-serif)}
-.skip-nav:focus-within{transform:translateY(0)}
-.skip-nav::before{content:'Navigate to:';font-size:11px;color:rgba(255,255,255,.5);margin-right:4px;font-family:inherit}
-.skip-link{font-size:11px;color:var(--color-background-primary);text-decoration:none;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.15);cursor:pointer;font-family:inherit;padding:5px 12px;border-radius:20px;transition:all .15s}
-.skip-link:hover{background:rgba(255,255,255,.22)}
-.skip-link:focus-visible{outline:3px solid #60a5fa;outline-offset:2px;background:rgba(255,255,255,.2)}
+.shortcut-panel{position:fixed;top:12px;left:12px;width:320px;max-height:calc(100vh - 24px);overflow-y:auto;background:var(--color-background-primary);border:1px solid var(--color-border-tertiary);border-radius:12px;padding:16px;z-index:60;box-shadow:0 4px 24px rgba(0,0,0,.12);display:none;font-family:var(--font-sans,system-ui,sans-serif)}
+.shortcut-panel.open{display:block;animation:fadeIn .15s ease}
+.sc-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.sc-title{font-size:14px;font-weight:600;color:var(--color-text-primary)}
+.sc-close{background:none;border:none;cursor:pointer;color:var(--color-text-tertiary);font-size:14px;padding:2px;border-radius:4px}
+.sc-close:hover{color:var(--color-text-primary)}
+.sc-section{font-size:10px;font-weight:600;color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:.08em;margin:12px 0 6px;padding:0 4px}
+.sc-section:first-of-type{margin-top:0}
+.sc-row{display:flex;align-items:center;justify-content:space-between;padding:6px 8px;border-radius:6px;transition:background .1s;gap:12px}
+.sc-row:hover,.sc-row.active{background:var(--color-background-secondary)}
+.sc-link{font-size:12px;color:var(--color-text-info);cursor:pointer;background:none;border:none;font-family:inherit;text-align:left;padding:0}
+.sc-link:hover{text-decoration:underline}
+.sc-label{font-size:12px;color:var(--color-text-secondary)}
+.sc-keys{display:flex;align-items:center;gap:3px;flex-shrink:0}
+kbd{display:inline-block;font-size:10px;font-family:var(--font-sans,system-ui,sans-serif);color:var(--color-text-secondary);background:var(--color-background-secondary);border:1px solid var(--color-border-secondary);border-radius:4px;padding:2px 6px;min-width:20px;text-align:center;box-shadow:0 1px 0 var(--color-border-secondary);line-height:1.4}
+.sc-plus{font-size:9px;color:var(--color-text-tertiary)}
+.sc-divider{height:1px;background:var(--color-border-tertiary);margin:8px 0}
+.sc-info{display:flex;align-items:flex-start;gap:8px;padding:8px 10px;background:var(--color-background-secondary);border-radius:8px;margin-top:12px;font-size:11px;color:var(--color-text-tertiary);line-height:1.5}
+.sc-info-icon{flex-shrink:0;width:16px;height:16px;border-radius:50%;background:var(--color-text-info);color:white;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700}
 .streaming-chunk{opacity:0;animation:chunkFade .3s ease forwards}
 @keyframes chunkFade{from{opacity:0}to{opacity:1}}
 .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:50;display:flex;align-items:center;justify-content:center;animation:fadeIn .2s ease}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 .modal-dialog{background:var(--color-background-primary);border-radius:var(--border-radius-lg);padding:20px;width:90%;max-width:440px;box-shadow:0 8px 30px rgba(0,0,0,.15);animation:slideUp .25s ease}
+.modal-dialog.prefs-modal{max-width:720px;width:90%}
 .modal-dialog h2{font-size:15px;font-weight:500;color:var(--color-text-primary);margin-bottom:12px}
 .modal-field{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}
 .modal-field label{font-size:11px;color:var(--color-text-secondary)}
@@ -251,10 +303,9 @@ body{margin:0;padding:0;height:100vh;overflow:hidden;font-family:var(--font-sans
 
 
 <!-- DOM order follows Appendix B: main → left panel → right panel → prompt → control center -->
-<div id="focus-reset" tabindex="-1" style="position:absolute;top:0;left:0;width:1px;height:1px;overflow:hidden"></div>
-<nav class="skip-nav" id="skip-nav" aria-label="Skip to landmark">
+<div class="shortcut-panel" id="shortcut-panel" role="region" aria-label="Keyboard shortcuts">
   <!-- Rendered dynamically per module -->
-</nav>
+</div>
 <div class="app" id="app">
   <div class="canvas" id="canvas">
     <main aria-label="AI output" class="ai-output" id="ai-output" aria-live="polite" aria-relevant="additions">
@@ -300,7 +351,7 @@ body{margin:0;padding:0;height:100vh;overflow:hidden;font-family:var(--font-sans
         <input class="prompt-input" id="prompt-input" placeholder="Ask anything... (/ for commands, ↑↓ for history)"
           role="combobox" aria-label="Ask anything" aria-expanded="false" aria-autocomplete="list"
           aria-controls="slash-dropdown"
-          onkeydown="handlePromptKey(event)" oninput="handlePromptInput(event)" />
+          onkeydown="handlePromptKey(event)" oninput="handlePromptInput(event)" onblur="setTimeout(closeSlash,100)" />
         <div class="slash-dropdown" id="slash-dropdown" role="listbox" aria-label="Commands"></div>
         <div class="hist-dropdown" id="hist-dropdown" role="listbox" aria-label="Prompt history"></div>
       </div>
@@ -342,7 +393,7 @@ body{margin:0;padding:0;height:100vh;overflow:hidden;font-family:var(--font-sans
       </div>
     </nav>
     <section aria-label="Notifications" aria-live="polite" aria-atomic="false" id="notif-zone" class="notif-inline"></section>
-    <div class="user-circle" role="button" aria-label="User session and audit log" onclick="toggleAuditLog()" tabindex="0">MP</div>
+    <div class="user-circle" role="button" aria-label="User menu" aria-haspopup="true" aria-expanded="false" onclick="toggleUserMenu()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleUserMenu()}" tabindex="0">MP</div>
   </section>
 
   <div id="bottom-panel-zone"></div>
@@ -352,6 +403,7 @@ body{margin:0;padding:0;height:100vh;overflow:hidden;font-family:var(--font-sans
   <div id="orientation-announce" class="orientation-announce" aria-live="assertive" role="status"></div>
 </div>
 <div class="more-menu" id="more-menu" role="menu" aria-label="More options"></div>
+<div class="user-menu" id="user-menu" role="menu" aria-label="User menu"></div>
 
 <script>
 const S = {
@@ -368,7 +420,8 @@ const S = {
   slashIdx:-1,
   panel1Open:false,
   panel2Open:false,
-  auditLog:[]
+  auditLog:[],
+  firstTab:true
 };
 
 // Role-aware conversation starters (Section 2.2, 8.4)
@@ -621,12 +674,6 @@ function handlePromptKey(event) {
     if (event.key === 'ArrowUp') { event.preventDefault(); slashNav(-1); return; }
     if (event.key === 'Enter' && S.slashIdx >= 0) { event.preventDefault(); slashSelect(); return; }
     if (event.key === 'Escape') { event.preventDefault(); closeSlash(); return; }
-  }
-  // Spatial orientation tool (Section 7.8) — ? key with empty input
-  if (event.key === '?' && !document.getElementById('prompt-input').value) {
-    event.preventDefault();
-    announceOrientation();
-    return;
   }
   if (event.key === 'Enter') submitPrompt();
   else if (event.key === 'ArrowUp') { event.preventDefault(); historyUp(); }
@@ -882,7 +929,7 @@ function toggleRespHistory() {
     dd.classList.add('open');
     btn.setAttribute('aria-expanded', 'true');
     dd.addEventListener('keydown', handleRespHistKeys);
-    dd.addEventListener('focusout', handleRespHistBlur);
+    btn.parentElement.addEventListener('focusout', handleRespHistBlur);
     respHistIdx = 0;
     focusRespHistItem(0);
   }
@@ -929,8 +976,9 @@ function focusRespHistItem(i) {
 function handleRespHistBlur(e) {
   const dd = document.getElementById('resp-hist-dropdown');
   const toggle = document.getElementById('hist-toggle');
+  const wrapper = toggle.parentElement;
   setTimeout(() => {
-    if (!dd.contains(document.activeElement) && document.activeElement !== toggle) {
+    if (!wrapper.contains(document.activeElement)) {
       closeRespHistory();
     }
   }, 10);
@@ -938,10 +986,11 @@ function handleRespHistBlur(e) {
 
 function closeRespHistory() {
   const dd = document.getElementById('resp-hist-dropdown');
+  const btn = document.getElementById('hist-toggle');
   dd.classList.remove('open');
   dd.removeEventListener('keydown', handleRespHistKeys);
-  dd.removeEventListener('focusout', handleRespHistBlur);
-  document.getElementById('hist-toggle').setAttribute('aria-expanded', 'false');
+  btn.parentElement.removeEventListener('focusout', handleRespHistBlur);
+  btn.setAttribute('aria-expanded', 'false');
   respHistIdx = -1;
 }
 
@@ -1078,7 +1127,7 @@ function switchModule(id) {
   renderModuleNav();
   renderPanels();
   renderStarters();
-  renderSkipNav();
+  renderShortcutPanel();
   syncCanvas();
   // Announce module switch via orientation system (Section 7.8)
   const el = document.getElementById('orientation-announce');
@@ -1086,8 +1135,8 @@ function switchModule(id) {
   setTimeout(() => {
     el.textContent = `Switched to ${m.label}. Available: ${m.panels[0].label}, ${m.panels[1].label}. Ask anything or type / for commands.`;
   }, 50);
-  // Move focus to top so next Tab reveals skip nav with updated landmarks
-  document.getElementById('focus-reset').focus();
+  // Return focus to prompt (stable home base)
+  document.getElementById('prompt-input').focus();
 }
 
 function renderModuleNav() {
@@ -1248,6 +1297,190 @@ function handleMoreAction(label) {
   showNotifMsg(`${label} — coming soon`);
 }
 
+// User menu
+const USER_MENU_ITEMS = [
+  {label:'My Profile', icon:'<path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/>'},
+  {label:'Preferences', icon:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/>'},
+  {label:'My Organization', icon:'<path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>'},
+  {type:'divider'},
+  {label:'Audit Log', icon:'<path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>'},
+  {label:'My Activity', icon:'<polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>'},
+  {type:'divider'},
+  {label:'Sign Out', icon:'<path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>'},
+];
+
+let userMenuIdx = -1;
+function toggleUserMenu() {
+  const menu = document.getElementById('user-menu');
+  const btn = document.querySelector('.user-circle');
+  if (menu.classList.contains('open')) { closeUserMenu(); return; }
+  userMenuIdx = 0;
+  let btnIdx = 0;
+  const itemsHTML = USER_MENU_ITEMS.map(item => {
+    if (item.type === 'divider') return '<div class="more-divider" role="separator"></div>';
+    const idx = btnIdx++;
+    return `<button class="more-menu-item ${idx===0?'active':''}" role="menuitem" id="um-opt-${idx}" onclick="handleUserMenuAction('${item.label}')" onmouseenter="focusUserMenuItem(${idx})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">${item.icon}</svg>${item.label}</button>`;
+  }).join('');
+  menu.innerHTML = `<div class="user-menu-header"><div class="user-menu-avatar">MP</div><div class="user-menu-info"><div class="user-menu-name">Marcelo Paiva</div><div class="user-menu-email">marcelo@clearco.com</div></div></div><div class="more-divider"></div>${itemsHTML}`;
+  const rect = btn.getBoundingClientRect();
+  menu.style.right = (window.innerWidth - rect.right) + 'px';
+  menu.classList.add('open');
+  btn.setAttribute('aria-expanded', 'true');
+  menu.addEventListener('keydown', handleUserMenuKeys);
+  menu.addEventListener('focusout', handleUserMenuBlur);
+  menu.querySelector('.active')?.focus();
+}
+
+function closeUserMenu() {
+  const menu = document.getElementById('user-menu');
+  menu.classList.remove('open');
+  menu.removeEventListener('keydown', handleUserMenuKeys);
+  menu.removeEventListener('focusout', handleUserMenuBlur);
+  document.querySelector('.user-circle').setAttribute('aria-expanded', 'false');
+  userMenuIdx = -1;
+}
+
+function handleUserMenuKeys(e) {
+  const opts = document.querySelectorAll('#user-menu .more-menu-item');
+  if (e.key === 'ArrowDown') { e.preventDefault(); userMenuIdx = Math.min(userMenuIdx + 1, opts.length - 1); focusUserMenuItem(userMenuIdx); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); userMenuIdx = Math.max(userMenuIdx - 1, 0); focusUserMenuItem(userMenuIdx); }
+  else if (e.key === 'Escape') { e.preventDefault(); closeUserMenu(); document.querySelector('.user-circle').focus(); }
+  else if (e.key === 'Enter') { e.preventDefault(); opts[userMenuIdx]?.click(); }
+}
+
+function focusUserMenuItem(i) {
+  userMenuIdx = i;
+  const opts = document.querySelectorAll('#user-menu .more-menu-item');
+  opts.forEach((o, j) => o.classList.toggle('active', j === i));
+  opts[i]?.focus();
+}
+
+function handleUserMenuBlur(e) {
+  const menu = document.getElementById('user-menu');
+  setTimeout(() => { if (!menu.contains(document.activeElement)) closeUserMenu(); }, 10);
+}
+
+function handleUserMenuAction(label) {
+  closeUserMenu();
+  if (label === 'Audit Log') { toggleAuditLog(); return; }
+  if (label === 'Preferences') { openPreferences(); return; }
+  if (label === 'My Profile') { showAsResponse('My Profile', `<div class="candidate-card"><div class="avatar">MP</div><div style="flex:1"><div class="cname">Marcelo Paiva</div><div class="crole">UX Designer & Accessibility Specialist</div><div class="ctags"><span class="tag">ClearCompany</span><span class="tag">Design</span><span class="tag">A11y</span></div></div></div><div class="stat-grid" style="margin-top:12px"><div class="stat-card"><div class="stat-label">Role</div><div class="stat-val" style="font-size:14px">UX Lead</div></div><div class="stat-card"><div class="stat-label">Department</div><div class="stat-val" style="font-size:14px">Product</div></div><div class="stat-card"><div class="stat-label">Location</div><div class="stat-val" style="font-size:14px">Remote</div></div><div class="stat-card"><div class="stat-label">Joined</div><div class="stat-val" style="font-size:14px">2021</div></div></div>`); return; }
+  if (label === 'My Organization') { showAsResponse('My Organization', `<p class="response-text"><strong>ClearCompany</strong> — Talent Management Platform</p><div style="display:flex;flex-direction:column;gap:5px;margin-top:8px"><div class="req-row"><div class="rdot open"></div><div><div class="rname">Engineering</div><div style="font-size:10px;color:var(--color-text-tertiary)">42 employees · 4 open roles</div></div></div><div class="req-row"><div class="rdot open"></div><div><div class="rname">Product & Design</div><div style="font-size:10px;color:var(--color-text-tertiary)">18 employees · 2 open roles</div></div></div><div class="req-row"><div class="rdot review"></div><div><div class="rname">Analytics</div><div style="font-size:10px;color:var(--color-text-tertiary)">12 employees · 1 open role</div></div></div><div class="req-row"><div class="rdot open"></div><div><div class="rname">Operations</div><div style="font-size:10px;color:var(--color-text-tertiary)">24 employees · 0 open roles</div></div></div></div>`); return; }
+  if (label === 'My Activity') { showAsResponse('My Activity', `<p class="response-text">Your recent activity across all modules.</p><div style="display:flex;flex-direction:column;gap:5px;margin-top:8px"><div class="req-row"><div class="rdot open"></div><div><div class="rname">Reviewed 3 candidates</div><div style="font-size:10px;color:var(--color-text-tertiary)">Recruiting · 2 hours ago</div></div></div><div class="req-row"><div class="rdot review"></div><div><div class="rname">Created requisition: Senior Engineer</div><div style="font-size:10px;color:var(--color-text-tertiary)">Recruiting · Yesterday</div></div></div><div class="req-row"><div class="rdot open"></div><div><div class="rname">Approved time off request</div><div style="font-size:10px;color:var(--color-text-tertiary)">Time & Attendance · 2 days ago</div></div></div><div class="req-row"><div class="rdot review"></div><div><div class="rname">Submitted performance review</div><div style="font-size:10px;color:var(--color-text-tertiary)">Performance · Last week</div></div></div></div>`); return; }
+  showNotifMsg(`${label} — coming soon`);
+}
+
+function showAsResponse(title, html) {
+  const empty = document.getElementById('empty-state');
+  if (empty) empty.remove();
+  const id = 'r' + Date.now();
+  S.responses.push({id, title, prompt: title.toLowerCase()});
+  const sec = document.createElement('section');
+  sec.className = 'response-section';
+  sec.id = id;
+  sec.setAttribute('tabindex', '-1');
+  sec.setAttribute('aria-label', title);
+  sec.innerHTML = `<h1>${title}</h1>${html}`;
+  document.getElementById('ai-output').insertBefore(sec, document.getElementById('ai-output').firstChild);
+  sec.focus();
+  refreshTOC();
+}
+
+// Preferences modal (macOS-style)
+const PREFS_SECTIONS = [
+  {id:'general', label:'General', icon:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/>'},
+  {id:'appearance', label:'Appearance', icon:'<circle cx="12" cy="12" r="10"/><path d="M12 2a7 7 0 000 20 4 4 0 004-4 3 3 0 00-3-3H9a2 2 0 010-4h.5"/>'},
+  {id:'notifications', label:'Notifications', icon:'<path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/>'},
+  {id:'ai', label:'AI Behavior', icon:'<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>'},
+  {id:'a11y', label:'Accessibility', icon:'<circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/>'},
+  {id:'privacy', label:'Data & Privacy', icon:'<rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/>'},
+  {id:'integrations', label:'Integrations', icon:'<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>'},
+];
+
+function toggle(id) { return `<label class="pref-toggle"><input type="checkbox" id="${id}" checked><span class="slider"></span></label>`; }
+function toggleOff(id) { return `<label class="pref-toggle"><input type="checkbox" id="${id}"><span class="slider"></span></label>`; }
+function sel(id, opts) { return `<select class="filter-select" id="${id}" style="width:auto;min-width:120px">${opts.map(o => `<option>${o}</option>`).join('')}</select>`; }
+
+const PREFS_CONTENT = {
+  general: () => `<h3>General</h3><p class="prefs-desc">Core application settings.</p>
+    <div class="pref-row"><div><div class="pref-label">Theme</div><div class="pref-sub">Choose your preferred appearance</div></div><div class="pref-radio-group"><button class="pref-radio" onclick="setRadio(this)">Light</button><button class="pref-radio active" onclick="setRadio(this)">System</button><button class="pref-radio" onclick="setRadio(this)">Dark</button></div></div>
+    <div class="pref-row"><div><div class="pref-label">Language</div></div>${sel('pref-lang',['English','Spanish','Portuguese','French'])}</div>
+    <div class="pref-row"><div><div class="pref-label">Date format</div></div>${sel('pref-date',['MM/DD/YYYY','DD/MM/YYYY','YYYY-MM-DD'])}</div>
+    <div class="pref-row"><div><div class="pref-label">Default module</div><div class="pref-sub">Module shown on startup</div></div>${sel('pref-mod',['Recruiting','Performance','Onboarding','Time & Attendance','Compensation'])}</div>`,
+  appearance: () => `<h3>Appearance</h3><p class="prefs-desc">Customize how the interface looks.</p>
+    <div class="pref-row"><div><div class="pref-label">Font size</div></div>${sel('pref-font',['Small','Medium','Large'])}</div>
+    <div class="pref-row"><div><div class="pref-label">Compact mode</div><div class="pref-sub">Reduce spacing between elements</div></div>${toggleOff('pref-compact')}</div>
+    <div class="pref-row"><div><div class="pref-label">Side panel width</div></div>${sel('pref-pw',['Narrow (180px)','Default (220px)','Wide (280px)'])}</div>`,
+  notifications: () => `<h3>Notifications</h3><p class="prefs-desc">Control how you receive updates.</p>
+    <div class="pref-row"><div><div class="pref-label">Email notifications</div><div class="pref-sub">Receive email for important updates</div></div>${toggle('pref-email')}</div>
+    <div class="pref-row"><div><div class="pref-label">Sound</div><div class="pref-sub">Play a sound for new notifications</div></div>${toggleOff('pref-sound')}</div>
+    <div class="pref-row"><div><div class="pref-label">Desktop alerts</div><div class="pref-sub">Show browser notifications</div></div>${toggle('pref-desktop')}</div>`,
+  ai: () => `<h3>AI Behavior</h3><p class="prefs-desc">Configure how the AI assistant responds.</p>
+    <div class="pref-row"><div><div class="pref-label">Auto-suggest</div><div class="pref-sub">Show suggestions as you type</div></div>${toggle('pref-suggest')}</div>
+    <div class="pref-row"><div><div class="pref-label">Confidence indicators</div><div class="pref-sub">Show data source confidence on responses</div></div>${toggle('pref-confidence')}</div>
+    <div class="pref-row"><div><div class="pref-label">Follow-up chips</div><div class="pref-sub">Show suggested follow-up questions</div></div>${toggle('pref-followup')}</div>
+    <div class="pref-row"><div><div class="pref-label">Streaming responses</div><div class="pref-sub">Animate response content as it loads</div></div>${toggle('pref-stream')}</div>`,
+  a11y: () => `<h3>Accessibility</h3><p class="prefs-desc">Adapt the interface to your needs.</p>
+    <div class="pref-row"><div><div class="pref-label">Reduce motion</div><div class="pref-sub">Minimize animations and transitions</div></div>${toggleOff('pref-motion')}</div>
+    <div class="pref-row"><div><div class="pref-label">High contrast</div><div class="pref-sub">Increase color contrast for readability</div></div>${toggleOff('pref-contrast')}</div>
+    <div class="pref-row"><div><div class="pref-label">Screen reader hints</div><div class="pref-sub">Add extra descriptive text for assistive technology</div></div>${toggle('pref-sr')}</div>
+    <div class="pref-row"><div><div class="pref-label">Show shortcuts on load</div><div class="pref-sub">Display keyboard shortcut panel on first visit</div></div>${toggle('pref-shortcuts')}</div>`,
+  privacy: () => `<h3>Data & Privacy</h3><p class="prefs-desc">Manage your data and privacy settings.</p>
+    <div class="pref-row"><div><div class="pref-label">Audit log retention</div><div class="pref-sub">How long to keep action history</div></div>${sel('pref-retention',['30 days','90 days','1 year','Forever'])}</div>
+    <div class="pref-row"><div><div class="pref-label">Export my data</div><div class="pref-sub">Download all your data as JSON</div></div><button class="mini-form-btn secondary" onclick="showNotifMsg('Data export started')">Export</button></div>
+    <div class="pref-row"><div><div class="pref-label">Clear conversation history</div><div class="pref-sub">Remove all AI responses from this session</div></div><button class="mini-form-btn secondary" onclick="showNotifMsg('History cleared')">Clear</button></div>`,
+  integrations: () => `<h3>Integrations</h3><p class="prefs-desc">Connected services and tools.</p>
+    <div class="pref-row"><div><div class="pref-label">Slack</div><div class="pref-sub">Send notifications to Slack channels</div></div><button class="mini-form-btn secondary">Connect</button></div>
+    <div class="pref-row"><div><div class="pref-label">Google Calendar</div><div class="pref-sub">Sync interview schedules</div></div><button class="mini-form-btn secondary" style="opacity:.5" disabled>Connected</button></div>
+    <div class="pref-row"><div><div class="pref-label">Jira</div><div class="pref-sub">Link requisitions to Jira tickets</div></div><button class="mini-form-btn secondary">Connect</button></div>
+    <div class="pref-row"><div><div class="pref-label">GitHub</div><div class="pref-sub">Import candidate profiles from repos</div></div><button class="mini-form-btn secondary">Connect</button></div>`,
+};
+
+function openPreferences() {
+  const mc = document.getElementById('modal-container');
+  const sidebar = PREFS_SECTIONS.map(s =>
+    `<button class="prefs-nav-item ${s.id==='general'?'active':''}" data-section="${s.id}" onclick="switchPrefsSection('${s.id}')" onkeydown="handlePrefsSidebarKey(event,'${s.id}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">${s.icon}</svg>${s.label}</button>`
+  ).join('');
+  mc.innerHTML = `<div class="modal-overlay" onclick="if(event.target===this)closeModal()">
+    <div class="modal-dialog prefs-modal" role="dialog" aria-modal="true" aria-label="Preferences" tabindex="-1">
+      <div class="prefs-header"><h2>Preferences</h2><button class="sc-close" aria-label="Close preferences" onclick="closeModal()">&#10005;</button></div>
+      <div class="prefs-layout">
+        <div class="prefs-sidebar">
+          <input class="toc-search" placeholder="Search settings..." aria-label="Search settings" oninput="filterPrefsNav(this.value)" style="margin-bottom:6px" />
+          ${sidebar}
+        </div>
+        <div class="prefs-content" id="prefs-content">${PREFS_CONTENT.general()}</div>
+      </div>
+    </div>
+  </div>`;
+  mc.querySelector('.prefs-modal').focus();
+  document.addEventListener('keydown', modalEscHandler);
+}
+
+function switchPrefsSection(id) {
+  document.querySelectorAll('.prefs-nav-item').forEach(b => b.classList.toggle('active', b.dataset.section === id));
+  document.getElementById('prefs-content').innerHTML = PREFS_CONTENT[id]();
+}
+
+function handlePrefsSidebarKey(e, id) {
+  const items = Array.from(document.querySelectorAll('.prefs-nav-item'));
+  const idx = items.findIndex(b => b.dataset.section === id);
+  if (e.key === 'ArrowDown') { e.preventDefault(); const next = items[Math.min(idx+1, items.length-1)]; next.focus(); next.click(); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); const prev = items[Math.max(idx-1, 0)]; prev.focus(); prev.click(); }
+}
+
+function filterPrefsNav(query) {
+  const q = query.toLowerCase();
+  document.querySelectorAll('.prefs-nav-item').forEach(b => {
+    b.style.display = !q || b.textContent.toLowerCase().includes(q) ? '' : 'none';
+  });
+}
+
+function setRadio(btn) {
+  btn.parentElement.querySelectorAll('.pref-radio').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
 function closePanel() {
   S.panelOpen = false;
   S.panelTrigger = null;
@@ -1346,23 +1579,27 @@ function confirmArchive() {
 
 // Audit log panel (Appendix F, Pattern 57)
 function toggleAuditLog() {
-  const zone = document.getElementById('bottom-panel-zone');
-  const btn = document.querySelector('.user-circle');
-  if (S.panelOpen) { closePanel(); return; }
-  S.panelOpen = true;
-  S.panelTrigger = btn;
   const rows = S.auditLog.length ? S.auditLog.map(e =>
     `<tr><td>${e.action}</td><td>${e.target}</td><td>${e.confirmed?'Confirmed':'Auto'}</td><td>${e.time}</td></tr>`
   ).join('') : '<tr><td colspan="4" style="text-align:center;color:var(--color-text-tertiary)">No actions recorded yet</td></tr>';
-  zone.innerHTML = `<div class="bottom-panel" role="region" aria-label="AI action audit log" tabindex="-1">
-    <div class="panel-handle"></div>
-    <div class="panel-title">AI Action Audit Log <button class="pclose" aria-label="Close audit log" onclick="closePanel()">&#10005;</button></div>
+  const empty = document.getElementById('empty-state');
+  if (empty) empty.remove();
+  const id = 'r' + Date.now();
+  S.responses.push({id, title:'AI Action Audit Log', prompt:'audit log'});
+  const sec = document.createElement('section');
+  sec.className = 'response-section';
+  sec.id = id;
+  sec.setAttribute('tabindex', '-1');
+  sec.setAttribute('aria-label', 'AI Action Audit Log');
+  sec.innerHTML = `<h1>AI Action Audit Log</h1>
     <table class="audit-table" role="table" aria-label="Audit log of AI actions">
       <thead><tr><th>Action</th><th>Target</th><th>Status</th><th>Time</th></tr></thead>
       <tbody>${rows}</tbody>
-    </table>
-  </div>`;
-  zone.querySelector('.bottom-panel').focus();
+    </table>`;
+  const out = document.getElementById('ai-output');
+  out.insertBefore(sec, out.firstChild);
+  sec.focus();
+  refreshTOC();
 }
 
 // IntersectionObserver for TOC scroll tracking (Section 5.5)
@@ -1517,18 +1754,100 @@ function finishEdit(el, input, field, recordName) {
   showNotifMsg(`${field} updated to "${val}"`);
 }
 
-// Skip nav — module-aware landmark navigation (Section 7.2, 9)
-function renderSkipNav() {
+// OS-aware modifier key
+const isMac = navigator.platform?.includes('Mac') || navigator.userAgentData?.platform === 'macOS';
+const MOD = {key: isMac ? 'ctrlKey' : 'altKey', label: isMac ? 'ctrl' : 'alt'};
+
+function kbdCombo(mod, key) {
+  return `<span class="sc-keys"><kbd>${mod}</kbd><span class="sc-plus">+</span><kbd>${key}</kbd></span>`;
+}
+
+// Amazon-style shortcut panel (Section 7.2, 7.8)
+function renderShortcutPanel() {
   const m = MODULES[S.module];
-  const links = [
-    {label:'Prompt input', action:"document.getElementById('prompt-input').focus()"},
-    {label:m.panels[0].label + ' panel', action:"skipToPanel(1)"},
-    {label:m.panels[1].label + ' panel', action:"skipToPanel(2)"},
-    {label:'Control center', action:"document.getElementById('nav-mod-1').focus()"},
-  ];
-  document.getElementById('skip-nav').innerHTML = links.map(l =>
-    `<button class="skip-link" onclick="${l.action}">Skip to ${l.label}</button>`
-  ).join('') + `<button class="skip-link" onclick="announceOrientation()">Announce workspace state (?)</button>`;
+  const ml = MOD.label;
+  const panel = document.getElementById('shortcut-panel');
+  panel.innerHTML = `
+    <div class="sc-header">
+      <div class="sc-title">Keyboard shortcuts</div>
+      <button class="sc-close" aria-label="Close shortcuts" onclick="closeShortcutPanel()">&#10005;</button>
+    </div>
+    <div class="sc-section">Skip to</div>
+    <div class="sc-row"><button class="sc-link" onclick="scAction('prompt')">Prompt input</button>${kbdCombo(ml,'P')}</div>
+    <div class="sc-row"><button class="sc-link" onclick="scAction('panel1')">${m.panels[0].label} panel</button>${kbdCombo(ml,'1')}</div>
+    <div class="sc-row"><button class="sc-link" onclick="scAction('panel2')">${m.panels[1].label} panel</button>${kbdCombo(ml,'2')}</div>
+    <div class="sc-row"><button class="sc-link" onclick="scAction('control')">Control center</button>${kbdCombo(ml,'C')}</div>
+    <div class="sc-row"><button class="sc-link" onclick="scAction('orient')">Workspace state / Help</button><span class="sc-keys"><kbd>?</kbd></span></div>
+    <div class="sc-divider"></div>
+    <div class="sc-section">Actions</div>
+    <div class="sc-row"><span class="sc-label">Submit prompt</span><span class="sc-keys"><kbd>Enter</kbd></span></div>
+    <div class="sc-row"><span class="sc-label">Prompt history</span><span class="sc-keys"><kbd>↑</kbd> <kbd>↓</kbd></span></div>
+    <div class="sc-row"><span class="sc-label">Slash commands (from anywhere)</span><span class="sc-keys"><kbd>/</kbd></span></div>
+    <div class="sc-row"><span class="sc-label">Switch module</span>${kbdCombo(ml,'M')}</div>
+    <div class="sc-row"><span class="sc-label">Toggle dark mode</span>${kbdCombo(ml,'D')}</div>
+    <div class="sc-row"><span class="sc-label">Show/Hide shortcuts</span>${kbdCombo(ml,'K')}</div>
+    <div class="sc-info"><span class="sc-info-icon">i</span>To move between items, use Tab or arrow keys.</div>
+  `;
+}
+
+let scIdx = -1;
+function toggleShortcutPanel() {
+  const panel = document.getElementById('shortcut-panel');
+  if (panel.classList.contains('open')) { closeShortcutPanel(); }
+  else {
+    renderShortcutPanel();
+    panel.classList.add('open');
+    panel.addEventListener('keydown', handleScKeys);
+    scIdx = 0;
+    focusScRow(0);
+  }
+}
+
+function closeShortcutPanel() {
+  const panel = document.getElementById('shortcut-panel');
+  panel.classList.remove('open');
+  panel.removeEventListener('keydown', handleScKeys);
+  scIdx = -1;
+}
+
+function handleScKeys(e) {
+  const rows = document.querySelectorAll('#shortcut-panel .sc-row');
+  if (!rows.length) return;
+  if (e.key === 'ArrowDown' || (e.key === 'Tab' && !e.shiftKey)) {
+    e.preventDefault();
+    scIdx = Math.min(scIdx + 1, rows.length - 1);
+    focusScRow(scIdx);
+  } else if (e.key === 'ArrowUp' || (e.key === 'Tab' && e.shiftKey)) {
+    e.preventDefault();
+    scIdx = Math.max(scIdx - 1, 0);
+    focusScRow(scIdx);
+  } else if (e.key === 'Enter') {
+    e.preventDefault();
+    const link = rows[scIdx]?.querySelector('.sc-link');
+    if (link) link.click();
+  } else if (e.key === 'Escape') {
+    e.preventDefault();
+    closeShortcutPanel();
+  }
+}
+
+function focusScRow(i) {
+  const rows = document.querySelectorAll('#shortcut-panel .sc-row');
+  rows.forEach((r, j) => r.classList.toggle('active', j === i));
+  rows[i]?.scrollIntoView({block:'nearest'});
+  // Focus the link if it has one, otherwise the row itself
+  const link = rows[i]?.querySelector('.sc-link');
+  if (link) link.focus();
+  else { rows[i]?.setAttribute('tabindex', '-1'); rows[i]?.focus(); }
+}
+
+function scAction(target) {
+  closeShortcutPanel();
+  if (target === 'prompt') document.getElementById('prompt-input').focus();
+  else if (target === 'panel1') skipToPanel(1);
+  else if (target === 'panel2') skipToPanel(2);
+  else if (target === 'control') { const b = document.getElementById('nav-mod-1'); if (b) b.focus(); }
+  else if (target === 'orient') announceOrientation();
 }
 
 function skipToPanel(num) {
@@ -1645,12 +1964,45 @@ document.addEventListener('keydown', function(e) {
     closeHistDropdown();
     closeModuleSwitcher();
     closeMoreMenu();
+    closeUserMenu();
+    closeShortcutPanel();
   }
-  // Landmark navigation shortcuts (Section 7.2)
-  if (e.altKey && !e.ctrlKey && !e.metaKey) {
-    if (e.key === '1') { e.preventDefault(); document.getElementById('ai-output').focus(); }
-    else if (e.key === '2') { e.preventDefault(); document.getElementById('prompt-input').focus(); }
-    else if (e.key === '3') { e.preventDefault(); const b = document.getElementById('nav-mod-1'); if (b) b.focus(); }
+  // / key focuses prompt and triggers slash commands (when not typing in an input)
+  if (e.key === '/' && !['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)) {
+    e.preventDefault();
+    closeShortcutPanel();
+    const input = document.getElementById('prompt-input');
+    input.value = '/';
+    input.focus();
+    handlePromptInput();
+    return;
+  }
+  // ? key opens shortcut panel (when not typing in an input)
+  if ((e.key === '?' || (e.key === '/' && e.shiftKey)) && !['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)) {
+    e.preventDefault();
+    toggleShortcutPanel();
+    announceOrientation();
+    return;
+  }
+  // First Tab reveals shortcut panel (only if no interactive element is focused yet)
+  if (e.key === 'Tab' && S.firstTab) {
+    S.firstTab = false;
+    if (document.activeElement === document.body || !document.activeElement) {
+      e.preventDefault();
+      toggleShortcutPanel();
+      return;
+    }
+  }
+  // OS-aware modifier shortcuts (MOD + key)
+  if (e[MOD.key] && !e.metaKey && !e.shiftKey) {
+    const k = e.key.toLowerCase();
+    if (k === 'p') { e.preventDefault(); closeShortcutPanel(); document.getElementById('prompt-input').focus(); }
+    else if (k === '1') { e.preventDefault(); closeShortcutPanel(); skipToPanel(1); }
+    else if (k === '2') { e.preventDefault(); closeShortcutPanel(); skipToPanel(2); }
+    else if (k === 'c') { e.preventDefault(); closeShortcutPanel(); const b = document.getElementById('nav-mod-1'); if (b) b.focus(); }
+    else if (k === 'm') { e.preventDefault(); closeShortcutPanel(); toggleModuleSwitcher(); }
+    else if (k === 'd') { e.preventDefault(); closeShortcutPanel(); toggleTheme(); }
+    else if (k === 'k') { e.preventDefault(); toggleShortcutPanel(); }
   }
 });
 
@@ -1658,7 +2010,7 @@ document.addEventListener('keydown', function(e) {
 window.addEventListener('load', function() {
   renderModuleNav();
   renderPanels();
-  renderSkipNav();
+  renderShortcutPanel();
   renderStarters();
   updateHistControls();
   // Jump-to-latest visibility on scroll (Appendix E, Pattern 10)
