@@ -2,7 +2,7 @@
 title: "Established Patterns in Practice"
 order: 7
 slug: "established-patterns-in-practice"
-description: "Ten established UI patterns adapted to the bottom-up AI interface model."
+description: "Ten familiar patterns — like modals, wizards, and data tables — shown working inside the new layout."
 type: "chapter"
 ---
 ### Introduction

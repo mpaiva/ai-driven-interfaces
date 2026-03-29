@@ -2,7 +2,7 @@
 title: "From Pages to Canvases"
 order: 12
 slug: "from-pages-to-canvases"
-description: "The conclusion: the web was built for documents, AI delivers responses, and the interface must change."
+description: "The web was built to show documents. AI gives answers. That calls for a different kind of interface."
 type: "chapter"
 ---
 ### 9.1 What This Dissertation Has Argued

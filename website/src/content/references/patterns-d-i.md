@@ -1,7 +1,7 @@
 ---
 title: "Pattern Catalog: Categories D–I"
 slug: "patterns-d-i"
-description: "Workspace, collaboration, forms, feedback, accessibility, and settings patterns."
+description: "Workspace tools, collaboration, forms, loading states, accessibility helpers, and settings."
 type: "reference"
 ---
 ### Category D — Workspace and Session Management Pattern 19 — Undo / Redo Traditional form: Reverses or reapplies recent user actions. ⌘Z / ⌘⇧Z. Friction: Inconsistently implemented — most products undo text input but not data mutations.

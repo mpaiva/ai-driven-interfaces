@@ -2,7 +2,7 @@
 title: "Emerging Patterns: AI-Native & Trust"
 order: 10
 slug: "emerging-ai-native-patterns-trust"
-description: "Ten AI-native patterns and trust/safety patterns that only exist in demand-side interfaces."
+description: "New patterns that only exist because of AI: smart suggestions, confidence signals, and safety checks."
 type: "chapter"
 ---
 ### Introduction This appendix addresses four gap areas identified after the publication of Appendix E. The fifty patterns in that appendix covered the adaptation of established conventions to the new model.

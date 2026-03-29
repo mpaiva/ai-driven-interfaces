@@ -2,7 +2,7 @@
 title: "Implementation Considerations"
 order: 9
 slug: "implementation-considerations"
-description: "What UX practitioners must do differently: systems over screens, machine-readable vocabularies, new testing methods."
+description: "What changes for designers and developers: new deliverables, new testing, and a step-by-step adoption path."
 type: "chapter"
 ---
 ### 8.1 A Different Kind of Design Work

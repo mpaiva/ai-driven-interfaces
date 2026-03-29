@@ -2,7 +2,7 @@
 title: "The Prompt as New Entry Point"
 order: 2
 slug: "the-prompt-as-new-entry-point"
-description: "How the prompt replaces navigation as the primary interaction surface."
+description: "Instead of clicking through menus, you just say what you need. The prompt becomes the front door."
 type: "chapter"
 ---
 ### 2.1 Rethinking the Starting Point Every interface has an entry point — the first thing a user encounters when they open an application and the mechanism through which they begin doing meaningful work.

@@ -2,7 +2,7 @@
 title: "Bottom-Up Spatial Model"
 order: 3
 slug: "bottom-up-spatial-model"
-description: "Content flows upward from the prompt, inverting the traditional spatial hierarchy."
+description: "You type at the bottom, and content builds upward. The whole layout flips."
 type: "chapter"
 ---
 ### 3.1 The Direction of Interfaces Every interface encodes a direction. Traditional web interfaces move top to bottom.

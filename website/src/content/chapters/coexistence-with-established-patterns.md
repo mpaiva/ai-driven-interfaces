@@ -2,7 +2,7 @@
 title: "Coexistence with Established Patterns"
 order: 6
 slug: "coexistence-with-established-patterns"
-description: "How modals, forms, and other established patterns work within the new model."
+description: "Modals, forms, and tables still work. The new model changes the frame around them, not the components themselves."
 type: "chapter"
 ---
 ### 6.1 A Paradigm That Hosts, Not Replaces

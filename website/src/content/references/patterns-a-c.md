@@ -1,7 +1,7 @@
 ---
 title: "Pattern Catalog: Categories A–C"
 slug: "patterns-a-c"
-description: "Output actions, navigation, and data interaction patterns."
+description: "Sharing, copying, navigation, search, and data interaction patterns."
 type: "reference"
 ---
 ### Introduction The fifty patterns examined in this appendix represent the most commonly deployed interaction conventions in enterprise and consumer software. Patterns are organized into nine categories reflecting the primary user need they serve.

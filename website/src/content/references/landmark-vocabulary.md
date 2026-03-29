@@ -1,7 +1,7 @@
 ---
 title: "Landmark Vocabulary"
 slug: "landmark-vocabulary"
-description: "Semantic HTML landmark mappings for the 5-region layout model."
+description: "Which HTML elements go where in the 5-region layout, and what to call them."
 type: "reference"
 ---
 The following table maps each region of the bottom-up AI interface to its correct HTML element and ARIA label. header and footer elements are deliberately absent — both carry implicit ARIA roles (banner and contentinfo respectively) that encode spatial assumptions incompatible with this layout. section with aria-label creates named region landmarks that are spatially neutral and descriptively accurate.

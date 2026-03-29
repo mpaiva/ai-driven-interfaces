@@ -2,7 +2,7 @@
 title: "The Bottom Bar as Control Center"
 order: 4
 slug: "the-bottom-bar-as-control-center"
-description: "Navigation moves to the bottom bar with slide-up contextual panels."
+description: "Navigation moves to the bottom of the screen, closer to where your thumbs and attention already are."
 type: "chapter"
 ---
 ### 4.1 More Than Navigation The bottom bar in the proposed interface model is not a navigation strip in the traditional sense.

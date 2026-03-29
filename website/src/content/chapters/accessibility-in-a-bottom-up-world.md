@@ -2,7 +2,7 @@
 title: "Accessibility in a Bottom-Up World"
 order: 8
 slug: "accessibility-in-a-bottom-up-world"
-description: "Rethinking landmarks, focus management, and live regions for inverted interfaces."
+description: "How to make this new layout work for everyone, including people who use screen readers and keyboards."
 type: "chapter"
 ---
 ### 7.1 The Problem with Inherited Conventions

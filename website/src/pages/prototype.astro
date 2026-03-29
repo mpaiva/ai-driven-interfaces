@@ -4,16 +4,16 @@ import Sidebar from '../components/Sidebar.astro';
 import MobileNav from '../components/MobileNav.astro';
 ---
 
-<BaseLayout title="Interactive Prototype" description="Working HTML/CSS/JS prototype of the 5-region AI interface layout.">
+<BaseLayout title="Prototype" description="A working demo of the new layout. Try typing a prompt, pinning a card, and opening the bottom panels.">
   <MobileNav currentSlug="/prototype" />
   <div class="flex min-h-screen">
     <Sidebar currentSlug="/prototype" />
     <main id="main-content" class="flex-1 min-w-0 flex flex-col" role="main">
       <div class="px-6 py-6 lg:px-8 border-b border-(--color-border)">
         <p class="text-sm font-medium text-(--color-accent) mb-1">Explore</p>
-        <h1 class="text-2xl font-bold text-(--color-primary)">Interactive Prototype</h1>
+        <h1 class="text-2xl font-bold text-(--color-primary)">Prototype</h1>
         <p class="text-sm text-(--color-text-muted) mt-1">
-          Working demonstration of the 5-region layout model. Try submitting prompts, pinning cards, and using the bottom nav.
+          This is a working demo. Try typing a prompt, pinning a result to the left panel, and tapping the icons in the bottom bar.
         </p>
       </div>
       <div class="flex-1 relative min-h-[70vh]">

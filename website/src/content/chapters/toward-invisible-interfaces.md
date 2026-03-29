@@ -2,7 +2,7 @@
 title: "Toward Invisible Interfaces"
 order: 13
 slug: "toward-invisible-interfaces"
-description: "Epilogue: the reduction arc continues toward voice-primary, ambient, and screenless interaction."
+description: "What happens when you do not need a screen at all? Voice, ambient computing, and the future beyond the canvas."
 type: "chapter"
 ---
 ### 10.1 The Reduction Arc

@@ -1,7 +1,7 @@
 ---
 title: "Key Concepts Glossary"
 slug: "glossary"
-description: "Definitions of core concepts used throughout the dissertation."
+description: "Plain definitions of terms like supply-side, demand-side, canvas, and control center."
 type: "reference"
 ---
 **Application Frame**

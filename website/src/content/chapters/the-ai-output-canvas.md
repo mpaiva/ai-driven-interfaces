@@ -2,7 +2,7 @@
 title: "The AI Output Canvas"
 order: 5
 slug: "the-ai-output-canvas"
-description: "A three-column workspace for AI responses, memory, and operational context."
+description: "The main screen becomes a workspace with three columns: what the AI says, what you have saved, and what you can do."
 type: "chapter"
 ---
 ### 5.1 Not a Page, a Canvas The space above the prompt bar and control center is not a page in the conventional web sense.

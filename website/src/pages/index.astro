@@ -5,7 +5,7 @@ import { getCollection } from 'astro:content';
 const chapters = (await getCollection('chapters')).sort((a, b) => a.data.order - b.data.order);
 ---
 
-<BaseLayout title="AI Interface Thesis" description="Rethinking the Web Interface for the Age of AI — a UX dissertation proposing a bottom-up, prompt-driven interface model.">
+<BaseLayout title="AI Interface Thesis" description="What if web interfaces were designed for AI from scratch? This dissertation explores a new layout model built around how people actually talk to AI.">
   <main id="main-content" class="min-h-screen flex flex-col">
     <!-- Hero -->
     <header class="flex-1 flex items-center justify-center px-6 py-24">
@@ -15,9 +15,8 @@ const chapters = (await getCollection('chapters')).sort((a, b) => a.data.order -
           Rethinking the Web Interface for the Age of AI
         </h1>
         <p class="mt-6 text-xl text-(--color-text-muted) max-w-2xl mx-auto leading-relaxed">
-          The web inherited a 30-year-old layout model from desktop computing. AI changes the interaction paradigm.
-          This dissertation proposes what comes next: a bottom-up, intent-driven interface that builds itself
-          in response to the user.
+          Web interfaces have looked the same since the 1990s: logo on top, menu below, content in the middle, footer at the bottom.
+          AI changes how people interact with software. This dissertation asks what the interface should look like when the user just says what they need.
         </p>
         <p class="mt-4 text-sm text-(--color-text-muted)">
           By <strong class="text-(--color-primary)">Marcelo Paiva</strong> &middot; Head of UX and Accessibility &middot; ClearCo
@@ -28,19 +27,19 @@ const chapters = (await getCollection('chapters')).sort((a, b) => a.data.order -
             href="/chapters/the-web-has-not-changed"
             class="inline-flex items-center px-6 py-3 rounded-lg bg-(--color-accent) text-white font-medium hover:bg-(--color-accent-hover) transition-colors"
           >
-            Start Reading
+            Start reading
           </a>
           <a
             href="/patterns"
             class="inline-flex items-center px-6 py-3 rounded-lg border border-(--color-border) text-(--color-primary) font-medium hover:bg-(--color-surface-alt) transition-colors"
           >
-            Explore 71 Patterns
+            Browse 71 patterns
           </a>
           <a
             href="/prototype"
             class="inline-flex items-center px-6 py-3 rounded-lg border border-(--color-border) text-(--color-primary) font-medium hover:bg-(--color-surface-alt) transition-colors"
           >
-            Try the Prototype
+            Try the prototype
           </a>
         </div>
       </div>
@@ -49,7 +48,8 @@ const chapters = (await getCollection('chapters')).sort((a, b) => a.data.order -
     <!-- The Arc -->
     <section class="bg-(--color-surface-alt) py-20 px-6" aria-labelledby="chapters-heading">
       <div class="max-w-4xl mx-auto">
-        <h2 id="chapters-heading" class="text-2xl font-bold text-(--color-primary) mb-8 text-center">The Argument in 13 Chapters</h2>
+        <h2 id="chapters-heading" class="text-2xl font-bold text-(--color-primary) mb-3 text-center">Read the full argument</h2>
+        <p class="text-center text-(--color-text-muted) mb-8 max-w-2xl mx-auto">13 chapters, from the problem to the proposal to what comes next. Each one builds on the last.</p>
         <ol class="space-y-3">
           {chapters.map((ch) => (
             <li>
@@ -76,38 +76,38 @@ const chapters = (await getCollection('chapters')).sort((a, b) => a.data.order -
     <!-- Reference & Tools -->
     <section class="py-20 px-6" aria-labelledby="reference-heading">
       <div class="max-w-4xl mx-auto">
-        <h2 id="reference-heading" class="text-2xl font-bold text-(--color-primary) mb-8 text-center">Reference &amp; Tools</h2>
+        <h2 id="reference-heading" class="text-2xl font-bold text-(--color-primary) mb-3 text-center">Look things up</h2>
+        <p class="text-center text-(--color-text-muted) mb-8 max-w-2xl mx-auto">Quick references, a working demo, and the slides if you want the short version.</p>
         <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           <a href="/patterns" class="group p-6 rounded-xl border border-(--color-border) hover:border-(--color-accent) transition-colors">
-            <h3 class="font-semibold text-(--color-primary) group-hover:text-(--color-accent) transition-colors">Pattern Catalog</h3>
-            <p class="text-sm text-(--color-text-muted) mt-2">71 interaction patterns — established, comprehensive, and AI-native — with filtering and search.</p>
+            <h3 class="font-semibold text-(--color-primary) group-hover:text-(--color-accent) transition-colors">Pattern catalog</h3>
+            <p class="text-sm text-(--color-text-muted) mt-2">71 interaction patterns showing how common UI elements work in AI-driven interfaces.</p>
           </a>
           <a href="/glossary" class="group p-6 rounded-xl border border-(--color-border) hover:border-(--color-accent) transition-colors">
             <h3 class="font-semibold text-(--color-primary) group-hover:text-(--color-accent) transition-colors">Glossary</h3>
-            <p class="text-sm text-(--color-text-muted) mt-2">Key concepts defined: supply-side, demand-side, canvas, control center, and more.</p>
+            <p class="text-sm text-(--color-text-muted) mt-2">What we mean when we say "supply-side," "demand-side," "canvas," and other terms used here.</p>
           </a>
           <a href="/landmarks" class="group p-6 rounded-xl border border-(--color-border) hover:border-(--color-accent) transition-colors">
-            <h3 class="font-semibold text-(--color-primary) group-hover:text-(--color-accent) transition-colors">Landmark Vocabulary</h3>
-            <p class="text-sm text-(--color-text-muted) mt-2">Semantic HTML landmark mappings for the 5-region layout model.</p>
+            <h3 class="font-semibold text-(--color-primary) group-hover:text-(--color-accent) transition-colors">Landmark vocabulary</h3>
+            <p class="text-sm text-(--color-text-muted) mt-2">Which HTML elements go where, and how to name the five regions of the new layout.</p>
           </a>
           <a href="/slides" class="group p-6 rounded-xl border border-(--color-border) hover:border-(--color-accent) transition-colors">
-            <h3 class="font-semibold text-(--color-primary) group-hover:text-(--color-accent) transition-colors">Slide Deck</h3>
-            <p class="text-sm text-(--color-text-muted) mt-2">14 slides summarizing the dissertation's core argument.</p>
+            <h3 class="font-semibold text-(--color-primary) group-hover:text-(--color-accent) transition-colors">Slides</h3>
+            <p class="text-sm text-(--color-text-muted) mt-2">The whole argument in 14 slides. Good for sharing or getting the idea quickly.</p>
           </a>
           <a href="/prototype" class="group p-6 rounded-xl border border-(--color-border) hover:border-(--color-accent) transition-colors">
-            <h3 class="font-semibold text-(--color-primary) group-hover:text-(--color-accent) transition-colors">Interactive Prototype</h3>
-            <p class="text-sm text-(--color-text-muted) mt-2">Working HTML/CSS/JS prototype demonstrating the 5-region layout with all interactions.</p>
+            <h3 class="font-semibold text-(--color-primary) group-hover:text-(--color-accent) transition-colors">Prototype</h3>
+            <p class="text-sm text-(--color-text-muted) mt-2">A working demo you can click through. Try typing a prompt, pinning a card, and opening the bottom panels.</p>
           </a>
           <a href="/about" class="group p-6 rounded-xl border border-(--color-border) hover:border-(--color-accent) transition-colors">
-            <h3 class="font-semibold text-(--color-primary) group-hover:text-(--color-accent) transition-colors">About</h3>
-            <p class="text-sm text-(--color-text-muted) mt-2">Author, project context, and how to engage with this work.</p>
+            <h3 class="font-semibold text-(--color-primary) group-hover:text-(--color-accent) transition-colors">About this project</h3>
+            <p class="text-sm text-(--color-text-muted) mt-2">Who wrote this, why, and how you can get involved.</p>
           </a>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Footer -->
   <footer class="border-t border-(--color-border) py-8 px-6 text-center text-sm text-(--color-text-muted)" role="contentinfo">
     <p>Marcelo Paiva &middot; ClearCo &middot; 2025</p>
   </footer>

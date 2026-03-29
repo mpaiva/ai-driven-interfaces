@@ -4,54 +4,57 @@ import Sidebar from '../components/Sidebar.astro';
 import MobileNav from '../components/MobileNav.astro';
 ---
 
-<BaseLayout title="About" description="About this dissertation and its author.">
+<BaseLayout title="About" description="Who wrote this, why it exists, and how to get involved.">
   <MobileNav currentSlug="/about" />
   <div class="flex min-h-screen">
     <Sidebar currentSlug="/about" />
     <main id="main-content" class="flex-1 min-w-0" role="main">
       <div class="max-w-3xl mx-auto px-6 py-12 lg:px-8">
         <header class="mb-10">
-          <h1 class="text-3xl md:text-4xl font-bold tracking-tight text-(--color-primary)">About This Project</h1>
+          <h1 class="text-3xl md:text-4xl font-bold tracking-tight text-(--color-primary)">About this project</h1>
         </header>
 
         <article class="prose prose-lg max-w-none prose-headings:text-(--color-primary) prose-a:text-(--color-accent)">
-          <h2>The Dissertation</h2>
+          <h2>What this is</h2>
           <p>
-            <strong>"Rethinking the Web Interface for the Age of AI"</strong> argues that the web interface model
-            inherited from desktop computing — banner, navigation, main, footer — is structurally misaligned with
-            AI-driven interaction. It proposes a bottom-up, prompt-driven, 5-region layout model where the interface
-            builds itself in response to expressed user intent.
+            <strong>"Rethinking the Web Interface for the Age of AI"</strong> is a practical argument
+            for changing how we design software interfaces. Most apps today use the same layout they have
+            used since the 1990s: a banner on top, a menu below it, content in the middle, a footer at
+            the bottom. That made sense when people navigated through pages. It does not make sense when
+            people talk to an AI and get answers back.
           </p>
           <p>
-            The work spans 13 chapters covering spatial reasoning, accessibility, implementation practice, 71 interaction
-            patterns, and an epilogue tracing the arc toward invisible interfaces. It is accompanied by an
-            <a href="/prototype">interactive HTML prototype</a> and a <a href="/slides">14-slide deck</a>.
-          </p>
-
-          <h2>The Author</h2>
-          <p>
-            <strong>Marcelo Paiva</strong> is a Head of UX and Accessibility at ClearCo. His work
-            focuses on the intersection of AI, accessibility, and enterprise interface design. This dissertation
-            represents his contribution toward defining the next generation of web interface conventions.
+            This dissertation proposes a different approach. Put the prompt at the bottom. Let the AI
+            response build upward. Replace the top menu with a bottom control bar. Give the user a
+            workspace, not a page. The work covers 13 chapters, 71 interaction patterns, and includes
+            an <a href="/prototype">interactive prototype</a> and a <a href="/slides">14-slide summary</a>.
           </p>
 
-          <h2>Engage With This Work</h2>
+          <h2>Who wrote it</h2>
           <p>
-            This dissertation is presented not as a specification to implement but as an argument to engage with.
-            The proposals are design hypotheses backed by reasoning — not prescriptions backed by longitudinal evidence.
-            The evidence will come from building, testing, and iterating.
-          </p>
-          <p>
-            The source content lives in a
-            <a href="https://github.com" target="_blank" rel="noopener">public repository</a>
-            alongside the prototype and slide deck. Contributions, critiques, and implementations are welcome.
+            <strong>Marcelo Paiva</strong> is Head of UX and Accessibility at ClearCo. He works at the
+            intersection of AI, accessibility, and enterprise software design. This dissertation is his
+            attempt to start a conversation about what comes after the traditional web layout.
           </p>
 
-          <h2>Figma Reference</h2>
+          <h2>This is an invitation, not a spec</h2>
           <p>
-            The design file contains the full slide deck and 6 annotated interaction states for the prototype:
+            Nothing here is meant as a final answer. These are ideas backed by reasoning, not rules
+            backed by years of data. The data will come from building these interfaces, testing them
+            with real people, and learning what works.
+          </p>
+          <p>
+            The source files are in a
+            <a href="https://github.com" target="_blank" rel="noopener">public repository</a>.
+            If you disagree with something, build a better version. If you agree, try it in your next project.
+            Either way, the conversation moves forward.
+          </p>
+
+          <h2>Design file</h2>
+          <p>
+            The Figma file has the full slide deck and 6 annotated states showing how the prototype works:
             <a href="https://www.figma.com/design/Ssddg83FlaQUKgF5OxYHEz/AI-drive-interfaces" target="_blank" rel="noopener">
-              View in Figma
+              Open in Figma
             </a>
           </p>
         </article>

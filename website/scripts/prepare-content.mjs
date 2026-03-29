@@ -20,27 +20,27 @@ const SLIDES_CONTENT_DIR = join(CONTENT_DIR, 'slides');
 
 // Chapter definitions: order matters
 const chapters = [
-  { file: 'section-01-the-web-has-not-changed.md', slug: 'the-web-has-not-changed', title: 'The Web Has Not Changed', order: 1, description: 'Why the web interface model inherited from desktop computing in the 1990s has not fundamentally changed.' },
-  { file: 'section-02-the-prompt-as-new-entry-point.md', slug: 'the-prompt-as-new-entry-point', title: 'The Prompt as New Entry Point', order: 2, description: 'How the prompt replaces navigation as the primary interaction surface.' },
-  { file: 'section-03-bottom-up-spatial-model.md', slug: 'bottom-up-spatial-model', title: 'Bottom-Up Spatial Model', order: 3, description: 'Content flows upward from the prompt, inverting the traditional spatial hierarchy.' },
-  { file: 'section-04-the-bottom-bar-as-control-center.md', slug: 'the-bottom-bar-as-control-center', title: 'The Bottom Bar as Control Center', order: 4, description: 'Navigation moves to the bottom bar with slide-up contextual panels.' },
-  { file: 'section-05-the-ai-output-canvas.md', slug: 'the-ai-output-canvas', title: 'The AI Output Canvas', order: 5, description: 'A three-column workspace for AI responses, memory, and operational context.' },
-  { file: 'section-06-coexistence-with-established-patterns.md', slug: 'coexistence-with-established-patterns', title: 'Coexistence with Established Patterns', order: 6, description: 'How modals, forms, and other established patterns work within the new model.' },
-  { file: 'appendix-d-established-patterns-in-ai-interfaces.md', slug: 'established-patterns-in-practice', title: 'Established Patterns in Practice', order: 7, description: 'Ten established UI patterns adapted to the bottom-up AI interface model.' },
-  { file: 'section-07-accessibility-in-a-bottom-up-world.md', slug: 'accessibility-in-a-bottom-up-world', title: 'Accessibility in a Bottom-Up World', order: 8, description: 'Rethinking landmarks, focus management, and live regions for inverted interfaces.' },
-  { file: 'section-08-implementation-considerations.md', slug: 'implementation-considerations', title: 'Implementation Considerations', order: 9, description: 'What UX practitioners must do differently: systems over screens, machine-readable vocabularies, new testing methods.' },
-  { file: 'appendix-f-emerging-patterns-part1-J-K.md', slug: 'emerging-ai-native-patterns-trust', title: 'Emerging Patterns: AI-Native & Trust', order: 10, description: 'Ten AI-native patterns and trust/safety patterns that only exist in demand-side interfaces.' },
-  { file: 'appendix-f-emerging-patterns-part2-L-M.md', slug: 'emerging-ai-native-patterns-multimodal', title: 'Emerging Patterns: Multimodal & Mobile', order: 11, description: 'Eleven multimodal input and mobile-specific patterns including live voice conversation.' },
-  { file: 'section-09-from-pages-to-canvases.md', slug: 'from-pages-to-canvases', title: 'From Pages to Canvases', order: 12, description: 'The conclusion: the web was built for documents, AI delivers responses, and the interface must change.' },
-  { file: 'section-10-toward-invisible-interfaces.md', slug: 'toward-invisible-interfaces', title: 'Toward Invisible Interfaces', order: 13, description: 'Epilogue: the reduction arc continues toward voice-primary, ambient, and screenless interaction.' },
+  { file: 'section-01-the-web-has-not-changed.md', slug: 'the-web-has-not-changed', title: 'The Web Has Not Changed', order: 1, description: 'Web interfaces look the same as they did 30 years ago. Here is why that matters now.' },
+  { file: 'section-02-the-prompt-as-new-entry-point.md', slug: 'the-prompt-as-new-entry-point', title: 'The Prompt as New Entry Point', order: 2, description: 'Instead of clicking through menus, you just say what you need. The prompt becomes the front door.' },
+  { file: 'section-03-bottom-up-spatial-model.md', slug: 'bottom-up-spatial-model', title: 'Bottom-Up Spatial Model', order: 3, description: 'You type at the bottom, and content builds upward. The whole layout flips.' },
+  { file: 'section-04-the-bottom-bar-as-control-center.md', slug: 'the-bottom-bar-as-control-center', title: 'The Bottom Bar as Control Center', order: 4, description: 'Navigation moves to the bottom of the screen, closer to where your thumbs and attention already are.' },
+  { file: 'section-05-the-ai-output-canvas.md', slug: 'the-ai-output-canvas', title: 'The AI Output Canvas', order: 5, description: 'The main screen becomes a workspace with three columns: what the AI says, what you have saved, and what you can do.' },
+  { file: 'section-06-coexistence-with-established-patterns.md', slug: 'coexistence-with-established-patterns', title: 'Coexistence with Established Patterns', order: 6, description: 'Modals, forms, and tables still work. The new model changes the frame around them, not the components themselves.' },
+  { file: 'appendix-d-established-patterns-in-ai-interfaces.md', slug: 'established-patterns-in-practice', title: 'Established Patterns in Practice', order: 7, description: 'Ten familiar patterns — like modals, wizards, and data tables — shown working inside the new layout.' },
+  { file: 'section-07-accessibility-in-a-bottom-up-world.md', slug: 'accessibility-in-a-bottom-up-world', title: 'Accessibility in a Bottom-Up World', order: 8, description: 'How to make this new layout work for everyone, including people who use screen readers and keyboards.' },
+  { file: 'section-08-implementation-considerations.md', slug: 'implementation-considerations', title: 'Implementation Considerations', order: 9, description: 'What changes for designers and developers: new deliverables, new testing, and a step-by-step adoption path.' },
+  { file: 'appendix-f-emerging-patterns-part1-J-K.md', slug: 'emerging-ai-native-patterns-trust', title: 'Emerging Patterns: AI-Native & Trust', order: 10, description: 'New patterns that only exist because of AI: smart suggestions, confidence signals, and safety checks.' },
+  { file: 'appendix-f-emerging-patterns-part2-L-M.md', slug: 'emerging-ai-native-patterns-multimodal', title: 'Emerging Patterns: Multimodal & Mobile', order: 11, description: 'Voice input, image context, live conversation, and mobile-friendly gestures for AI interfaces.' },
+  { file: 'section-09-from-pages-to-canvases.md', slug: 'from-pages-to-canvases', title: 'From Pages to Canvases', order: 12, description: 'The web was built to show documents. AI gives answers. That calls for a different kind of interface.' },
+  { file: 'section-10-toward-invisible-interfaces.md', slug: 'toward-invisible-interfaces', title: 'Toward Invisible Interfaces', order: 13, description: 'What happens when you do not need a screen at all? Voice, ambient computing, and the future beyond the canvas.' },
 ];
 
 // Reference pages (not chapters)
 const references = [
-  { file: 'appendix-b-landmark-vocabulary.md', slug: 'landmark-vocabulary', title: 'Landmark Vocabulary', description: 'Semantic HTML landmark mappings for the 5-region layout model.' },
-  { file: 'appendix-c-key-concepts-glossary.md', slug: 'glossary', title: 'Key Concepts Glossary', description: 'Definitions of core concepts used throughout the dissertation.' },
-  { file: 'appendix-e-50-patterns-part1-categories-A-C.md', slug: 'patterns-a-c', title: 'Pattern Catalog: Categories A–C', description: 'Output actions, navigation, and data interaction patterns.' },
-  { file: 'appendix-e-50-patterns-part2-categories-D-I.md', slug: 'patterns-d-i', title: 'Pattern Catalog: Categories D–I', description: 'Workspace, collaboration, forms, feedback, accessibility, and settings patterns.' },
+  { file: 'appendix-b-landmark-vocabulary.md', slug: 'landmark-vocabulary', title: 'Landmark Vocabulary', description: 'Which HTML elements go where in the 5-region layout, and what to call them.' },
+  { file: 'appendix-c-key-concepts-glossary.md', slug: 'glossary', title: 'Key Concepts Glossary', description: 'Plain definitions of terms like supply-side, demand-side, canvas, and control center.' },
+  { file: 'appendix-e-50-patterns-part1-categories-A-C.md', slug: 'patterns-a-c', title: 'Pattern Catalog: Categories A–C', description: 'Sharing, copying, navigation, search, and data interaction patterns.' },
+  { file: 'appendix-e-50-patterns-part2-categories-D-I.md', slug: 'patterns-d-i', title: 'Pattern Catalog: Categories D–I', description: 'Workspace tools, collaboration, forms, loading states, accessibility helpers, and settings.' },
 ];
 
 // Slide definitions

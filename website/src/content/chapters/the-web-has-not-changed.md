@@ -2,7 +2,7 @@
 title: "The Web Has Not Changed"
 order: 1
 slug: "the-web-has-not-changed"
-description: "Why the web interface model inherited from desktop computing in the 1990s has not fundamentally changed."
+description: "Web interfaces look the same as they did 30 years ago. Here is why that matters now."
 type: "chapter"
 ---
 ## 1. The Web Has Not Changed

@@ -10,7 +10,7 @@ if (!landmarks) throw new Error('Landmark vocabulary reference not found');
 const { Content } = await render(landmarks);
 ---
 
-<BaseLayout title="Landmark Vocabulary" description="Semantic HTML landmark mappings for the 5-region layout model.">
+<BaseLayout title="Landmark Vocabulary" description="Which HTML elements go where in the new layout, and what to name each region.">
   <MobileNav currentSlug="/landmarks" />
   <div class="flex min-h-screen">
     <Sidebar currentSlug="/landmarks" />
@@ -19,7 +19,7 @@ const { Content } = await render(landmarks);
         <header class="mb-10">
           <p class="text-sm font-medium text-(--color-accent) mb-2">Reference</p>
           <h1 class="text-3xl md:text-4xl font-bold tracking-tight text-(--color-primary)">Landmark Vocabulary</h1>
-          <p class="mt-3 text-lg text-(--color-text-muted)">Semantic HTML landmark mappings for the 5-region layout model.</p>
+          <p class="mt-3 text-lg text-(--color-text-muted)">The five regions of the new layout, which HTML elements to use for each, and how to label them for accessibility.</p>
         </header>
         <article class="prose prose-lg max-w-none prose-headings:text-(--color-primary) prose-a:text-(--color-accent) prose-strong:text-(--color-primary) prose-table:text-sm">
           <Content />
