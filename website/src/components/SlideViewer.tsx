@@ -1074,27 +1074,29 @@ function SlideIllustration({ order }: { order: number }) {
 
         <text x="365" y="24" text-anchor="middle" fill={F.accent} font-size="9" font-family="var(--font-sans)" font-weight="600">New</text>
         <rect x="266" y="34" width="198" height="260" rx="6" fill="none" stroke={F.accent} stroke-width="1.5" />
-        {/* Prompt bar with query */}
-        <rect x="276" y="48" width="178" height="22" rx="4" fill="none" stroke={F.accent} stroke-width="1" />
-        <text x="290" y="63" fill={F.accent} font-size="7" font-family="var(--font-sans)">"show open roles"</text>
-        {/* Pre-filtered table */}
-        <rect x="278" y="82" width="174" height="18" rx="2" fill={F.bg} stroke={F.accent} stroke-width="1" />
-        <text x="306" y="94" fill={F.accent} font-size="6" font-family="var(--font-sans)" font-weight="600">Name</text>
-        <text x="354" y="94" fill={F.accent} font-size="6" font-family="var(--font-sans)" font-weight="600">Status</text>
-        <text x="406" y="94" fill={F.accent} font-size="6" font-family="var(--font-sans)" font-weight="600">Date</text>
+        {/* Pre-filtered table — content area */}
+        <rect x="278" y="48" width="174" height="18" rx="2" fill={F.bg} stroke={F.accent} stroke-width="1" />
+        <text x="306" y="60" fill={F.accent} font-size="6" font-family="var(--font-sans)" font-weight="600">Name</text>
+        <text x="354" y="60" fill={F.accent} font-size="6" font-family="var(--font-sans)" font-weight="600">Status</text>
+        <text x="406" y="60" fill={F.accent} font-size="6" font-family="var(--font-sans)" font-weight="600">Date</text>
         {/* Only 3 rows — filtered */}
         {[0,1,2].map(i => (
           <g key={i}>
-            <line x1="278" y1={102 + i * 22} x2="452" y2={102 + i * 22} stroke={F.accent} stroke-width="0.5" opacity="0.4" />
-            <rect x="286" y={106 + i * 22} width="50" height="6" rx="2" fill={F.accent} opacity="0.25" />
-            <rect x="346" y={106 + i * 22} width="30" height="6" rx="2" fill={F.accent} opacity="0.15" />
-            <rect x="394" y={106 + i * 22} width="40" height="6" rx="2" fill={F.accent} opacity="0.15" />
+            <line x1="278" y1={68 + i * 22} x2="452" y2={68 + i * 22} stroke={F.accent} stroke-width="0.5" opacity="0.4" />
+            <rect x="286" y={72 + i * 22} width="50" height="6" rx="2" fill={F.accent} opacity="0.25" />
+            <rect x="346" y={72 + i * 22} width="30" height="6" rx="2" fill={F.accent} opacity="0.15" />
+            <rect x="394" y={72 + i * 22} width="40" height="6" rx="2" fill={F.accent} opacity="0.15" />
           </g>
         ))}
         {/* Filter badge */}
-        <rect x="278" y="176" width="56" height="14" rx="7" fill={F.accent} opacity="0.15" stroke={F.accent} stroke-width="0.8" />
-        <text x="306" y="186" text-anchor="middle" fill={F.accent} font-size="6" font-family="var(--font-sans)">Open only</text>
-        <text x="365" y="248" text-anchor="middle" fill={F.accent} font-size="7" font-family="var(--font-sans)">3 results, pre-filtered</text>
+        <rect x="278" y="140" width="56" height="14" rx="7" fill={F.accent} opacity="0.15" stroke={F.accent} stroke-width="0.8" />
+        <text x="306" y="150" text-anchor="middle" fill={F.accent} font-size="6" font-family="var(--font-sans)">Open only</text>
+        <text x="365" y="180" text-anchor="middle" fill={F.accent} font-size="7" font-family="var(--font-sans)">3 results, pre-filtered</text>
+        {/* Prompt bar at bottom */}
+        <rect x="276" y="260" width="178" height="22" rx="4" fill="none" stroke={F.accent} stroke-width="1" />
+        <text x="290" y="275" fill={F.accent} font-size="7" font-family="var(--font-sans)" opacity="0.6">"show open roles"</text>
+        <circle cx="448" cy="271" r="7" fill={F.accent} />
+        <path d="M448 275 L448 268 M445 270 L448 267 L451 270" stroke="white" stroke-width="1.2" stroke-linecap="round" fill="none" />
       </svg>
     ),
     24: () => (
