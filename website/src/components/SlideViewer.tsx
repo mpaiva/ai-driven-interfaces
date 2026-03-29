@@ -278,32 +278,32 @@ function SlideIllustration({ order }: { order: number }) {
       </svg>
     ),
     5: () => (
-      // Bottom bar as control center with panel sliding up
+      // Bottom bar as control center with panel sliding up, icons in nav
       <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
         {/* App frame */}
         <rect x="16" y="6" width="448" height="368" rx="10" fill="none" stroke={F.border} stroke-width="1.5" />
 
         {/* Dimmed canvas behind */}
-        <text x="240" y="50" text-anchor="middle" fill={F.border} font-size="10" font-family="var(--font-sans)">Canvas (behind panel)</text>
+        <text x="240" y="50" text-anchor="middle" fill={F.border} font-size="10" font-family="var(--font-sans)" font-style="italic">Canvas (behind panel)</text>
 
-        {/* Panel sliding up from bottom bar */}
-        <rect x="24" y="72" width="432" height="224" rx="8" fill={F.bg} stroke={F.accent} stroke-width="2" />
-        <text x="48" y="98" fill={F.text} font-size="12" font-family="var(--font-sans)" font-weight="700">Requisitions</text>
-        <text x="432" y="98" text-anchor="end" fill={F.muted} font-size="9" font-family="var(--font-sans)">4 open</text>
-        <line x1="40" y1="108" x2="440" y2="108" stroke={F.border} stroke-width="1" />
+        {/* Panel sliding up from the Reqs icon */}
+        <rect x="24" y="72" width="432" height="224" rx="10" fill={F.bg} stroke={F.accent} stroke-width="2" />
+        <text x="48" y="100" fill={F.text} font-size="13" font-family="var(--font-sans)" font-weight="700">Requisitions</text>
+        <text x="432" y="100" text-anchor="end" fill={F.muted} font-size="10" font-family="var(--font-sans)">4 open</text>
+        <line x1="40" y1="112" x2="440" y2="112" stroke={F.border} stroke-width="1" />
 
-        {/* List items inside panel */}
+        {/* List items */}
         {['Senior Engineer — Engineering', 'Product Designer — Product', 'Data Analyst — Analytics', 'DevOps Lead — Infrastructure'].map((item, i) => (
           <g key={i}>
-            <text x="48" y={136 + i * 36} fill={F.text} font-size="9.5" font-family="var(--font-sans)">{item}</text>
-            <rect x="384" y={122 + i * 36} width="48" height="20" rx="10" fill={F.accent} opacity="0.12" />
-            <text x="408" y={136 + i * 36} text-anchor="middle" fill={F.accent} font-size="8" font-family="var(--font-sans)">View</text>
+            <text x="48" y={142 + i * 38} fill={F.text} font-size="10" font-family="var(--font-sans)">{item}</text>
+            <rect x="384" y={128 + i * 38} width="48" height="22" rx="11" fill={F.accent} opacity="0.12" />
+            <text x="408" y={143 + i * 38} text-anchor="middle" fill={F.accent} font-size="8.5" font-family="var(--font-sans)">View</text>
           </g>
         ))}
 
-        {/* Arrow from bottom bar to panel */}
-        <path d="M120 342 L120 300" stroke={F.accent} stroke-width="1.5" />
-        <path d="M116 304 L120 296 L124 304" fill="none" stroke={F.accent} stroke-width="1.5" />
+        {/* Arrow from first icon up to panel */}
+        <path d="M176 348 L176 300" stroke={F.accent} stroke-width="1.5" />
+        <path d="M172 304 L176 296 L180 304" fill="none" stroke={F.accent} stroke-width="1.5" />
 
         {/* Prompt bar */}
         <line x1="16" y1="306" x2="464" y2="306" stroke={F.border} stroke-width="1" />
@@ -314,15 +314,40 @@ function SlideIllustration({ order }: { order: number }) {
         <circle cx="448" cy="326" r="12" fill={F.accent} />
         <path d="M448 331 L448 322 M444 325 L448 321 L452 325" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
 
-        {/* Bottom bar */}
+        {/* Bottom bar with icons */}
         <line x1="16" y1="346" x2="464" y2="346" stroke={F.border} stroke-width="1" />
+        {/* AI badge */}
         <circle cx="36" cy="360" r="10" fill={F.accent} />
         <text x="36" y="364" text-anchor="middle" fill="white" font-size="8" font-family="var(--font-sans)" font-weight="700">AI</text>
+        {/* Module name */}
         <text x="54" y="364" fill={F.text} font-size="10" font-family="var(--font-sans)" font-weight="600">Recruiting</text>
         <text x="114" y="364" fill={F.muted} font-size="8" font-family="var(--font-sans)">&#8964;</text>
-        {[0,1,2,3,4].map(i => (
-          <circle key={i} cx={240 + (i - 2) * 32} cy={360} r="9" fill="none" stroke={F.border} stroke-width="1.2" />
-        ))}
+
+        {/* Icon 1: Requisitions (list/document) — highlighted as active */}
+        <circle cx="176" cy="360" r="10" fill={F.accent} opacity="0.12" stroke={F.accent} stroke-width="1.5" />
+        <rect x="172" y="355" width="8" height="2" rx="1" fill={F.accent} />
+        <rect x="172" y="359" width="8" height="2" rx="1" fill={F.accent} />
+        <rect x="172" y="363" width="6" height="2" rx="1" fill={F.accent} />
+
+        {/* Icon 2: Candidates (person) */}
+        <circle cx="208" cy="360" r="10" fill="none" stroke={F.border} stroke-width="1.2" />
+        <circle cx="208" cy="356" r="3" fill="none" stroke={F.muted} stroke-width="1" />
+        <path d="M202 366 Q205 361 208 361 Q211 361 214 366" fill="none" stroke={F.muted} stroke-width="1" />
+
+        {/* Icon 3: Filter (funnel) */}
+        <circle cx="240" cy="360" r="10" fill="none" stroke={F.border} stroke-width="1.2" />
+        <path d="M234 355 L246 355 L242 361 L242 366 L238 366 L238 361 Z" fill="none" stroke={F.muted} stroke-width="1" />
+
+        {/* Icon 4: Notifications (bell) */}
+        <circle cx="272" cy="360" r="10" fill="none" stroke={F.border} stroke-width="1.2" />
+        <path d="M268 362 Q268 354 272 354 Q276 354 276 362 L268 362" fill="none" stroke={F.muted} stroke-width="1" />
+        <line x1="270" y1="365" x2="274" y2="365" stroke={F.muted} stroke-width="1" />
+
+        {/* Icon 5: Theme (sun/moon) */}
+        <circle cx="304" cy="360" r="10" fill="none" stroke={F.border} stroke-width="1.2" />
+        <circle cx="304" cy="360" r="4" fill="none" stroke={F.muted} stroke-width="1" />
+
+        {/* User avatar */}
         <circle cx="448" cy="360" r="10" fill={F.bg} stroke={F.border} stroke-width="1.2" />
         <text x="448" y="364" text-anchor="middle" fill={F.muted} font-size="8" font-family="var(--font-sans)" font-weight="600">MP</text>
       </svg>
