@@ -1606,40 +1606,47 @@ function SlideIllustration({ order }: { order: number }) {
       <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
         <text x="115" y="24" text-anchor="middle" fill={F.muted} font-size="9" font-family="var(--font-sans)" font-weight="600">Today</text>
         <rect x="16" y="34" width="198" height="260" rx="6" fill="none" stroke={F.border} stroke-width="1.2" />
+        {/* Dimmed page content behind */}
+        <rect x="26" y="44" width="178" height="20" rx="3" fill={F.bg} stroke={F.border} stroke-width="0.5" opacity="0.4" />
+        <rect x="26" y="72" width="178" height="60" rx="3" fill="none" stroke={F.border} stroke-width="0.5" opacity="0.3" />
+        <rect x="26" y="140" width="178" height="40" rx="3" fill="none" stroke={F.border} stroke-width="0.5" opacity="0.2" />
+        {/* Overlay dim */}
+        <rect x="16" y="34" width="198" height="260" rx="6" fill={F.bg} opacity="0.5" />
         {/* Generic confirm dialog */}
-        <rect x="40" y="100" width="150" height="90" rx="6" fill={F.bg} stroke={F.border} stroke-width="1.5" />
-        <text x="115" y="125" text-anchor="middle" fill={F.muted} font-size="9" font-family="var(--font-sans)" font-weight="600">Are you sure?</text>
-        <text x="115" y="145" text-anchor="middle" fill={F.muted} font-size="7" font-family="var(--font-sans)">This action cannot be undone.</text>
-        <rect x="60" y="160" width="46" height="18" rx="4" fill="none" stroke={F.border} stroke-width="1" />
-        <text x="83" y="173" text-anchor="middle" fill={F.muted} font-size="7" font-family="var(--font-sans)">Cancel</text>
-        <rect x="116" y="160" width="46" height="18" rx="4" fill={F.border} opacity="0.5" />
-        <text x="139" y="173" text-anchor="middle" fill={F.muted} font-size="7" font-family="var(--font-sans)">OK</text>
+        <rect x="40" y="90" width="150" height="110" rx="8" fill={F.bg} stroke={F.border} stroke-width="1.5" />
+        <text x="115" y="118" text-anchor="middle" fill={F.text} font-size="10" font-family="var(--font-sans)" font-weight="700">Are you sure?</text>
+        <text x="115" y="138" text-anchor="middle" fill={F.muted} font-size="7" font-family="var(--font-sans)">This action cannot be undone.</text>
+        <text x="115" y="152" text-anchor="middle" fill={F.muted} font-size="6" font-family="var(--font-sans)">No details. No scope. No undo.</text>
+        <rect x="54" y="166" width="46" height="20" rx="4" fill="none" stroke={F.border} stroke-width="1" />
+        <text x="77" y="180" text-anchor="middle" fill={F.muted} font-size="7" font-family="var(--font-sans)">Cancel</text>
+        <rect x="110" y="166" width="62" height="20" rx="4" fill={F.border} opacity="0.6" />
+        <text x="141" y="180" text-anchor="middle" fill="white" font-size="7" font-family="var(--font-sans)" font-weight="500">OK</text>
 
         <text x="240" y="170" text-anchor="middle" fill={F.muted} font-size="18" font-family="var(--font-sans)">→</text>
 
         <text x="365" y="24" text-anchor="middle" fill={F.accent} font-size="9" font-family="var(--font-sans)" font-weight="600">New</text>
         <rect x="266" y="34" width="198" height="260" rx="6" fill="none" stroke={F.accent} stroke-width="1.5" />
         {/* Detailed confirmation card */}
-        <rect x="278" y="60" width="174" height="160" rx="6" fill={F.bg} stroke={F.accent} stroke-width="1.5" />
-        <text x="365" y="82" text-anchor="middle" fill={F.accent} font-size="9" font-family="var(--font-sans)" font-weight="600">Reject 12 candidates?</text>
-        <line x1="290" y1="90" x2="440" y2="90" stroke={F.accent} stroke-width="0.5" opacity="0.3" />
-        <text x="290" y="108" fill={F.accent} font-size="7" font-family="var(--font-sans)" opacity="0.7">Requisition: Senior Engineer</text>
-        <text x="290" y="122" fill={F.accent} font-size="7" font-family="var(--font-sans)" opacity="0.7">Stage: Phone Screen</text>
-        <text x="290" y="136" fill={F.accent} font-size="7" font-family="var(--font-sans)" opacity="0.7">Affected: 12 candidates</text>
-        <text x="290" y="150" fill={F.accent} font-size="7" font-family="var(--font-sans)" opacity="0.7">Action: Send rejection email</text>
-        <rect x="290" y="170" width="56" height="20" rx="4" fill="none" stroke={F.accent} stroke-width="0.8" />
-        <text x="318" y="184" text-anchor="middle" fill={F.accent} font-size="7" font-family="var(--font-sans)">Cancel</text>
-        <rect x="356" y="170" width="80" height="20" rx="4" fill={F.accent} opacity="0.25" stroke={F.accent} stroke-width="0.8" />
-        <text x="396" y="184" text-anchor="middle" fill={F.accent} font-size="7" font-family="var(--font-sans)" font-weight="600">Reject All 12</text>
+        <rect x="278" y="44" width="174" height="186" rx="6" fill={F.bg} stroke={F.accent} stroke-width="1.5" />
+        <text x="365" y="64" text-anchor="middle" fill={F.accent} font-size="10" font-family="var(--font-sans)" font-weight="700">Reject 12 candidates?</text>
+        <line x1="290" y1="72" x2="440" y2="72" stroke={F.accent} stroke-width="0.5" opacity="0.3" />
+        <text x="290" y="90" fill={F.text} font-size="7" font-family="var(--font-sans)">Requisition: <tspan font-weight="600">Senior Engineer</tspan></text>
+        <text x="290" y="106" fill={F.text} font-size="7" font-family="var(--font-sans)">Stage: <tspan font-weight="600">Phone Screen</tspan></text>
+        <text x="290" y="122" fill={F.text} font-size="7" font-family="var(--font-sans)">Affected: <tspan font-weight="600">12 candidates</tspan></text>
+        <text x="290" y="138" fill={F.text} font-size="7" font-family="var(--font-sans)">Action: <tspan font-weight="600">Send rejection email</tspan></text>
+        {/* Buttons */}
+        <rect x="290" y="154" width="56" height="20" rx="4" fill="none" stroke={F.accent} stroke-width="0.8" />
+        <text x="318" y="168" text-anchor="middle" fill={F.accent} font-size="7" font-family="var(--font-sans)">Cancel</text>
+        <rect x="354" y="154" width="84" height="20" rx="4" fill={F.accent} />
+        <text x="396" y="168" text-anchor="middle" fill="white" font-size="7" font-family="var(--font-sans)" font-weight="600">Reject All 12</text>
         {/* Reassuring message */}
-        <text x="365" y="206" text-anchor="middle" fill={F.muted} font-size="6" font-family="var(--font-sans)">Changed your mind? Type</text>
-        <text x="365" y="216" text-anchor="middle" fill={F.accent} font-size="6" font-family="var(--font-mono)" font-weight="600">/activity</text>
-        <text x="365" y="226" text-anchor="middle" fill={F.muted} font-size="6" font-family="var(--font-sans)">to restore anytime.</text>
-        {/* Prompt bar */}
-        <rect x="276" y="264" width="178" height="20" rx="4" fill="none" stroke={F.accent} stroke-width="0.8" opacity="0.5" />
-        <text x="290" y="278" fill={F.accent} font-size="6" font-family="var(--font-sans)" opacity="0.4">Ask anything...</text>
-        <circle cx="448" cy="274" r="6" fill={F.accent} opacity="0.4" />
-        <path d="M448 278 L448 271 M446 273 L448 270 L450 273" stroke="white" stroke-width="1" stroke-linecap="round" fill="none" />
+        <text x="365" y="192" text-anchor="middle" fill={F.muted} font-size="6" font-family="var(--font-sans)">Changed your mind? Type <tspan fill={F.accent} font-family="var(--font-mono)" font-weight="600">/activity</tspan> to restore.</text>
+
+        {/* Prompt bar at bottom */}
+        <rect x="276" y="260" width="178" height="22" rx="4" fill="none" stroke={F.accent} stroke-width="1" />
+        <text x="290" y="275" fill={F.accent} font-size="7" font-family="var(--font-sans)" opacity="0.5">"reject phone screen candidates"</text>
+        <circle cx="448" cy="271" r="7" fill={F.accent} />
+        <path d="M448 275 L448 268 M445 270 L448 267 L451 270" stroke="white" stroke-width="1.2" stroke-linecap="round" fill="none" />
       </svg>
     ),
     36: () => (
