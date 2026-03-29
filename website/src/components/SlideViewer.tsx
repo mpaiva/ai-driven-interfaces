@@ -19,102 +19,236 @@ function SlideIllustration({ order }: { order: number }) {
     text: 'var(--color-primary)',
   };
 
+  // Reusable pieces matching the actual prototype UI
+  const F = shared; // shorthand
+  const W = 400; // viewBox width
+  // Bottom bar: AI badge, module name, 5 icons, user avatar
+  function BottomBar({ y, w = W }: { y: number; w?: number }) {
+    const x0 = (w - 360) / 2;
+    return (
+      <g>
+        <rect x={x0} y={y} width="360" height="26" rx="0" fill={F.bg} stroke={F.border} stroke-width="1" />
+        <circle cx={x0 + 14} cy={y + 13} r="8" fill={F.accent} />
+        <text x={x0 + 14} y={y + 17} text-anchor="middle" fill="white" font-size="6" font-family="var(--font-sans)" font-weight="700">AI</text>
+        <text x={x0 + 30} y={y + 17} fill={F.text} font-size="8" font-family="var(--font-sans)" font-weight="600">Recruiting</text>
+        {/* Icon placeholders */}
+        {[0,1,2,3,4].map(i => (
+          <circle key={i} cx={x0 + 200 + i * 26} cy={y + 13} r="6" fill="none" stroke={F.border} stroke-width="1.2" />
+        ))}
+        <circle cx={x0 + 346} cy={y + 13} r="8" fill={F.bg} stroke={F.border} stroke-width="1.2" />
+        <text x={x0 + 346} y={y + 17} text-anchor="middle" fill={F.muted} font-size="6" font-family="var(--font-sans)" font-weight="600">MP</text>
+      </g>
+    );
+  }
+  // Prompt bar: list icon, input field, send button
+  function PromptBar({ y, w = W, placeholder = 'Ask anything... (/ for commands, ↑↓ for history)' }: { y: number; w?: number; placeholder?: string }) {
+    const x0 = (w - 360) / 2;
+    return (
+      <g>
+        <rect x={x0} y={y} width="360" height="28" rx="0" fill="none" stroke={F.border} stroke-width="1" />
+        {/* List icon */}
+        <rect x={x0 + 8} y={y + 8} width="12" height="12" rx="2" fill="none" stroke={F.border} stroke-width="1" />
+        <line x1={x0 + 11} y1={y + 12} x2={x0 + 17} y2={y + 12} stroke={F.border} stroke-width="1" />
+        <line x1={x0 + 11} y1={y + 16} x2={x0 + 17} y2={y + 16} stroke={F.border} stroke-width="1" />
+        {/* Input area */}
+        <text x={x0 + 30} y={y + 18} fill={F.muted} font-size="7" font-family="var(--font-sans)">{placeholder}</text>
+        {/* Send button */}
+        <circle cx={x0 + 346} cy={y + 14} r="9" fill={F.accent} />
+        <path d={`M${x0 + 343} ${y + 14} L${x0 + 349} ${y + 14} M${x0 + 346} ${y + 11} L${x0 + 346} ${y + 17}`} stroke="white" stroke-width="1.5" />
+      </g>
+    );
+  }
+  // App frame: outer border with canvas area
+  function AppFrame({ children, h = 240 }: { children: preact.ComponentChildren; h?: number }) {
+    const x0 = (W - 360) / 2;
+    return (
+      <g>
+        <rect x={x0} y="10" width="360" height={h - 20} rx="6" fill="none" stroke={F.border} stroke-width="1.5" />
+        {children}
+      </g>
+    );
+  }
+
   const illustrations: Record<number, () => preact.JSX.Element> = {
     0: () => (
-      // Cover: simple centered prompt bar
-      <svg viewBox="0 0 400 240" class="w-full" aria-hidden="true">
-        <rect x="80" y="100" width="240" height="36" rx="18" fill="none" stroke={shared.accent} stroke-width="2" />
-        <text x="200" y="122" text-anchor="middle" fill={shared.muted} font-size="12" font-family="var(--font-sans)">What do you need?</text>
-        <circle cx="300" cy="118" r="10" fill={shared.accent} />
-        <path d="M296 118 L304 118 M300 114 L300 122" stroke="white" stroke-width="2" />
+      // Cover: the actual blank slate view
+      <svg viewBox="0 0 400 300" class="w-full" aria-hidden="true">
+        <AppFrame h={300}>
+          {/* Blank slate centered content */}
+          <text x="200" y="115" text-anchor="middle" fill={F.text} font-size="13" font-family="var(--font-sans)" font-weight="700">What do you need today?</text>
+          <text x="200" y="134" text-anchor="middle" fill={F.muted} font-size="9" font-family="var(--font-sans)">Ask anything or start with one of these</text>
+          {/* Conversation starters — 2x2 grid */}
+          {[['Open requisitions', 'Find candidates'], ['Hiring pipeline', 'Candidate profile']].map((row, ri) =>
+            row.map((label, ci) => {
+              const cx = 152 + ci * 96;
+              const cy = 152 + ri * 30;
+              return (
+                <g key={`${ri}-${ci}`}>
+                  <rect x={cx} y={cy} width={88} height={22} rx="11" fill="none" stroke={F.border} stroke-width="1" />
+                  <text x={cx + 44} y={cy + 15} text-anchor="middle" fill={F.text} font-size="7" font-family="var(--font-sans)">{label}</text>
+                </g>
+              );
+            })
+          )}
+          <PromptBar y={242} />
+          <BottomBar y={272} />
+        </AppFrame>
       </svg>
     ),
     1: () => (
       // Traditional layout: banner, nav, main, footer
-      <svg viewBox="0 0 400 240" class="w-full" aria-hidden="true">
-        <rect x="40" y="16" width="320" height="208" rx="4" fill="none" stroke={shared.border} stroke-width="1.5" />
-        <rect x="40" y="16" width="320" height="32" rx="4" fill={shared.bg} stroke={shared.border} stroke-width="1" />
-        <text x="56" y="37" fill={shared.muted} font-size="10" font-family="var(--font-sans)">Logo</text>
-        <rect x="40" y="52" width="320" height="20" fill={shared.bg} stroke={shared.border} stroke-width="1" />
-        <text x="200" y="66" text-anchor="middle" fill={shared.muted} font-size="9" font-family="var(--font-sans)">Home &nbsp; Products &nbsp; About &nbsp; Contact</text>
-        <rect x="52" y="84" width="296" height="104" rx="2" fill="none" stroke={shared.border} stroke-width="1" stroke-dasharray="4 2" />
-        <text x="200" y="140" text-anchor="middle" fill={shared.muted} font-size="11" font-family="var(--font-sans)">Main content</text>
-        <rect x="40" y="196" width="320" height="28" rx="4" fill={shared.bg} stroke={shared.border} stroke-width="1" />
-        <text x="200" y="214" text-anchor="middle" fill={shared.muted} font-size="9" font-family="var(--font-sans)">Footer &copy; 2025</text>
-        <text x="200" y="10" text-anchor="middle" fill={shared.muted} font-size="9" font-family="var(--font-sans)">Same layout since 1995</text>
+      <svg viewBox="0 0 400 260" class="w-full" aria-hidden="true">
+        <text x="200" y="14" text-anchor="middle" fill={F.muted} font-size="9" font-family="var(--font-sans)">Same layout since 1995</text>
+        <rect x="40" y="22" width="320" height="220" rx="6" fill="none" stroke={F.border} stroke-width="1.5" />
+        {/* Banner */}
+        <rect x="40" y="22" width="320" height="30" rx="6" fill={F.bg} stroke={F.border} stroke-width="1" />
+        <rect x="52" y="30" width="40" height="14" rx="2" fill={F.border} opacity="0.5" />
+        <text x="60" y="40" fill={F.muted} font-size="7" font-family="var(--font-sans)">Logo</text>
+        <text x="280" y="40" fill={F.muted} font-size="7" font-family="var(--font-sans)">Sign in</text>
+        <text x="320" y="40" fill={F.muted} font-size="7" font-family="var(--font-sans)">Help</text>
+        {/* Nav bar */}
+        <rect x="40" y="54" width="320" height="22" fill={F.bg} stroke={F.border} stroke-width="1" />
+        {['Home', 'Dashboard', 'Reports', 'Settings', 'Users'].map((l, i) => (
+          <text key={i} x={80 + i * 60} y={69} text-anchor="middle" fill={F.muted} font-size="7.5" font-family="var(--font-sans)">{l}</text>
+        ))}
+        {/* Main content */}
+        <rect x="52" y="86" width="296" height="120" rx="3" fill="none" stroke={F.border} stroke-width="1" stroke-dasharray="4 2" />
+        <text x="200" y="146" text-anchor="middle" fill={F.muted} font-size="10" font-family="var(--font-sans)">Pre-authored main content</text>
+        <text x="200" y="160" text-anchor="middle" fill={F.border} font-size="8" font-family="var(--font-sans)">The system decides what you see</text>
+        {/* Footer */}
+        <rect x="40" y="214" width="320" height="28" rx="6" fill={F.bg} stroke={F.border} stroke-width="1" />
+        <text x="200" y="232" text-anchor="middle" fill={F.muted} font-size="7" font-family="var(--font-sans)">Footer · Legal · Contact · Privacy</text>
       </svg>
     ),
     2: () => (
-      // Blank slate: just a prompt
-      <svg viewBox="0 0 400 240" class="w-full" aria-hidden="true">
-        <rect x="40" y="16" width="320" height="208" rx="4" fill="none" stroke={shared.border} stroke-width="1.5" />
-        <rect x="80" y="180" width="240" height="32" rx="16" fill="none" stroke={shared.accent} stroke-width="2" />
-        <circle cx="296" cy="196" r="10" fill={shared.accent} />
-        <path d="M292 196 L300 196 M296 192 L296 200" stroke="white" stroke-width="2" />
-        <text x="200" y="200" text-anchor="middle" fill={shared.muted} font-size="10" font-family="var(--font-sans)">Ask anything...</text>
-        <text x="200" y="110" text-anchor="middle" fill={shared.border} font-size="24" font-family="var(--font-sans)" font-weight="300">Nothing yet.</text>
+      // Blank slate: the actual UI with empty canvas
+      <svg viewBox="0 0 400 300" class="w-full" aria-hidden="true">
+        <AppFrame h={300}>
+          {/* Empty canvas */}
+          <text x="200" y="130" text-anchor="middle" fill={F.border} font-size="18" font-family="var(--font-sans)" font-weight="300">The interface has no opinion</text>
+          <text x="200" y="150" text-anchor="middle" fill={F.border} font-size="18" font-family="var(--font-sans)" font-weight="300">until you speak.</text>
+          <PromptBar y={242} />
+          <BottomBar y={272} />
+        </AppFrame>
       </svg>
     ),
     3: () => (
       // Prompt as entry point with conversation starters
-      <svg viewBox="0 0 400 240" class="w-full" aria-hidden="true">
-        <rect x="80" y="180" width="240" height="32" rx="16" fill="none" stroke={shared.accent} stroke-width="2" />
-        <text x="200" y="200" text-anchor="middle" fill={shared.muted} font-size="10" font-family="var(--font-sans)">Type your intent...</text>
-        {[0,1,2].map(i => (
-          <rect key={i} x={80 + i * 86} y={140} width={78} height={26} rx={13} fill="none" stroke={shared.accent} stroke-width="1.5" opacity="0.6" />
-        ))}
-        <text x="119" y="157" text-anchor="middle" fill={shared.accent} font-size="8" font-family="var(--font-sans)">Show pipeline</text>
-        <text x="205" y="157" text-anchor="middle" fill={shared.accent} font-size="8" font-family="var(--font-sans)">Open roles</text>
-        <text x="291" y="157" text-anchor="middle" fill={shared.accent} font-size="8" font-family="var(--font-sans)">New req</text>
-        <text x="200" y="128" text-anchor="middle" fill={shared.muted} font-size="9" font-family="var(--font-sans)">Try one of these to get started</text>
+      <svg viewBox="0 0 400 300" class="w-full" aria-hidden="true">
+        <AppFrame h={300}>
+          <text x="200" y="105" text-anchor="middle" fill={F.text} font-size="12" font-family="var(--font-sans)" font-weight="700">What do you need today?</text>
+          <text x="200" y="122" text-anchor="middle" fill={F.muted} font-size="8" font-family="var(--font-sans)">Ask anything or start with one of these</text>
+          {/* 2x2 conversation starters */}
+          {[['Open requisitions', 'Find candidates'], ['Hiring pipeline', 'Candidate profile']].map((row, ri) =>
+            row.map((label, ci) => {
+              const cx = 148 + ci * 104;
+              const cy = 136 + ri * 32;
+              return (
+                <g key={`${ri}-${ci}`}>
+                  <rect x={cx} y={cy} width={96} height={24} rx="12" fill="none" stroke={F.border} stroke-width="1.2" />
+                  <text x={cx + 48} y={cy + 16} text-anchor="middle" fill={F.text} font-size="8" font-family="var(--font-sans)">{label}</text>
+                </g>
+              );
+            })
+          )}
+          {/* Annotation arrow pointing to starters */}
+          <path d="M120 155 L144 155" stroke={F.accent} stroke-width="1.2" stroke-dasharray="3 2" />
+          <text x="52" y="152" fill={F.accent} font-size="7" font-family="var(--font-sans)">Conversation</text>
+          <text x="52" y="162" fill={F.accent} font-size="7" font-family="var(--font-sans)">starters</text>
+          <PromptBar y={242} />
+          <BottomBar y={272} />
+        </AppFrame>
       </svg>
     ),
     4: () => (
-      // Content flows upward
-      <svg viewBox="0 0 400 240" class="w-full" aria-hidden="true">
-        <rect x="80" y="200" width="240" height="28" rx="14" fill="none" stroke={shared.accent} stroke-width="2" />
-        <text x="200" y="218" text-anchor="middle" fill={shared.muted} font-size="10" font-family="var(--font-sans)">Prompt input</text>
-        {[0,1,2].map(i => (
-          <g key={i}>
-            <rect x="100" y={150 - i * 52} width="200" height="40" rx="4" fill="none" stroke={shared.border} stroke-width="1.5" opacity={1 - i * 0.25} />
-            <text x="200" y={174 - i * 52} text-anchor="middle" fill={shared.muted} font-size="9" font-family="var(--font-sans)">Response {3 - i}</text>
-          </g>
-        ))}
-        <path d="M200 86 L200 36" stroke={shared.accent} stroke-width="1.5" stroke-dasharray="4 3" />
-        <path d="M196 42 L200 32 L204 42" fill="none" stroke={shared.accent} stroke-width="1.5" />
-        <text x="220" y="56" fill={shared.accent} font-size="9" font-family="var(--font-sans)">grows up</text>
+      // Content flows upward from the prompt
+      <svg viewBox="0 0 400 300" class="w-full" aria-hidden="true">
+        <AppFrame h={300}>
+          {/* Response sections stacking upward */}
+          {['Open Requisitions', 'Pipeline Summary', 'Top Candidate'].map((label, i) => (
+            <g key={i}>
+              <rect x="60" y={70 + i * 52} width="280" height="42" rx="4" fill="none" stroke={F.border} stroke-width={1.2} opacity={1 - i * 0.15} />
+              <text x="74" y={88 + i * 52} fill={F.text} font-size="9" font-family="var(--font-sans)" font-weight="600">{label}</text>
+              <rect x="74" y={94 + i * 52} width="180" height="6" rx="3" fill={F.bg} stroke="none" />
+              <rect x="74" y={94 + i * 52} width={120 - i * 30} height="6" rx="3" fill={F.border} opacity="0.4" />
+            </g>
+          ))}
+          {/* Arrow showing upward direction */}
+          <path d="M360 180 L360 60" stroke={F.accent} stroke-width="1.5" stroke-dasharray="4 3" />
+          <path d="M356 68 L360 56 L364 68" fill="none" stroke={F.accent} stroke-width="1.5" />
+          <text x="356" y="50" text-anchor="end" fill={F.accent} font-size="8" font-family="var(--font-sans)" font-weight="500">newest</text>
+          <text x="356" y="195" text-anchor="end" fill={F.muted} font-size="7" font-family="var(--font-sans)">oldest</text>
+          <PromptBar y={242} />
+          <BottomBar y={272} />
+        </AppFrame>
       </svg>
     ),
     5: () => (
-      // Bottom bar as control center
-      <svg viewBox="0 0 400 240" class="w-full" aria-hidden="true">
-        <rect x="40" y="16" width="320" height="208" rx="4" fill="none" stroke={shared.border} stroke-width="1.5" />
-        <rect x="40" y="188" width="320" height="36" rx="4" fill={shared.bg} stroke={shared.accent} stroke-width="2" />
-        {['Reqs', 'Pipeline', 'Reports', 'Settings'].map((label, i) => (
-          <g key={i}>
-            <circle cx={100 + i * 70} cy={202} r={8} fill="none" stroke={shared.accent} stroke-width="1.5" />
-            <text x={100 + i * 70} y={220} text-anchor="middle" fill={shared.muted} font-size="7" font-family="var(--font-sans)">{label}</text>
-          </g>
-        ))}
-        <rect x="100" y="100" width="200" height="80" rx="4" fill={shared.bg} stroke={shared.border} stroke-width="1" stroke-dasharray="4 2" />
-        <path d="M200 188 L200 180" stroke={shared.accent} stroke-width="1.5" />
-        <path d="M196 182 L200 176 L204 182" fill="none" stroke={shared.accent} stroke-width="1.5" />
-        <text x="200" y="144" text-anchor="middle" fill={shared.muted} font-size="9" font-family="var(--font-sans)">Panel slides up</text>
+      // Bottom bar as control center with panel sliding up
+      <svg viewBox="0 0 400 300" class="w-full" aria-hidden="true">
+        <AppFrame h={300}>
+          {/* Dimmed canvas behind */}
+          <text x="200" y="60" text-anchor="middle" fill={F.border} font-size="9" font-family="var(--font-sans)">Canvas (behind panel)</text>
+          {/* Panel sliding up from bottom bar */}
+          <rect x="20" y="90" width="360" height="148" rx="8" fill={F.bg} stroke={F.accent} stroke-width="2" />
+          <text x="40" y="112" fill={F.text} font-size="10" font-family="var(--font-sans)" font-weight="700">Requisitions</text>
+          <text x="360" y="112" text-anchor="end" fill={F.muted} font-size="8" font-family="var(--font-sans)">4 open</text>
+          <line x1="32" y1="120" x2="368" y2="120" stroke={F.border} stroke-width="1" />
+          {/* List items inside panel */}
+          {['Senior Engineer — Engineering', 'Product Designer — Product', 'Data Analyst — Analytics', 'DevOps Lead — Infrastructure'].map((item, i) => (
+            <g key={i}>
+              <text x="40" y={140 + i * 24} fill={F.text} font-size="8" font-family="var(--font-sans)">{item}</text>
+              <rect x="320" y={130 + i * 24} width="40" height="14" rx="7" fill={F.accent} opacity="0.12" />
+              <text x="340" y={140 + i * 24} text-anchor="middle" fill={F.accent} font-size="6.5" font-family="var(--font-sans)">View</text>
+            </g>
+          ))}
+          {/* Arrow from bottom bar to panel */}
+          <path d="M100 268 L100 242" stroke={F.accent} stroke-width="1.5" />
+          <path d="M96 246 L100 238 L104 246" fill="none" stroke={F.accent} stroke-width="1.5" />
+          <PromptBar y={242} />
+          <BottomBar y={272} />
+        </AppFrame>
       </svg>
     ),
     6: () => (
-      // Three-column canvas
-      <svg viewBox="0 0 400 240" class="w-full" aria-hidden="true">
-        <rect x="40" y="16" width="80" height="176" rx="4" fill={shared.bg} stroke={shared.border} stroke-width="1.5" />
-        <text x="80" y="108" text-anchor="middle" fill={shared.muted} font-size="9" font-family="var(--font-sans)">TOC &amp;</text>
-        <text x="80" y="120" text-anchor="middle" fill={shared.muted} font-size="9" font-family="var(--font-sans)">Pins</text>
-        <rect x="128" y="16" width="144" height="176" rx="4" fill="none" stroke={shared.accent} stroke-width="2" />
-        <text x="200" y="108" text-anchor="middle" fill={shared.accent} font-size="10" font-family="var(--font-sans)" font-weight="600">AI Output</text>
-        <rect x="280" y="16" width="80" height="176" rx="4" fill={shared.bg} stroke={shared.border} stroke-width="1.5" />
-        <text x="320" y="108" text-anchor="middle" fill={shared.muted} font-size="9" font-family="var(--font-sans)">Filters &amp;</text>
-        <text x="320" y="120" text-anchor="middle" fill={shared.muted} font-size="9" font-family="var(--font-sans)">Tools</text>
-        <rect x="40" y="200" width="320" height="28" rx="4" fill={shared.bg} stroke={shared.accent} stroke-width="1.5" />
-        <text x="200" y="218" text-anchor="middle" fill={shared.accent} font-size="9" font-family="var(--font-sans)">Control Center</text>
+      // Three-column canvas with side panels visible
+      <svg viewBox="0 0 400 300" class="w-full" aria-hidden="true">
+        <AppFrame h={300}>
+          {/* Left panel */}
+          <rect x="20" y="10" width="80" height="228" rx="0" fill={F.bg} stroke={F.border} stroke-width="1" />
+          <text x="60" y="30" text-anchor="middle" fill={F.muted} font-size="7" font-family="var(--font-sans)" font-weight="600">RESPONSE TOC</text>
+          {['Open roles', 'Pipeline', 'Candidate'].map((l, i) => (
+            <g key={i}>
+              <text x="30" y={50 + i * 18} fill={i === 0 ? F.accent : F.muted} font-size="7" font-family="var(--font-sans)">{i+1}. {l}</text>
+            </g>
+          ))}
+          <line x1="20" y1="100" x2="100" y2="100" stroke={F.border} stroke-width="0.5" />
+          <text x="60" y="116" text-anchor="middle" fill={F.muted} font-size="7" font-family="var(--font-sans)" font-weight="600">PINNED</text>
+          <rect x="28" y="124" width="64" height="36" rx="3" fill="none" stroke={F.accent} stroke-width="1" />
+          <text x="60" y="146" text-anchor="middle" fill={F.accent} font-size="6.5" font-family="var(--font-sans)">Maria P.</text>
+
+          {/* Center: AI output */}
+          <rect x="104" y="10" width="192" height="228" rx="0" fill="none" stroke={F.accent} stroke-width="1.5" />
+          <rect x="114" y="24" width="172" height="50" rx="4" fill="none" stroke={F.border} stroke-width="1" />
+          <text x="124" y="42" fill={F.text} font-size="9" font-family="var(--font-sans)" font-weight="600">Open Requisitions</text>
+          <rect x="124" y="50" width="140" height="6" rx="3" fill={F.border} opacity="0.3" />
+          <rect x="124" y="60" width="100" height="6" rx="3" fill={F.border} opacity="0.2" />
+          <rect x="114" y="82" width="172" height="50" rx="4" fill="none" stroke={F.border} stroke-width="1" />
+          <text x="124" y="100" fill={F.text} font-size="9" font-family="var(--font-sans)" font-weight="600">Pipeline Summary</text>
+          <rect x="124" y="108" width="150" height="6" rx="3" fill={F.border} opacity="0.3" />
+          <rect x="124" y="118" width="80" height="6" rx="3" fill={F.border} opacity="0.2" />
+
+          {/* Right panel */}
+          <rect x="300" y="10" width="80" height="228" rx="0" fill={F.bg} stroke={F.border} stroke-width="1" />
+          <text x="340" y="30" text-anchor="middle" fill={F.muted} font-size="7" font-family="var(--font-sans)" font-weight="600">FILTERS</text>
+          <rect x="308" y="40" width="64" height="14" rx="3" fill="none" stroke={F.border} stroke-width="1" />
+          <text x="340" y="50" text-anchor="middle" fill={F.muted} font-size="6" font-family="var(--font-sans)">Department</text>
+          <rect x="308" y="60" width="64" height="14" rx="3" fill="none" stroke={F.border} stroke-width="1" />
+          <text x="340" y="70" text-anchor="middle" fill={F.muted} font-size="6" font-family="var(--font-sans)">Status</text>
+
+          <PromptBar y={242} />
+          <BottomBar y={272} />
+        </AppFrame>
       </svg>
     ),
     7: () => (
@@ -176,17 +310,50 @@ function SlideIllustration({ order }: { order: number }) {
       </svg>
     ),
     8: () => (
-      // Pin to canvas
-      <svg viewBox="0 0 400 240" class="w-full" aria-hidden="true">
-        <rect x="140" y="40" width="120" height="60" rx="4" fill="none" stroke={shared.border} stroke-width="1.5" />
-        <text x="200" y="74" text-anchor="middle" fill={shared.muted} font-size="9" font-family="var(--font-sans)">Candidate card</text>
-        <path d="M248" y="56" fill={shared.accent} />
-        <text x="246" y="56" fill={shared.accent} font-size="14">&#9733;</text>
-        <path d="M140 70 L80 130" stroke={shared.accent} stroke-width="1.5" stroke-dasharray="4 3" />
-        <rect x="30" y="120" width="100" height="50" rx="4" fill={shared.bg} stroke={shared.accent} stroke-width="2" />
-        <text x="80" y="142" text-anchor="middle" fill={shared.accent} font-size="8" font-family="var(--font-sans)" font-weight="600">Pinned</text>
-        <text x="80" y="156" text-anchor="middle" fill={shared.muted} font-size="8" font-family="var(--font-sans)">Stays on canvas</text>
-        <text x="200" y="220" text-anchor="middle" fill={shared.muted} font-size="9" font-family="var(--font-sans)">Pins persist across conversations</text>
+      // Pin to canvas — card in center, pinned copy in left panel
+      <svg viewBox="0 0 400 300" class="w-full" aria-hidden="true">
+        <AppFrame h={300}>
+          {/* Left panel */}
+          <rect x="20" y="10" width="80" height="228" rx="0" fill={F.bg} stroke={F.border} stroke-width="1" />
+          <text x="60" y="28" text-anchor="middle" fill={F.muted} font-size="7" font-family="var(--font-sans)" font-weight="600">PINNED</text>
+          {/* Pinned card in left panel */}
+          <rect x="28" y="38" width="64" height="42" rx="3" fill="none" stroke={F.accent} stroke-width="2" />
+          <circle cx="44" cy="52" r="8" fill={F.bg} stroke={F.border} stroke-width="1" />
+          <text x="44" y="55" text-anchor="middle" fill={F.accent} font-size="5" font-family="var(--font-sans)" font-weight="600">MP</text>
+          <text x="58" y="52" fill={F.text} font-size="6" font-family="var(--font-sans)" font-weight="600">Maria P.</text>
+          <text x="58" y="62" fill={F.muted} font-size="5" font-family="var(--font-sans)">94% match</text>
+          <text x="60" y="76" text-anchor="middle" fill={F.accent} font-size="5" font-family="var(--font-sans)" font-weight="500">Pinned</text>
+
+          {/* Center: AI output with card */}
+          <rect x="104" y="10" width="276" height="228" rx="0" fill="none" stroke={F.border} stroke-width="1" />
+          {/* A candidate card in the response */}
+          <rect x="124" y="40" width="220" height="80" rx="6" fill="none" stroke={F.border} stroke-width="1.5" />
+          <circle cx="148" cy="64" r="12" fill={F.bg} stroke={F.border} stroke-width="1" />
+          <text x="148" y="68" text-anchor="middle" fill={F.accent} font-size="8" font-family="var(--font-sans)" font-weight="600">MP</text>
+          <text x="168" y="60" fill={F.text} font-size="9" font-family="var(--font-sans)" font-weight="700">Maria Pereira</text>
+          <text x="168" y="73" fill={F.muted} font-size="7.5" font-family="var(--font-sans)">Sr. Engineer · 94% match</text>
+          {/* Pin button highlighted */}
+          <rect x="306" y="50" width="30" height="16" rx="8" fill={F.accent} />
+          <text x="321" y="62" text-anchor="middle" fill="white" font-size="7" font-family="var(--font-sans)">Pin</text>
+          {/* Skill pills */}
+          {['React', 'Go', 'AI'].map((s, i) => (
+            <g key={i}>
+              <rect x={134 + i * 42} y={88} width={36} height={14} rx="7" fill={F.accent} opacity="0.12" />
+              <text x={152 + i * 42} y={98} text-anchor="middle" fill={F.accent} font-size="6.5" font-family="var(--font-sans)">{s}</text>
+            </g>
+          ))}
+
+          {/* Arrow from card to left panel */}
+          <path d="M124 70 L96 58" stroke={F.accent} stroke-width="2" stroke-dasharray="4 3" />
+          <path d="M100 54 L92 56 L98 62" fill="none" stroke={F.accent} stroke-width="2" />
+
+          {/* Annotation */}
+          <text x="200" y="150" text-anchor="middle" fill={F.muted} font-size="8" font-family="var(--font-sans)">Pinned cards stay in the left panel</text>
+          <text x="200" y="164" text-anchor="middle" fill={F.muted} font-size="8" font-family="var(--font-sans)">across conversations</text>
+
+          <PromptBar y={242} />
+          <BottomBar y={272} />
+        </AppFrame>
       </svg>
     ),
     9: () => (
