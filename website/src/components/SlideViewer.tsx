@@ -106,7 +106,8 @@ function SlideIllustration({ order }: { order: number }) {
         <text x="64" y="330" fill={F.muted} font-size="9" font-family="var(--font-sans)">Ask anything... (/ for commands, ↑↓ for history)</text>
         {/* Send button */}
         <circle cx="448" cy="326" r="12" fill={F.accent} />
-        <path d="M444 326 L452 326 M448 322 L448 330" stroke="white" stroke-width="2" stroke-linecap="round" />
+        {/* Up arrow */}
+        <path d="M448 331 L448 322 M444 325 L448 321 L452 325" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
 
         {/* === Bottom bar — separated by top border === */}
         <line x1="16" y1="346" x2="464" y2="346" stroke={F.border} stroke-width="1" />
