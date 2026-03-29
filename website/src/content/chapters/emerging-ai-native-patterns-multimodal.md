@@ -1,6 +1,6 @@
 ---
 title: "Emerging Patterns: Multimodal & Mobile"
-order: 11
+order: 12
 slug: "emerging-ai-native-patterns-multimodal"
 description: "Voice input, image context, live conversation, and mobile-friendly gestures for AI interfaces."
 type: "chapter"

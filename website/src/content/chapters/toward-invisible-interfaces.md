@@ -1,6 +1,6 @@
 ---
 title: "Toward Invisible Interfaces"
-order: 13
+order: 14
 slug: "toward-invisible-interfaces"
 description: "What happens when you do not need a screen at all? Voice, ambient computing, and the future beyond the canvas."
 type: "chapter"

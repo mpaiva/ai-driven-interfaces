@@ -29,10 +29,11 @@ const chapters = [
   { file: 'appendix-d-established-patterns-in-ai-interfaces.md', slug: 'established-patterns-in-practice', title: 'Established Patterns in Practice', order: 7, description: 'Ten familiar patterns — like modals, wizards, and data tables — shown working inside the new layout.' },
   { file: 'section-07-accessibility-in-a-bottom-up-world.md', slug: 'accessibility-in-a-bottom-up-world', title: 'Accessibility in a Bottom-Up World', order: 8, description: 'How to make this new layout work for everyone, including people who use screen readers and keyboards.' },
   { file: 'section-08-implementation-considerations.md', slug: 'implementation-considerations', title: 'Implementation Considerations', order: 9, description: 'What changes for designers and developers: new deliverables, new testing, and a step-by-step adoption path.' },
-  { file: 'appendix-f-emerging-patterns-part1-J-K.md', slug: 'emerging-ai-native-patterns-trust', title: 'Emerging Patterns: AI-Native & Trust', order: 10, description: 'New patterns that only exist because of AI: smart suggestions, confidence signals, and safety checks.' },
-  { file: 'appendix-f-emerging-patterns-part2-L-M.md', slug: 'emerging-ai-native-patterns-multimodal', title: 'Emerging Patterns: Multimodal & Mobile', order: 11, description: 'Voice input, image context, live conversation, and mobile-friendly gestures for AI interfaces.' },
-  { file: 'section-09-from-pages-to-canvases.md', slug: 'from-pages-to-canvases', title: 'From Pages to Canvases', order: 12, description: 'The web was built to show documents. AI gives answers. That calls for a different kind of interface.' },
-  { file: 'section-10-toward-invisible-interfaces.md', slug: 'toward-invisible-interfaces', title: 'Toward Invisible Interfaces', order: 13, description: 'What happens when you do not need a screen at all? Voice, ambient computing, and the future beyond the canvas.' },
+  { file: 'section-08b-the-tool-layer.md', slug: 'the-tool-layer', title: 'The Tool Layer: How MCP Connects AI to Real Data', order: 10, description: 'The AI needs access to your real systems. MCP is the open standard that connects intent to data, and data to interface components.' },
+  { file: 'appendix-f-emerging-patterns-part1-J-K.md', slug: 'emerging-ai-native-patterns-trust', title: 'Emerging Patterns: AI-Native & Trust', order: 11, description: 'New patterns that only exist because of AI: smart suggestions, confidence signals, and safety checks.' },
+  { file: 'appendix-f-emerging-patterns-part2-L-M.md', slug: 'emerging-ai-native-patterns-multimodal', title: 'Emerging Patterns: Multimodal & Mobile', order: 12, description: 'Voice input, image context, live conversation, and mobile-friendly gestures for AI interfaces.' },
+  { file: 'section-09-from-pages-to-canvases.md', slug: 'from-pages-to-canvases', title: 'From Pages to Canvases', order: 13, description: 'The web was built to show documents. AI gives answers. That calls for a different kind of interface.' },
+  { file: 'section-10-toward-invisible-interfaces.md', slug: 'toward-invisible-interfaces', title: 'Toward Invisible Interfaces', order: 14, description: 'What happens when you do not need a screen at all? Voice, ambient computing, and the future beyond the canvas.' },
 ];
 
 // Reference pages (not chapters)
@@ -59,12 +60,13 @@ const slides = [
   { file: '06c-section-the-ai-layer.md', slug: 'section-the-ai-layer', title: 'The AI Layer', order: 11 },
   { file: '06b-now-what-fills-the-canvas.md', slug: 'now-what-fills-the-canvas', title: 'Now: What Fills the Canvas?', order: 12 },
   { file: '07-generative-ui-components.md', slug: 'generative-ui-components', title: 'The AI Composes the Interface', order: 13 },
-  { file: '08-persistent-canvas-and-pinned-objects.md', slug: 'persistent-canvas-and-pinned-objects', title: 'Pin It. Keep It. Come Back to It.', order: 14 },
-  { file: '08b-section-built-for-everyone.md', slug: 'section-built-for-everyone', title: 'Built for Everyone', order: 15 },
-  { file: '09-skip-links-evolved.md', slug: 'skip-links-evolved', title: 'Skip Links Are an Apology', order: 16 },
-  { file: '10-a-new-landmark-vocabulary.md', slug: 'a-new-landmark-vocabulary', title: 'New Landmarks for a New World', order: 17 },
-  { file: '11-response-history-as-table-of-contents.md', slug: 'response-history-as-toc', title: 'Every Response is a Chapter', order: 18 },
-  { file: '12-coexistence-with-existing-patterns.md', slug: 'coexistence-with-existing-patterns', title: 'It Hosts Existing Patterns', order: 19 },
+  { file: '07b-the-tool-layer.md', slug: 'the-tool-layer', title: 'The Tool Layer: MCP', order: 14 },
+  { file: '08-persistent-canvas-and-pinned-objects.md', slug: 'persistent-canvas-and-pinned-objects', title: 'Pin It. Keep It. Come Back to It.', order: 15 },
+  { file: '08b-section-built-for-everyone.md', slug: 'section-built-for-everyone', title: 'Built for Everyone', order: 16 },
+  { file: '09-skip-links-evolved.md', slug: 'skip-links-evolved', title: 'Skip Links Are an Apology', order: 17 },
+  { file: '10-a-new-landmark-vocabulary.md', slug: 'a-new-landmark-vocabulary', title: 'New Landmarks for a New World', order: 18 },
+  { file: '11-response-history-as-table-of-contents.md', slug: 'response-history-as-toc', title: 'Every Response is a Chapter', order: 19 },
+  { file: '12-coexistence-with-existing-patterns.md', slug: 'coexistence-with-existing-patterns', title: 'It Hosts Existing Patterns', order: 20 },
 ];
 
 /**

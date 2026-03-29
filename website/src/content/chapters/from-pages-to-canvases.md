@@ -1,6 +1,6 @@
 ---
 title: "From Pages to Canvases"
-order: 12
+order: 13
 slug: "from-pages-to-canvases"
 description: "The web was built to show documents. AI gives answers. That calls for a different kind of interface."
 type: "chapter"

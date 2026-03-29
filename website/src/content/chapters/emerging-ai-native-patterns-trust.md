@@ -1,6 +1,6 @@
 ---
 title: "Emerging Patterns: AI-Native & Trust"
-order: 10
+order: 11
 slug: "emerging-ai-native-patterns-trust"
 description: "New patterns that only exist because of AI: smart suggestions, confidence signals, and safety checks."
 type: "chapter"

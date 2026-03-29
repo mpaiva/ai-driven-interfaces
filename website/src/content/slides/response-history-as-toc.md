@@ -1,6 +1,6 @@
 ---
 title: "Every Response is a Chapter"
-order: 18
+order: 19
 slug: "response-history-as-toc"
 type: "slide"
 ---

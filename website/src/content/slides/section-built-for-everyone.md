@@ -1,6 +1,6 @@
 ---
 title: "Built for Everyone"
-order: 15
+order: 16
 slug: "section-built-for-everyone"
 type: "slide"
 ---

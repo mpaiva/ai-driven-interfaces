@@ -1,6 +1,6 @@
 ---
 title: "Pin It. Keep It. Come Back to It."
-order: 14
+order: 15
 slug: "persistent-canvas-and-pinned-objects"
 type: "slide"
 ---

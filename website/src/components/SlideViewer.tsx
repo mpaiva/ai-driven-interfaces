@@ -603,6 +603,78 @@ function SlideIllustration({ order }: { order: number }) {
       </svg>
     ),
     14: () => (
+      // MCP Tool Layer: prompt → MCP → data → component
+      <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
+        {/* Flow: User → AI → MCP → Database → Component */}
+
+        {/* Step labels on the left */}
+        <text x="30" y="44" fill={F.muted} font-size="8" font-family="var(--font-sans)" font-weight="600">USER</text>
+        <text x="30" y="120" fill={F.muted} font-size="8" font-family="var(--font-sans)" font-weight="600">AI</text>
+        <text x="30" y="200" fill={F.muted} font-size="8" font-family="var(--font-sans)" font-weight="600">MCP</text>
+        <text x="30" y="280" fill={F.muted} font-size="8" font-family="var(--font-sans)" font-weight="600">DATA</text>
+        <text x="30" y="355" fill={F.muted} font-size="8" font-family="var(--font-sans)" font-weight="600">UI</text>
+
+        {/* User prompt */}
+        <rect x="70" y="26" width="380" height="32" rx="16" fill="none" stroke={F.border} stroke-width="1.5" />
+        <text x="86" y="47" fill={F.text} font-size="9" font-family="var(--font-sans)">"Show me the top candidate for senior engineer"</text>
+        <circle cx="432" cy="42" r="10" fill={F.accent} />
+        <path d="M432 47 L432 38 M428 41 L432 37 L436 41" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+
+        {/* Arrow down */}
+        <path d="M240 60 L240 80" stroke={F.accent} stroke-width="1.5" />
+        <path d="M236 76 L240 84 L244 76" fill="none" stroke={F.accent} stroke-width="1.5" />
+
+        {/* AI reasoning */}
+        <rect x="70" y="90" width="380" height="44" rx="6" fill={F.bg} stroke={F.accent} stroke-width="1.5" />
+        <text x="86" y="110" fill={F.accent} font-size="9" font-family="var(--font-sans)" font-weight="600">AI reads available tools and picks:</text>
+        <text x="86" y="126" fill={F.text} font-size="9" font-family="var(--font-mono)">get_candidates(&#123; role: "sr_eng", sort: "match", limit: 1 &#125;)</text>
+
+        {/* Arrow down */}
+        <path d="M240 136 L240 160" stroke={F.accent} stroke-width="1.5" />
+        <path d="M236 156 L240 164 L244 156" fill="none" stroke={F.accent} stroke-width="1.5" />
+
+        {/* MCP Server */}
+        <rect x="70" y="170" width="180" height="44" rx="6" fill={F.bg} stroke={F.border} stroke-width="1.5" />
+        <rect x="78" y="178" width="32" height="16" rx="3" fill={F.accent} opacity="0.15" />
+        <text x="94" y="190" text-anchor="middle" fill={F.accent} font-size="7" font-family="var(--font-mono)" font-weight="600">MCP</text>
+        <text x="118" y="190" fill={F.text} font-size="9" font-family="var(--font-sans)">Candidate Server</text>
+        <text x="86" y="206" fill={F.muted} font-size="8" font-family="var(--font-sans)">get_candidates, get_profile...</text>
+
+        {/* Other MCP servers */}
+        <rect x="270" y="170" width="180" height="44" rx="6" fill={F.bg} stroke={F.border} stroke-width="1" opacity="0.5" />
+        <rect x="278" y="178" width="32" height="16" rx="3" fill={F.accent} opacity="0.1" />
+        <text x="294" y="190" text-anchor="middle" fill={F.accent} font-size="7" font-family="var(--font-mono)" opacity="0.6">MCP</text>
+        <text x="318" y="190" fill={F.muted} font-size="9" font-family="var(--font-sans)">Requisition Server</text>
+        <text x="286" y="206" fill={F.muted} font-size="8" font-family="var(--font-sans)" opacity="0.6">list_reqs, create_req...</text>
+
+        {/* Arrow down */}
+        <path d="M160 216 L160 240" stroke={F.accent} stroke-width="1.5" />
+        <path d="M156 236 L160 244 L164 236" fill="none" stroke={F.accent} stroke-width="1.5" />
+
+        {/* Database response */}
+        <rect x="70" y="250" width="380" height="44" rx="6" fill="none" stroke={F.border} stroke-width="1.5" />
+        <text x="86" y="270" fill={F.muted} font-size="8" font-family="var(--font-sans)">Returns structured data:</text>
+        <text x="86" y="286" fill={F.text} font-size="9" font-family="var(--font-mono)">&#123; name: "Maria Pereira", match: 94, skills: ["React", "Go", "AI"] &#125;</text>
+
+        {/* Arrow down */}
+        <path d="M240 296 L240 320" stroke={F.accent} stroke-width="1.5" />
+        <path d="M236 316 L240 324 L244 316" fill="none" stroke={F.accent} stroke-width="1.5" />
+
+        {/* Rendered component */}
+        <rect x="70" y="330" width="380" height="38" rx="8" fill="none" stroke={F.accent} stroke-width="2" />
+        <circle cx="96" cy="349" r="12" fill={F.bg} stroke={F.border} stroke-width="1" />
+        <text x="96" y="353" text-anchor="middle" fill={F.accent} font-size="8" font-family="var(--font-sans)" font-weight="600">MP</text>
+        <text x="116" y="345" fill={F.text} font-size="10" font-family="var(--font-sans)" font-weight="700">Maria Pereira</text>
+        <text x="116" y="360" fill={F.muted} font-size="8" font-family="var(--font-sans)">Sr. Engineer · 94% match</text>
+        <rect x="340" y="340" width="40" height="18" rx="9" fill={F.accent} opacity="0.12" />
+        <text x="360" y="353" text-anchor="middle" fill={F.accent} font-size="7.5" font-family="var(--font-sans)">React</text>
+        <rect x="384" y="340" width="28" height="18" rx="9" fill={F.accent} opacity="0.12" />
+        <text x="398" y="353" text-anchor="middle" fill={F.accent} font-size="7.5" font-family="var(--font-sans)">Go</text>
+        <rect x="416" y="340" width="24" height="18" rx="9" fill={F.accent} opacity="0.12" />
+        <text x="428" y="353" text-anchor="middle" fill={F.accent} font-size="7.5" font-family="var(--font-sans)">AI</text>
+      </svg>
+    ),
+    15: () => (
       // Pin to canvas — card in center, pinned copy in left panel
       <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
         {/* App frame */}
@@ -668,7 +740,7 @@ function SlideIllustration({ order }: { order: number }) {
         <text x="448" y="364" text-anchor="middle" fill={F.muted} font-size="8" font-family="var(--font-sans)" font-weight="600">MP</text>
       </svg>
     ),
-    16: () => (
+    17: () => (
       // Skip links evolved: side-by-side comparison, old vs new
       <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
         {/* Labels */}
@@ -728,7 +800,7 @@ function SlideIllustration({ order }: { order: number }) {
         <text x="240" y="196" text-anchor="middle" fill={F.muted} font-size="12" font-family="var(--font-sans)" font-weight="700">vs</text>
       </svg>
     ),
-    17: () => (
+    18: () => (
       // New landmark vocabulary: accurate 5-region layout
       // Three columns on top, full-width prompt bar, full-width control center
       <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
@@ -774,7 +846,7 @@ function SlideIllustration({ order }: { order: number }) {
         <text x="240" y="366" text-anchor="middle" fill={F.text} font-size="10" font-family="var(--font-sans)">No &lt;header&gt; or &lt;footer&gt; — only &lt;section&gt; and &lt;nav&gt; with aria-label</text>
       </svg>
     ),
-    18: () => (
+    19: () => (
       // Response history as TOC: left panel with numbered anchors
       <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
         {/* Left panel — TOC */}
@@ -812,7 +884,7 @@ function SlideIllustration({ order }: { order: number }) {
         <text x="240" y="364" text-anchor="middle" fill={F.muted} font-size="9" font-family="var(--font-sans)">Click TOC item → focus jumps to that response section</text>
       </svg>
     ),
-    19: () => (
+    20: () => (
       // Coexistence: modal floating over the canvas
       <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
         {/* Canvas behind (dimmed) */}
@@ -926,7 +998,7 @@ function SlideIllustration({ order }: { order: number }) {
         <text x="240" y="248" text-anchor="middle" fill={F.muted} font-size="12" font-family="var(--font-sans)">What the AI puts on the canvas and how users keep it</text>
       </svg>
     ),
-    15: () => (
+    16: () => (
       // Section divider: Built for Everyone
       <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
         <text x="240" y="140" text-anchor="middle" fill={F.border} font-size="90" font-family="var(--font-sans)" font-weight="300">IV</text>
@@ -955,7 +1027,7 @@ export default function SlideViewer({ slides }: Props) {
 
   const slide = slides[current];
   const total = slides.length;
-  const dividerOrders = new Set([1, 5, 11, 15]);
+  const dividerOrders = new Set([1, 5, 11, 16]);
   const isDivider = dividerOrders.has(slide.order);
 
   const prev = useCallback(() => setCurrent(i => Math.max(0, i - 1)), []);
@@ -1090,7 +1162,7 @@ export default function SlideViewer({ slides }: Props) {
         <div class={`flex items-center justify-center ${isFullscreen ? 'flex-1 p-8 md:p-16' : 'py-16 md:py-24 px-6'}`}>
           <div class="text-center max-w-xl">
             <p class={`text-[var(--color-primary)] font-bold mb-4 ${isFullscreen ? 'text-8xl md:text-[10rem]' : 'text-6xl md:text-8xl'}`}>
-              {['', '1', '', '', '', '2', '', '', '', '', '', '3', '', '', '', '4'][slide.order] || ''}
+              {({1:'1', 5:'2', 11:'3', 16:'4'} as Record<number,string>)[slide.order] || ''}
             </p>
             <h2 class={`font-bold text-[var(--color-primary)] mb-3 ${isFullscreen ? 'text-3xl md:text-5xl' : 'text-2xl md:text-3xl'}`}>
               {slide.title}

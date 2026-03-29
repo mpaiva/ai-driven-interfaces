@@ -1,0 +1,144 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Sidebar from '../components/Sidebar.astro';
+import MobileNav from '../components/MobileNav.astro';
+---
+
+<BaseLayout title="How MCP Works" description="How the Model Context Protocol connects AI to real data and makes generative interfaces possible.">
+  <MobileNav currentSlug="/mcp" />
+  <div class="flex min-h-screen">
+    <Sidebar currentSlug="/mcp" />
+    <main id="main-content" class="flex-1 min-w-0" role="main">
+      <div class="max-w-4xl mx-auto px-6 py-12 lg:px-8">
+        <header class="mb-10">
+          <p class="text-sm font-medium text-(--color-accent) mb-2">Look up</p>
+          <h1 class="text-3xl md:text-4xl font-bold tracking-tight text-(--color-primary)">How MCP Works</h1>
+          <p class="mt-3 text-lg text-(--color-text-muted)">
+            The AI needs access to your real systems. MCP is the open standard that makes that connection.
+          </p>
+        </header>
+
+        <article class="prose prose-lg max-w-none prose-headings:text-(--color-primary) prose-a:text-(--color-accent) prose-strong:text-(--color-primary)">
+          <h2>The problem</h2>
+          <p>
+            Without access to real data, an AI chatbot can only generate text. It can say
+            "Maria Pereira is a strong candidate" — but it is making that up. It has no connection
+            to your ATS, your HRIS, or your pipeline.
+          </p>
+          <p>
+            MCP (Model Context Protocol) closes that gap. It gives the AI a structured way to
+            query real systems, get real data, and compose real interface components from the results.
+          </p>
+
+          <h2>How it flows</h2>
+          <p>Here is what happens when a user types a prompt:</p>
+
+          <div class="not-prose my-8">
+            <div class="space-y-3">
+              <div class="flex items-start gap-3">
+                <span class="shrink-0 w-7 h-7 rounded-full bg-(--color-accent)/10 text-(--color-accent) text-sm font-bold flex items-center justify-center">1</span>
+                <div>
+                  <p class="font-medium text-(--color-primary)">User types a prompt</p>
+                  <p class="text-sm text-(--color-text-muted)">"Show me the top candidate for senior engineer"</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="shrink-0 w-7 h-7 rounded-full bg-(--color-accent)/10 text-(--color-accent) text-sm font-bold flex items-center justify-center">2</span>
+                <div>
+                  <p class="font-medium text-(--color-primary)">AI reads available MCP tools</p>
+                  <p class="text-sm text-(--color-text-muted)">Sees <code>get_candidates</code>, <code>get_candidate_profile</code>, <code>list_requisitions</code>...</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="shrink-0 w-7 h-7 rounded-full bg-(--color-accent)/10 text-(--color-accent) text-sm font-bold flex items-center justify-center">3</span>
+                <div>
+                  <p class="font-medium text-(--color-primary)">AI calls the right tool</p>
+                  <p class="text-sm text-(--color-text-muted)"><code>get_candidates</code> with role, sort, and limit parameters</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="shrink-0 w-7 h-7 rounded-full bg-(--color-accent)/10 text-(--color-accent) text-sm font-bold flex items-center justify-center">4</span>
+                <div>
+                  <p class="font-medium text-(--color-primary)">MCP server queries your real database</p>
+                  <p class="text-sm text-(--color-text-muted)">Returns structured data: name, match score, skills, availability</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="shrink-0 w-7 h-7 rounded-full bg-(--color-accent)/10 text-(--color-accent) text-sm font-bold flex items-center justify-center">5</span>
+                <div>
+                  <p class="font-medium text-(--color-primary)">AI picks a design system component</p>
+                  <p class="text-sm text-(--color-text-muted)">Selects <code>&lt;CandidateCard&gt;</code> and populates it with the real data</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="shrink-0 w-7 h-7 rounded-full bg-(--color-accent)/10 text-(--color-accent) text-sm font-bold flex items-center justify-center">6</span>
+                <div>
+                  <p class="font-medium text-(--color-primary)">User sees a real, interactive card</p>
+                  <p class="text-sm text-(--color-text-muted)">With real data, real actions (pin, view, share), and proper accessibility</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <h2>Three layers of integration</h2>
+
+          <h3>Layer 1: Reading data</h3>
+          <p>
+            The most common pattern. The AI calls read-only tools to fetch data and renders it
+            as a design system component. "Show me open requisitions" becomes
+            <code>list_requisitions</code> with status "open" and renders as a table.
+          </p>
+
+          <h3>Layer 2: Writing data</h3>
+          <p>
+            The AI calls tools that change things. "Archive the junior developer requisition"
+            triggers an update. This is where trust and safety patterns matter most:
+          </p>
+          <ul>
+            <li><strong>Sensitive Action Confirmation</strong> (Pattern 56) — the user sees what will happen before it happens</li>
+            <li><strong>Audit Log</strong> (Pattern 57) — every write operation is recorded</li>
+            <li><strong>Consent Gate</strong> (Pattern 60) — the user controls which write categories are allowed</li>
+          </ul>
+
+          <h3>Layer 3: Composing complex responses</h3>
+          <p>
+            The AI calls multiple tools to assemble one coherent response. "Compare Maria and James
+            for the senior engineer role" might trigger five tool calls behind the scenes — two
+            candidate profiles, one role requirement, two skills matches — and present the result
+            as a single comparison card.
+          </p>
+
+          <h2>Why this is a design concern</h2>
+          <p>
+            In traditional software, APIs are an engineering concern. In AI interfaces, the tool
+            layer directly shapes what the AI can do for the user. If a tool does not exist, the
+            AI cannot offer that capability — no matter how well the user asks.
+          </p>
+          <p>This means UX teams should participate in tool design:</p>
+          <ul>
+            <li><strong>Tool names and descriptions</strong> determine how well the AI matches user intent to tools. Clear descriptions = better responses.</li>
+            <li><strong>Tool granularity</strong> should match the design system. One tool per component's data needs is a useful starting point.</li>
+            <li><strong>Tool permissions</strong> define the trust boundary. Which tools read? Which write? Which need confirmation? These are design decisions.</li>
+          </ul>
+
+          <h2>Related patterns</h2>
+          <p>These patterns from the <a href="/patterns">catalog</a> depend directly on the tool layer:</p>
+          <ul>
+            <li><strong>Pattern 53</strong> — Confidence Indicator: "Based on verified data" (from MCP) vs. "Based on reasoning" (inferred)</li>
+            <li><strong>Pattern 54</strong> — Source Attribution: inline citations linking claims to specific MCP tools</li>
+            <li><strong>Pattern 57</strong> — AI Action Audit Log: records every MCP write operation</li>
+            <li><strong>Pattern 58</strong> — Data Permission Indicator: shows which tools the AI can access</li>
+            <li><strong>Pattern 60</strong> — Consent Gate: user controls which write operations are allowed</li>
+          </ul>
+
+          <h2>Learn more</h2>
+          <p>
+            Read <a href="/chapters/the-tool-layer">Chapter 10: The Tool Layer</a> in the dissertation
+            for the full argument, or see <a href="/chapters/generative-ui-components">Chapter 10: The AI Composes the Interface</a>
+            for how MCP data becomes rendered components.
+          </p>
+        </article>
+      </div>
+    </main>
+  </div>
+</BaseLayout>
