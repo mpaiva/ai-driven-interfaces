@@ -1631,6 +1631,10 @@ function SlideIllustration({ order }: { order: number }) {
         <text x="318" y="184" text-anchor="middle" fill={F.accent} font-size="7" font-family="var(--font-sans)">Cancel</text>
         <rect x="356" y="170" width="80" height="20" rx="4" fill={F.accent} opacity="0.25" stroke={F.accent} stroke-width="0.8" />
         <text x="396" y="184" text-anchor="middle" fill={F.accent} font-size="7" font-family="var(--font-sans)" font-weight="600">Reject All 12</text>
+        {/* Reassuring message */}
+        <text x="365" y="206" text-anchor="middle" fill={F.muted} font-size="6" font-family="var(--font-sans)">Changed your mind? Type</text>
+        <text x="365" y="216" text-anchor="middle" fill={F.accent} font-size="6" font-family="var(--font-mono)" font-weight="600">/activity</text>
+        <text x="365" y="226" text-anchor="middle" fill={F.muted} font-size="6" font-family="var(--font-sans)">to restore anytime.</text>
         {/* Prompt bar */}
         <rect x="276" y="264" width="178" height="20" rx="4" fill="none" stroke={F.accent} stroke-width="0.8" opacity="0.5" />
         <text x="290" y="278" fill={F.accent} font-size="6" font-family="var(--font-sans)" opacity="0.4">Ask anything...</text>
