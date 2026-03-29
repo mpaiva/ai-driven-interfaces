@@ -87,6 +87,7 @@ const slides = [
   { file: '12e-pattern-17b.md', slug: 'pattern-voice-pipeline', title: 'Where are we stuck?', order: 38 },
   { file: '12e-pattern-17c.md', slug: 'pattern-voice-resume', title: 'How does this person match?', order: 39 },
   { file: '12e-pattern-17d.md', slug: 'pattern-voice-compare', title: 'Compare these two', order: 40 },
+  { file: '14-closing.md', slug: 'closing', title: 'The Interface That Responds to You', order: 41 },
 ];
 
 /**
