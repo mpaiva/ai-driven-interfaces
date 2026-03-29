@@ -1238,6 +1238,11 @@ function SlideIllustration({ order }: { order: number }) {
         <rect x="280" y="192" width="170" height="24" rx="10" fill={F.bg} stroke={F.accent} stroke-width="1" />
         <text x="295" y="208" fill={F.accent} font-size="6" font-family="var(--font-mono)">app.co/r/abc?q=open+roles</text>
         <text x="365" y="238" text-anchor="middle" fill={F.accent} font-size="7" font-family="var(--font-sans)">Deep link with prompt context</text>
+        {/* Prompt bar */}
+        <rect x="276" y="264" width="178" height="20" rx="4" fill="none" stroke={F.accent} stroke-width="0.8" opacity="0.5" />
+        <text x="290" y="278" fill={F.accent} font-size="6" font-family="var(--font-sans)" opacity="0.4">Ask anything...</text>
+        <circle cx="448" cy="274" r="6" fill={F.accent} opacity="0.4" />
+        <path d="M448 278 L448 271 M446 273 L448 270 L450 273" stroke="white" stroke-width="1" stroke-linecap="round" fill="none" />
       </svg>
     ),
     28: () => (
@@ -1270,6 +1275,11 @@ function SlideIllustration({ order }: { order: number }) {
         <rect x="392" y="120" width="44" height="16" rx="3" fill={F.accent} opacity="0.1" stroke={F.accent} stroke-width="0.8" />
         <text x="414" y="131" text-anchor="middle" fill={F.accent} font-size="6" font-family="var(--font-sans)">TL;DR</text>
         <text x="365" y="200" text-anchor="middle" fill={F.accent} font-size="7" font-family="var(--font-sans)">Format-aware copy options</text>
+        {/* Prompt bar */}
+        <rect x="276" y="264" width="178" height="20" rx="4" fill="none" stroke={F.accent} stroke-width="0.8" opacity="0.5" />
+        <text x="290" y="278" fill={F.accent} font-size="6" font-family="var(--font-sans)" opacity="0.4">Ask anything...</text>
+        <circle cx="448" cy="274" r="6" fill={F.accent} opacity="0.4" />
+        <path d="M448 278 L448 271 M446 273 L448 270 L450 273" stroke="white" stroke-width="1" stroke-linecap="round" fill="none" />
       </svg>
     ),
     29: () => (
@@ -1304,6 +1314,11 @@ function SlideIllustration({ order }: { order: number }) {
         {/* Main content */}
         <rect x="338" y="44" width="120" height="230" rx="4" fill="none" stroke={F.accent} stroke-width="0.8" stroke-dasharray="4 2" opacity="0.3" />
         <text x="398" y="164" text-anchor="middle" fill={F.accent} font-size="7" font-family="var(--font-sans)">Response sections</text>
+        {/* Prompt bar */}
+        <rect x="276" y="264" width="178" height="20" rx="4" fill="none" stroke={F.accent} stroke-width="0.8" opacity="0.5" />
+        <text x="290" y="278" fill={F.accent} font-size="6" font-family="var(--font-sans)" opacity="0.4">Ask anything...</text>
+        <circle cx="448" cy="274" r="6" fill={F.accent} opacity="0.4" />
+        <path d="M448 278 L448 271 M446 273 L448 270 L450 273" stroke="white" stroke-width="1" stroke-linecap="round" fill="none" />
       </svg>
     ),
     30: () => (
@@ -1342,6 +1357,11 @@ function SlideIllustration({ order }: { order: number }) {
         <text x="300" y="145" fill={F.accent} font-size="7" font-family="var(--font-sans)" opacity="0.7">Applied → Interviewing</text>
         <rect x="366" y="160" width="52" height="18" rx="4" fill={F.accent} opacity="0.25" stroke={F.accent} stroke-width="0.8" />
         <text x="392" y="173" text-anchor="middle" fill={F.accent} font-size="7" font-family="var(--font-sans)">Confirm</text>
+        {/* Prompt bar */}
+        <rect x="276" y="264" width="178" height="20" rx="4" fill="none" stroke={F.accent} stroke-width="0.8" opacity="0.5" />
+        <text x="290" y="278" fill={F.accent} font-size="6" font-family="var(--font-sans)" opacity="0.4">Ask anything...</text>
+        <circle cx="448" cy="274" r="6" fill={F.accent} opacity="0.4" />
+        <path d="M448 278 L448 271 M446 273 L448 270 L450 273" stroke="white" stroke-width="1" stroke-linecap="round" fill="none" />
       </svg>
     ),
     31: () => (
@@ -1381,6 +1401,11 @@ function SlideIllustration({ order }: { order: number }) {
           </g>
         ))}
         <text x="365" y="260" text-anchor="middle" fill={F.accent} font-size="7" font-family="var(--font-sans)">Selective, timestamped undo</text>
+        {/* Prompt bar */}
+        <rect x="276" y="264" width="178" height="20" rx="4" fill="none" stroke={F.accent} stroke-width="0.8" opacity="0.5" />
+        <text x="290" y="278" fill={F.accent} font-size="6" font-family="var(--font-sans)" opacity="0.4">Ask anything...</text>
+        <circle cx="448" cy="274" r="6" fill={F.accent} opacity="0.4" />
+        <path d="M448 278 L448 271 M446 273 L448 270 L450 273" stroke="white" stroke-width="1" stroke-linecap="round" fill="none" />
       </svg>
     ),
     32: () => (
@@ -1487,6 +1512,11 @@ function SlideIllustration({ order }: { order: number }) {
           </g>
         ))}
         <text x="365" y="200" text-anchor="middle" fill={F.accent} font-size="7" font-family="var(--font-sans)">AI suggests next actions</text>
+        {/* Prompt bar */}
+        <rect x="276" y="264" width="178" height="20" rx="4" fill="none" stroke={F.accent} stroke-width="0.8" opacity="0.5" />
+        <text x="290" y="278" fill={F.accent} font-size="6" font-family="var(--font-sans)" opacity="0.4">Ask anything...</text>
+        <circle cx="448" cy="274" r="6" fill={F.accent} opacity="0.4" />
+        <path d="M448 278 L448 271 M446 273 L448 270 L450 273" stroke="white" stroke-width="1" stroke-linecap="round" fill="none" />
       </svg>
     ),
     35: () => (
@@ -1585,6 +1615,11 @@ function SlideIllustration({ order }: { order: number }) {
         <text x="318" y="184" text-anchor="middle" fill={F.accent} font-size="7" font-family="var(--font-sans)">Cancel</text>
         <rect x="356" y="170" width="80" height="20" rx="4" fill={F.accent} opacity="0.25" stroke={F.accent} stroke-width="0.8" />
         <text x="396" y="184" text-anchor="middle" fill={F.accent} font-size="7" font-family="var(--font-sans)" font-weight="600">Reject All 12</text>
+        {/* Prompt bar */}
+        <rect x="276" y="264" width="178" height="20" rx="4" fill="none" stroke={F.accent} stroke-width="0.8" opacity="0.5" />
+        <text x="290" y="278" fill={F.accent} font-size="6" font-family="var(--font-sans)" opacity="0.4">Ask anything...</text>
+        <circle cx="448" cy="274" r="6" fill={F.accent} opacity="0.4" />
+        <path d="M448 278 L448 271 M446 273 L448 270 L450 273" stroke="white" stroke-width="1" stroke-linecap="round" fill="none" />
       </svg>
     ),
     38: () => (
@@ -1623,6 +1658,11 @@ function SlideIllustration({ order }: { order: number }) {
         <rect x="280" y="214" width="170" height="50" rx="6" fill={F.bg} stroke={F.accent} stroke-width="1" />
         <rect x="292" y="226" width="100" height="7" rx="2" fill={F.accent} opacity="0.2" />
         <rect x="292" y="240" width="130" height="6" rx="2" fill={F.accent} opacity="0.15" />
+        {/* Prompt bar */}
+        <rect x="276" y="264" width="178" height="20" rx="4" fill="none" stroke={F.accent} stroke-width="0.8" opacity="0.5" />
+        <text x="290" y="278" fill={F.accent} font-size="6" font-family="var(--font-sans)" opacity="0.4">Ask anything...</text>
+        <circle cx="448" cy="274" r="6" fill={F.accent} opacity="0.4" />
+        <path d="M448 278 L448 271 M446 273 L448 270 L450 273" stroke="white" stroke-width="1" stroke-linecap="round" fill="none" />
       </svg>
     ),
     39: () => (
@@ -1776,6 +1816,11 @@ function SlideIllustration({ order }: { order: number }) {
         <rect x="410" y="100" width="30" height="4" rx="2" fill={F.accent} opacity="0.15" />
         <text x="429" y="156" text-anchor="middle" fill={F.accent} font-size="6" font-family="var(--font-sans)">Full</text>
         <text x="365" y="190" text-anchor="middle" fill={F.accent} font-size="7" font-family="var(--font-sans)">Three snap points</text>
+        {/* Prompt bar */}
+        <rect x="276" y="264" width="178" height="20" rx="4" fill="none" stroke={F.accent} stroke-width="0.8" opacity="0.5" />
+        <text x="290" y="278" fill={F.accent} font-size="6" font-family="var(--font-sans)" opacity="0.4">Ask anything...</text>
+        <circle cx="448" cy="274" r="6" fill={F.accent} opacity="0.4" />
+        <path d="M448 278 L448 271 M446 273 L448 270 L450 273" stroke="white" stroke-width="1" stroke-linecap="round" fill="none" />
       </svg>
     ),
     43: () => (
@@ -1813,6 +1858,11 @@ function SlideIllustration({ order }: { order: number }) {
         <rect x="410" y="188" width="30" height="14" rx="7" fill="orange" opacity="0.15" />
         <text x="425" y="198" text-anchor="middle" fill="orange" font-size="5" font-family="var(--font-sans)">Queued</text>
         <text x="365" y="240" text-anchor="middle" fill={F.accent} font-size="7" font-family="var(--font-sans)">Saved data + queued actions</text>
+        {/* Prompt bar */}
+        <rect x="276" y="264" width="178" height="20" rx="4" fill="none" stroke={F.accent} stroke-width="0.8" opacity="0.5" />
+        <text x="290" y="278" fill={F.accent} font-size="6" font-family="var(--font-sans)" opacity="0.4">Ask anything...</text>
+        <circle cx="448" cy="274" r="6" fill={F.accent} opacity="0.4" />
+        <path d="M448 278 L448 271 M446 273 L448 270 L450 273" stroke="white" stroke-width="1" stroke-linecap="round" fill="none" />
       </svg>
     ),
   };
