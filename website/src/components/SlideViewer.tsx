@@ -1682,12 +1682,12 @@ function SlideIllustration({ order }: { order: number }) {
         <rect x="276" y="264" width="178" height="20" rx="4" fill="none" stroke={F.accent} stroke-width="0.8" opacity="0.5" />
         <text x="290" y="278" fill={F.accent} font-size="6" font-family="var(--font-sans)" opacity="0.4">Ask anything...</text>
         {/* Mic icon */}
-        <circle cx="432" cy="274" r="7" fill={F.accent} />
-        <rect x="430" y="269" width="4" height="6" rx="2" fill="white" />
-        <path d="M428 275 Q428 280 432 280 Q436 280 436 275" fill="none" stroke="white" stroke-width="1" stroke-linecap="round" />
-        <line x1="432" y1="280" x2="432" y2="282" stroke="white" stroke-width="1" />
+        <circle cx="434" cy="274" r="6" fill="none" stroke={F.accent} stroke-width="1" />
+        <rect x="432.5" y="271" width="3" height="4" rx="1.5" fill={F.accent} />
+        <path d="M431 275 Q431 278 434 278 Q437 278 437 275" fill="none" stroke={F.accent} stroke-width="0.8" />
+        <line x1="434" y1="278" x2="434" y2="279.5" stroke={F.accent} stroke-width="0.8" />
         {/* Send icon */}
-        <circle cx="450" cy="274" r="6" fill={F.accent} opacity="0.4" />
+        <circle cx="450" cy="274" r="6" fill={F.accent} />
         <path d="M450 278 L450 271 M448 273 L450 270 L452 273" stroke="white" stroke-width="1" stroke-linecap="round" fill="none" />
       </svg>
     ),
