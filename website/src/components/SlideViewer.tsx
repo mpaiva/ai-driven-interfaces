@@ -1066,6 +1066,755 @@ function SlideIllustration({ order }: { order: number }) {
         <text x="240" y="248" text-anchor="middle" fill={F.muted} font-size="12" font-family="var(--font-sans)">Why this model is more accessible by design</text>
       </svg>
     ),
+    24: () => (
+      // Modal Dialog — Today: nav→button→modal. New: prompt→modal directly
+      <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
+        {/* Left panel: Today */}
+        <text x="115" y="24" text-anchor="middle" fill={F.muted} font-size="9" font-family="var(--font-sans)" font-weight="600">Today</text>
+        <rect x="16" y="34" width="198" height="260" rx="6" fill="none" stroke={F.border} stroke-width="1.2" />
+        {/* Nav bar */}
+        <rect x="16" y="34" width="198" height="24" rx="6" fill={F.bg} stroke={F.border} stroke-width="1" />
+        {['Home','Jobs','Settings'].map((l, i) => (
+          <text key={i} x={50 + i * 60} y={50} text-anchor="middle" fill={F.muted} font-size="7" font-family="var(--font-sans)">{l}</text>
+        ))}
+        {/* Page content */}
+        <rect x="36" y="80" width="158" height="12" rx="2" fill={F.border} opacity="0.3" />
+        <rect x="36" y="100" width="120" height="12" rx="2" fill={F.border} opacity="0.2" />
+        {/* Button */}
+        <rect x="36" y="130" width="60" height="20" rx="4" fill={F.border} opacity="0.5" />
+        <text x="66" y="144" text-anchor="middle" fill={F.muted} font-size="7" font-family="var(--font-sans)">Open</text>
+        {/* Arrow to modal */}
+        <path d="M96 150 L96 170" stroke={F.border} stroke-width="1" stroke-dasharray="3 2" />
+        {/* Modal overlay */}
+        <rect x="40" y="175" width="150" height="90" rx="4" fill={F.bg} stroke={F.border} stroke-width="1.5" />
+        <rect x="52" y="185" width="80" height="8" rx="2" fill={F.border} opacity="0.4" />
+        <rect x="52" y="200" width="126" height="6" rx="2" fill={F.border} opacity="0.2" />
+        <rect x="52" y="212" width="126" height="6" rx="2" fill={F.border} opacity="0.2" />
+        <rect x="140" y="240" width="38" height="16" rx="3" fill={F.border} opacity="0.4" />
+        <text x="159" y="252" text-anchor="middle" fill={F.muted} font-size="6" font-family="var(--font-sans)">Close</text>
+
+        {/* Arrow divider */}
+        <text x="240" y="170" text-anchor="middle" fill={F.muted} font-size="18" font-family="var(--font-sans)">→</text>
+
+        {/* Right panel: New */}
+        <text x="365" y="24" text-anchor="middle" fill={F.accent} font-size="9" font-family="var(--font-sans)" font-weight="600">New</text>
+        <rect x="266" y="34" width="198" height="260" rx="6" fill="none" stroke={F.accent} stroke-width="1.5" />
+        {/* Empty canvas */}
+        <rect x="286" y="54" width="158" height="140" rx="4" fill="none" stroke={F.accent} stroke-width="1" stroke-dasharray="4 2" opacity="0.3" />
+        {/* Modal directly over canvas */}
+        <rect x="290" y="80" width="150" height="90" rx="4" fill={F.bg} stroke={F.accent} stroke-width="1.5" />
+        <rect x="302" y="90" width="80" height="8" rx="2" fill={F.accent} opacity="0.3" />
+        <rect x="302" y="105" width="126" height="6" rx="2" fill={F.accent} opacity="0.15" />
+        <rect x="302" y="117" width="126" height="6" rx="2" fill={F.accent} opacity="0.15" />
+        <rect x="390" y="145" width="38" height="16" rx="3" fill={F.accent} opacity="0.3" />
+        {/* Prompt bar */}
+        <rect x="276" y="254" width="178" height="24" rx="4" fill="none" stroke={F.accent} stroke-width="1" />
+        <text x="320" y="270" fill={F.accent} font-size="7" font-family="var(--font-sans)" opacity="0.6">"open job details"</text>
+        <circle cx="444" cy="266" r="7" fill={F.accent} />
+        <path d="M444 270 L444 263 M441 266 L444 262 L447 266" stroke="white" stroke-width="1.2" stroke-linecap="round" fill="none" />
+      </svg>
+    ),
+    25: () => (
+      // Data Table — Today: default unfiltered. New: prompt→pre-filtered
+      <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
+        <text x="115" y="24" text-anchor="middle" fill={F.muted} font-size="9" font-family="var(--font-sans)" font-weight="600">Today</text>
+        <rect x="16" y="34" width="198" height="260" rx="6" fill="none" stroke={F.border} stroke-width="1.2" />
+        {/* Unfiltered table header */}
+        <rect x="28" y="48" width="174" height="18" rx="2" fill={F.bg} stroke={F.border} stroke-width="1" />
+        <text x="56" y="60" fill={F.muted} font-size="6" font-family="var(--font-sans)" font-weight="600">Name</text>
+        <text x="104" y="60" fill={F.muted} font-size="6" font-family="var(--font-sans)" font-weight="600">Status</text>
+        <text x="156" y="60" fill={F.muted} font-size="6" font-family="var(--font-sans)" font-weight="600">Date</text>
+        {/* Table rows — all shown, no filter */}
+        {[0,1,2,3,4,5,6].map(i => (
+          <g key={i}>
+            <line x1="28" y1={68 + i * 22} x2="202" y2={68 + i * 22} stroke={F.border} stroke-width="0.5" />
+            <rect x="36" y={72 + i * 22} width="50" height="6" rx="2" fill={F.border} opacity="0.3" />
+            <rect x="96" y={72 + i * 22} width="30" height="6" rx="2" fill={F.border} opacity="0.2" />
+            <rect x="144" y={72 + i * 22} width="40" height="6" rx="2" fill={F.border} opacity="0.2" />
+          </g>
+        ))}
+        <text x="115" y="248" text-anchor="middle" fill={F.muted} font-size="7" font-family="var(--font-sans)">All rows, no filter applied</text>
+
+        <text x="240" y="170" text-anchor="middle" fill={F.muted} font-size="18" font-family="var(--font-sans)">→</text>
+
+        <text x="365" y="24" text-anchor="middle" fill={F.accent} font-size="9" font-family="var(--font-sans)" font-weight="600">New</text>
+        <rect x="266" y="34" width="198" height="260" rx="6" fill="none" stroke={F.accent} stroke-width="1.5" />
+        {/* Prompt bar with query */}
+        <rect x="276" y="48" width="178" height="22" rx="4" fill="none" stroke={F.accent} stroke-width="1" />
+        <text x="290" y="63" fill={F.accent} font-size="7" font-family="var(--font-sans)">"show open roles"</text>
+        {/* Pre-filtered table */}
+        <rect x="278" y="82" width="174" height="18" rx="2" fill={F.bg} stroke={F.accent} stroke-width="1" />
+        <text x="306" y="94" fill={F.accent} font-size="6" font-family="var(--font-sans)" font-weight="600">Name</text>
+        <text x="354" y="94" fill={F.accent} font-size="6" font-family="var(--font-sans)" font-weight="600">Status</text>
+        <text x="406" y="94" fill={F.accent} font-size="6" font-family="var(--font-sans)" font-weight="600">Date</text>
+        {/* Only 3 rows — filtered */}
+        {[0,1,2].map(i => (
+          <g key={i}>
+            <line x1="278" y1={102 + i * 22} x2="452" y2={102 + i * 22} stroke={F.accent} stroke-width="0.5" opacity="0.4" />
+            <rect x="286" y={106 + i * 22} width="50" height="6" rx="2" fill={F.accent} opacity="0.25" />
+            <rect x="346" y={106 + i * 22} width="30" height="6" rx="2" fill={F.accent} opacity="0.15" />
+            <rect x="394" y={106 + i * 22} width="40" height="6" rx="2" fill={F.accent} opacity="0.15" />
+          </g>
+        ))}
+        {/* Filter badge */}
+        <rect x="278" y="176" width="56" height="14" rx="7" fill={F.accent} opacity="0.15" stroke={F.accent} stroke-width="0.8" />
+        <text x="306" y="186" text-anchor="middle" fill={F.accent} font-size="6" font-family="var(--font-sans)">Open only</text>
+        <text x="365" y="248" text-anchor="middle" fill={F.accent} font-size="7" font-family="var(--font-sans)">3 results, pre-filtered</text>
+      </svg>
+    ),
+    26: () => (
+      // Multi-Step Wizard — Today: full page. New: floating over canvas
+      <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
+        <text x="115" y="24" text-anchor="middle" fill={F.muted} font-size="9" font-family="var(--font-sans)" font-weight="600">Today</text>
+        <rect x="16" y="34" width="198" height="260" rx="6" fill="none" stroke={F.border} stroke-width="1.2" />
+        {/* Full-page wizard */}
+        <rect x="36" y="54" width="158" height="220" rx="4" fill={F.bg} stroke={F.border} stroke-width="1" />
+        {/* Step indicators */}
+        {[1,2,3].map((s, i) => (
+          <g key={i}>
+            <circle cx={75 + i * 40} cy={72} r="10" fill={i === 0 ? F.border : 'none'} stroke={F.border} stroke-width="1.2" />
+            <text x={75 + i * 40} y={76} text-anchor="middle" fill={i === 0 ? 'white' : F.muted} font-size="8" font-family="var(--font-sans)">{s}</text>
+            {i < 2 && <line x1={85 + i * 40} y1={72} x2={105 + i * 40} y2={72} stroke={F.border} stroke-width="1" />}
+          </g>
+        ))}
+        {/* Form fields */}
+        <rect x="52" y="96" width="126" height="14" rx="3" fill="none" stroke={F.border} stroke-width="1" />
+        <rect x="52" y="118" width="126" height="14" rx="3" fill="none" stroke={F.border} stroke-width="1" />
+        <rect x="52" y="140" width="126" height="14" rx="3" fill="none" stroke={F.border} stroke-width="1" />
+        {/* Next button */}
+        <rect x="126" y="168" width="52" height="18" rx="4" fill={F.border} opacity="0.5" />
+        <text x="152" y="181" text-anchor="middle" fill={F.muted} font-size="7" font-family="var(--font-sans)">Next →</text>
+        <text x="115" y="260" text-anchor="middle" fill={F.muted} font-size="7" font-family="var(--font-sans)">Takes over entire page</text>
+
+        <text x="240" y="170" text-anchor="middle" fill={F.muted} font-size="18" font-family="var(--font-sans)">→</text>
+
+        <text x="365" y="24" text-anchor="middle" fill={F.accent} font-size="9" font-family="var(--font-sans)" font-weight="600">New</text>
+        <rect x="266" y="34" width="198" height="260" rx="6" fill="none" stroke={F.accent} stroke-width="1.5" />
+        {/* Canvas behind */}
+        <rect x="276" y="44" width="178" height="200" rx="4" fill="none" stroke={F.accent} stroke-width="0.8" stroke-dasharray="4 2" opacity="0.2" />
+        {/* Floating wizard */}
+        <rect x="290" y="60" width="140" height="150" rx="6" fill={F.bg} stroke={F.accent} stroke-width="1.5" />
+        {/* Steps */}
+        {[1,2,3].map((s, i) => (
+          <g key={i}>
+            <circle cx={325 + i * 35} cy={78} r="8" fill={i === 0 ? F.accent : 'none'} fill-opacity={i === 0 ? 0.8 : 0} stroke={F.accent} stroke-width="1" />
+            <text x={325 + i * 35} y={82} text-anchor="middle" fill={i === 0 ? 'white' : F.accent} font-size="7" font-family="var(--font-sans)">{s}</text>
+          </g>
+        ))}
+        {/* Form fields */}
+        <rect x="302" y="96" width="116" height="12" rx="3" fill="none" stroke={F.accent} stroke-width="0.8" />
+        <rect x="302" y="114" width="116" height="12" rx="3" fill="none" stroke={F.accent} stroke-width="0.8" />
+        {/* Minimize indicator at bottom bar */}
+        <rect x="276" y="254" width="178" height="24" rx="4" fill={F.bg} stroke={F.accent} stroke-width="1" />
+        <rect x="340" y="262" width="40" height="4" rx="2" fill={F.accent} opacity="0.4" />
+        <text x="365" y="274" text-anchor="middle" fill={F.accent} font-size="6" font-family="var(--font-sans)">minimize</text>
+      </svg>
+    ),
+    27: () => (
+      // Share Response — Today: generic URL. New: share button→deep link
+      <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
+        <text x="115" y="24" text-anchor="middle" fill={F.muted} font-size="9" font-family="var(--font-sans)" font-weight="600">Today</text>
+        <rect x="16" y="34" width="198" height="260" rx="6" fill="none" stroke={F.border} stroke-width="1.2" />
+        {/* Browser URL bar */}
+        <rect x="36" y="54" width="158" height="20" rx="10" fill={F.bg} stroke={F.border} stroke-width="1" />
+        <text x="48" y="68" fill={F.muted} font-size="6" font-family="var(--font-mono)">app.co/dashboard</text>
+        {/* Generic page */}
+        <rect x="36" y="84" width="158" height="160" rx="4" fill="none" stroke={F.border} stroke-width="1" stroke-dasharray="4 2" />
+        <text x="115" y="168" text-anchor="middle" fill={F.muted} font-size="8" font-family="var(--font-sans)">No shareable context</text>
+
+        <text x="240" y="170" text-anchor="middle" fill={F.muted} font-size="18" font-family="var(--font-sans)">→</text>
+
+        <text x="365" y="24" text-anchor="middle" fill={F.accent} font-size="9" font-family="var(--font-sans)" font-weight="600">New</text>
+        <rect x="266" y="34" width="198" height="260" rx="6" fill="none" stroke={F.accent} stroke-width="1.5" />
+        {/* Response card */}
+        <rect x="280" y="54" width="170" height="120" rx="6" fill={F.bg} stroke={F.accent} stroke-width="1.2" />
+        <rect x="292" y="66" width="100" height="8" rx="2" fill={F.accent} opacity="0.3" />
+        <rect x="292" y="80" width="146" height="6" rx="2" fill={F.accent} opacity="0.15" />
+        <rect x="292" y="92" width="130" height="6" rx="2" fill={F.accent} opacity="0.15" />
+        {/* Share button */}
+        <rect x="396" y="140" width="42" height="18" rx="4" fill={F.accent} opacity="0.2" stroke={F.accent} stroke-width="0.8" />
+        <text x="417" y="153" text-anchor="middle" fill={F.accent} font-size="7" font-family="var(--font-sans)">Share</text>
+        {/* Deep link preview */}
+        <rect x="280" y="192" width="170" height="24" rx="10" fill={F.bg} stroke={F.accent} stroke-width="1" />
+        <text x="295" y="208" fill={F.accent} font-size="6" font-family="var(--font-mono)">app.co/r/abc?q=open+roles</text>
+        <text x="365" y="238" text-anchor="middle" fill={F.accent} font-size="7" font-family="var(--font-sans)">Deep link with prompt context</text>
+      </svg>
+    ),
+    28: () => (
+      // Copy to Clipboard — Today: manual selection. New: format-aware copy
+      <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
+        <text x="115" y="24" text-anchor="middle" fill={F.muted} font-size="9" font-family="var(--font-sans)" font-weight="600">Today</text>
+        <rect x="16" y="34" width="198" height="260" rx="6" fill="none" stroke={F.border} stroke-width="1.2" />
+        {/* Text with selection highlight */}
+        <rect x="36" y="80" width="158" height="80" rx="4" fill="none" stroke={F.border} stroke-width="1" />
+        <rect x="44" y="90" width="140" height="8" rx="1" fill={F.border} opacity="0.3" />
+        <rect x="44" y="104" width="120" height="8" rx="1" fill="rgba(100,150,255,0.2)" stroke="rgba(100,150,255,0.4)" stroke-width="0.5" />
+        <rect x="44" y="118" width="90" height="8" rx="1" fill="rgba(100,150,255,0.2)" stroke="rgba(100,150,255,0.4)" stroke-width="0.5" />
+        <rect x="44" y="132" width="130" height="8" rx="1" fill={F.border} opacity="0.3" />
+        <text x="115" y="200" text-anchor="middle" fill={F.muted} font-size="7" font-family="var(--font-sans)">Manual text selection</text>
+
+        <text x="240" y="170" text-anchor="middle" fill={F.muted} font-size="18" font-family="var(--font-sans)">→</text>
+
+        <text x="365" y="24" text-anchor="middle" fill={F.accent} font-size="9" font-family="var(--font-sans)" font-weight="600">New</text>
+        <rect x="266" y="34" width="198" height="260" rx="6" fill="none" stroke={F.accent} stroke-width="1.5" />
+        {/* Response card */}
+        <rect x="280" y="60" width="170" height="100" rx="6" fill={F.bg} stroke={F.accent} stroke-width="1.2" />
+        <rect x="292" y="72" width="120" height="6" rx="2" fill={F.accent} opacity="0.2" />
+        <rect x="292" y="84" width="140" height="6" rx="2" fill={F.accent} opacity="0.15" />
+        <rect x="292" y="96" width="100" height="6" rx="2" fill={F.accent} opacity="0.15" />
+        {/* Copy format buttons */}
+        <rect x="292" y="120" width="44" height="16" rx="3" fill={F.accent} opacity="0.2" stroke={F.accent} stroke-width="0.8" />
+        <text x="314" y="131" text-anchor="middle" fill={F.accent} font-size="6" font-family="var(--font-mono)">MD</text>
+        <rect x="342" y="120" width="44" height="16" rx="3" fill={F.accent} opacity="0.2" stroke={F.accent} stroke-width="0.8" />
+        <text x="364" y="131" text-anchor="middle" fill={F.accent} font-size="6" font-family="var(--font-mono)">CSV</text>
+        <rect x="392" y="120" width="44" height="16" rx="3" fill={F.accent} opacity="0.1" stroke={F.accent} stroke-width="0.8" />
+        <text x="414" y="131" text-anchor="middle" fill={F.accent} font-size="6" font-family="var(--font-sans)">TL;DR</text>
+        <text x="365" y="200" text-anchor="middle" fill={F.accent} font-size="7" font-family="var(--font-sans)">Format-aware copy options</text>
+      </svg>
+    ),
+    29: () => (
+      // Breadcrumb — Today: breadcrumb trail. New: TOC in left panel
+      <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
+        <text x="115" y="24" text-anchor="middle" fill={F.muted} font-size="9" font-family="var(--font-sans)" font-weight="600">Today</text>
+        <rect x="16" y="34" width="198" height="260" rx="6" fill="none" stroke={F.border} stroke-width="1.2" />
+        {/* Breadcrumb trail */}
+        <rect x="30" y="50" width="170" height="20" rx="3" fill={F.bg} stroke={F.border} stroke-width="0.8" />
+        <text x="42" y="64" fill={F.muted} font-size="7" font-family="var(--font-sans)">Home</text>
+        <text x="72" y="64" fill={F.border} font-size="7" font-family="var(--font-sans)">›</text>
+        <text x="84" y="64" fill={F.muted} font-size="7" font-family="var(--font-sans)">Jobs</text>
+        <text x="108" y="64" fill={F.border} font-size="7" font-family="var(--font-sans)">›</text>
+        <text x="120" y="64" fill={F.text} font-size="7" font-family="var(--font-sans)" font-weight="600">Senior Eng</text>
+        {/* Page content */}
+        <rect x="30" y="80" width="170" height="180" rx="4" fill="none" stroke={F.border} stroke-width="1" stroke-dasharray="4 2" />
+        <text x="115" y="170" text-anchor="middle" fill={F.muted} font-size="8" font-family="var(--font-sans)">Hierarchical location</text>
+
+        <text x="240" y="170" text-anchor="middle" fill={F.muted} font-size="18" font-family="var(--font-sans)">→</text>
+
+        <text x="365" y="24" text-anchor="middle" fill={F.accent} font-size="9" font-family="var(--font-sans)" font-weight="600">New</text>
+        <rect x="266" y="34" width="198" height="260" rx="6" fill="none" stroke={F.accent} stroke-width="1.5" />
+        {/* Left panel TOC */}
+        <rect x="272" y="44" width="60" height="230" rx="4" fill={F.bg} stroke={F.accent} stroke-width="1" />
+        <text x="302" y="60" text-anchor="middle" fill={F.accent} font-size="6" font-family="var(--font-sans)" font-weight="600">TOC</text>
+        {['Roles','Pipeline','Schedule','Senior Eng'].map((l, i) => (
+          <g key={i}>
+            <rect x="278" y={70 + i * 26} width="48" height="18" rx="3" fill={i === 3 ? F.accent : 'none'} fill-opacity={i === 3 ? 0.15 : 0} stroke={i === 3 ? F.accent : F.accent} stroke-width={i === 3 ? 1.2 : 0.6} opacity={i === 3 ? 1 : 0.4} />
+            <text x="302" y={83 + i * 26} text-anchor="middle" fill={F.accent} font-size="6" font-family="var(--font-sans)" font-weight={i === 3 ? '600' : '400'} opacity={i === 3 ? 1 : 0.5}>{l}</text>
+          </g>
+        ))}
+        {/* Main content */}
+        <rect x="338" y="44" width="120" height="230" rx="4" fill="none" stroke={F.accent} stroke-width="0.8" stroke-dasharray="4 2" opacity="0.3" />
+        <text x="398" y="164" text-anchor="middle" fill={F.accent} font-size="7" font-family="var(--font-sans)">Response sections</text>
+      </svg>
+    ),
+    30: () => (
+      // Inline Edit — Today: navigate→edit→form. New: prompt→confirmation
+      <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
+        <text x="115" y="24" text-anchor="middle" fill={F.muted} font-size="9" font-family="var(--font-sans)" font-weight="600">Today</text>
+        <rect x="16" y="34" width="198" height="260" rx="6" fill="none" stroke={F.border} stroke-width="1.2" />
+        {/* Record view */}
+        <rect x="32" y="50" width="166" height="24" rx="3" fill={F.bg} stroke={F.border} stroke-width="1" />
+        <text x="44" y="66" fill={F.muted} font-size="7" font-family="var(--font-sans)">Jane Doe — Applied</text>
+        <rect x="156" y="54" width="32" height="16" rx="3" fill={F.border} opacity="0.4" />
+        <text x="172" y="66" text-anchor="middle" fill={F.muted} font-size="6" font-family="var(--font-sans)">Edit</text>
+        {/* Arrow down */}
+        <path d="M115 80 L115 100" stroke={F.border} stroke-width="1" stroke-dasharray="3 2" />
+        {/* Edit form */}
+        <rect x="32" y="106" width="166" height="120" rx="4" fill={F.bg} stroke={F.border} stroke-width="1.2" />
+        <text x="44" y="122" fill={F.muted} font-size="7" font-family="var(--font-sans)" font-weight="600">Edit Record</text>
+        <text x="44" y="140" fill={F.muted} font-size="6" font-family="var(--font-sans)">Name:</text>
+        <rect x="44" y="144" width="140" height="14" rx="3" fill="none" stroke={F.border} stroke-width="1" />
+        <text x="44" y="174" fill={F.muted} font-size="6" font-family="var(--font-sans)">Status:</text>
+        <rect x="44" y="178" width="140" height="14" rx="3" fill="none" stroke={F.border} stroke-width="1" />
+        <rect x="126" y="200" width="40" height="16" rx="3" fill={F.border} opacity="0.4" />
+        <text x="146" y="212" text-anchor="middle" fill={F.muted} font-size="6" font-family="var(--font-sans)">Save</text>
+
+        <text x="240" y="170" text-anchor="middle" fill={F.muted} font-size="18" font-family="var(--font-sans)">→</text>
+
+        <text x="365" y="24" text-anchor="middle" fill={F.accent} font-size="9" font-family="var(--font-sans)" font-weight="600">New</text>
+        <rect x="266" y="34" width="198" height="260" rx="6" fill="none" stroke={F.accent} stroke-width="1.5" />
+        {/* Prompt */}
+        <rect x="276" y="50" width="178" height="22" rx="4" fill="none" stroke={F.accent} stroke-width="1" />
+        <text x="290" y="65" fill={F.accent} font-size="7" font-family="var(--font-sans)">"change status to interviewing"</text>
+        {/* Confirmation card */}
+        <rect x="286" y="90" width="160" height="100" rx="6" fill={F.bg} stroke={F.accent} stroke-width="1.5" />
+        <text x="366" y="110" text-anchor="middle" fill={F.accent} font-size="8" font-family="var(--font-sans)" font-weight="600">Confirm change</text>
+        <text x="300" y="130" fill={F.accent} font-size="7" font-family="var(--font-sans)" opacity="0.7">Jane Doe</text>
+        <text x="300" y="145" fill={F.accent} font-size="7" font-family="var(--font-sans)" opacity="0.7">Applied → Interviewing</text>
+        <rect x="366" y="160" width="52" height="18" rx="4" fill={F.accent} opacity="0.25" stroke={F.accent} stroke-width="0.8" />
+        <text x="392" y="173" text-anchor="middle" fill={F.accent} font-size="7" font-family="var(--font-sans)">Confirm</text>
+      </svg>
+    ),
+    31: () => (
+      // Undo / Redo — Today: Ctrl+Z linear. New: audit log with reversible entries
+      <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
+        <text x="115" y="24" text-anchor="middle" fill={F.muted} font-size="9" font-family="var(--font-sans)" font-weight="600">Today</text>
+        <rect x="16" y="34" width="198" height="260" rx="6" fill="none" stroke={F.border} stroke-width="1.2" />
+        {/* Keyboard shortcut */}
+        <rect x="60" y="100" width="110" height="40" rx="6" fill={F.bg} stroke={F.border} stroke-width="1.5" />
+        <text x="115" y="125" text-anchor="middle" fill={F.muted} font-size="12" font-family="var(--font-mono)" font-weight="600">Ctrl + Z</text>
+        {/* Linear stack */}
+        {[0,1,2].map(i => (
+          <g key={i}>
+            <rect x="60" y={160 + i * 24} width="110" height="18" rx="3" fill="none" stroke={F.border} stroke-width="0.8" opacity={1 - i * 0.3} />
+            <text x="115" y={173 + i * 24} text-anchor="middle" fill={F.muted} font-size="6" font-family="var(--font-sans)" opacity={1 - i * 0.3}>{['Action 3','Action 2','Action 1'][i]}</text>
+          </g>
+        ))}
+        <text x="115" y="260" text-anchor="middle" fill={F.muted} font-size="7" font-family="var(--font-sans)">Linear, blind undo</text>
+
+        <text x="240" y="170" text-anchor="middle" fill={F.muted} font-size="18" font-family="var(--font-sans)">→</text>
+
+        <text x="365" y="24" text-anchor="middle" fill={F.accent} font-size="9" font-family="var(--font-sans)" font-weight="600">New</text>
+        <rect x="266" y="34" width="198" height="260" rx="6" fill="none" stroke={F.accent} stroke-width="1.5" />
+        {/* Audit log entries */}
+        <text x="365" y="56" text-anchor="middle" fill={F.accent} font-size="8" font-family="var(--font-sans)" font-weight="600">Activity Log</text>
+        {[
+          ['Status → Interviewing', '2m ago'],
+          ['Added note', '5m ago'],
+          ['Created record', '1h ago'],
+        ].map(([action, time], i) => (
+          <g key={i}>
+            <rect x="278" y={66 + i * 40} width="174" height="32" rx="4" fill={F.bg} stroke={F.accent} stroke-width={i === 0 ? 1.2 : 0.8} opacity={i === 0 ? 1 : 0.6} />
+            <text x="290" y={80 + i * 40} fill={F.accent} font-size="7" font-family="var(--font-sans)">{action}</text>
+            <text x="290" y={92 + i * 40} fill={F.accent} font-size="5" font-family="var(--font-sans)" opacity="0.5">{time}</text>
+            <rect x="416" y={72 + i * 40} width="28" height="14" rx="3" fill={F.accent} opacity="0.15" stroke={F.accent} stroke-width="0.6" />
+            <text x="430" y={82 + i * 40} text-anchor="middle" fill={F.accent} font-size="5" font-family="var(--font-sans)">Undo</text>
+          </g>
+        ))}
+        <text x="365" y="260" text-anchor="middle" fill={F.accent} font-size="7" font-family="var(--font-sans)">Selective, timestamped undo</text>
+      </svg>
+    ),
+    32: () => (
+      // Loading Skeleton — Today: shimmer skeletons. New: AI thinking indicator
+      <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
+        <text x="115" y="24" text-anchor="middle" fill={F.muted} font-size="9" font-family="var(--font-sans)" font-weight="600">Today</text>
+        <rect x="16" y="34" width="198" height="260" rx="6" fill="none" stroke={F.border} stroke-width="1.2" />
+        {/* Skeleton cards */}
+        {[0,1,2].map(i => (
+          <g key={i}>
+            <rect x="36" y={56 + i * 68} width="158" height="56" rx="6" fill={F.bg} stroke={F.border} stroke-width="1" />
+            <rect x="48" y={66 + i * 68} width="80" height="8" rx="4" fill={F.border} opacity="0.3" />
+            <rect x="48" y={80 + i * 68} width="130" height="6" rx="3" fill={F.border} opacity="0.2" />
+            <rect x="48" y={92 + i * 68} width="100" height="6" rx="3" fill={F.border} opacity="0.15" />
+          </g>
+        ))}
+        <text x="115" y="280" text-anchor="middle" fill={F.muted} font-size="7" font-family="var(--font-sans)">Shimmer skeleton placeholders</text>
+
+        <text x="240" y="170" text-anchor="middle" fill={F.muted} font-size="18" font-family="var(--font-sans)">→</text>
+
+        <text x="365" y="24" text-anchor="middle" fill={F.accent} font-size="9" font-family="var(--font-sans)" font-weight="600">New</text>
+        <rect x="266" y="34" width="198" height="260" rx="6" fill="none" stroke={F.accent} stroke-width="1.5" />
+        {/* AI thinking indicator centered */}
+        <rect x="306" y="120" width="120" height="60" rx="8" fill={F.bg} stroke={F.accent} stroke-width="1.2" />
+        <text x="366" y="145" text-anchor="middle" fill={F.accent} font-size="9" font-family="var(--font-sans)" font-weight="600">AI thinking</text>
+        {/* Animated dots */}
+        <circle cx="346" cy="162" r="4" fill={F.accent} opacity="0.8" />
+        <circle cx="362" cy="162" r="4" fill={F.accent} opacity="0.5" />
+        <circle cx="378" cy="162" r="4" fill={F.accent} opacity="0.3" />
+        <text x="365" y="220" text-anchor="middle" fill={F.accent} font-size="7" font-family="var(--font-sans)">Meaningful status indicator</text>
+      </svg>
+    ),
+    33: () => (
+      // Prompt Suggestion — Today: search autocomplete. New: AI-powered completions
+      <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
+        <text x="115" y="24" text-anchor="middle" fill={F.muted} font-size="9" font-family="var(--font-sans)" font-weight="600">Today</text>
+        <rect x="16" y="34" width="198" height="260" rx="6" fill="none" stroke={F.border} stroke-width="1.2" />
+        {/* Search bar */}
+        <rect x="36" y="60" width="158" height="24" rx="12" fill="none" stroke={F.border} stroke-width="1.2" />
+        <text x="52" y="76" fill={F.muted} font-size="7" font-family="var(--font-sans)">cand...</text>
+        {/* History dropdown */}
+        <rect x="36" y="86" width="158" height="80" rx="4" fill={F.bg} stroke={F.border} stroke-width="1" />
+        {['candidate list', 'candidate report', 'cancel meeting'].map((l, i) => (
+          <g key={i}>
+            <text x="50" y={104 + i * 22} fill={F.muted} font-size="7" font-family="var(--font-sans)">{l}</text>
+            {i < 2 && <line x1="44" y1={110 + i * 22} x2="186" y2={110 + i * 22} stroke={F.border} stroke-width="0.5" />}
+          </g>
+        ))}
+        <text x="115" y="200" text-anchor="middle" fill={F.muted} font-size="7" font-family="var(--font-sans)">History-based autocomplete</text>
+
+        <text x="240" y="170" text-anchor="middle" fill={F.muted} font-size="18" font-family="var(--font-sans)">→</text>
+
+        <text x="365" y="24" text-anchor="middle" fill={F.accent} font-size="9" font-family="var(--font-sans)" font-weight="600">New</text>
+        <rect x="266" y="34" width="198" height="260" rx="6" fill="none" stroke={F.accent} stroke-width="1.5" />
+        {/* Prompt bar */}
+        <rect x="276" y="60" width="178" height="24" rx="12" fill="none" stroke={F.accent} stroke-width="1" />
+        <text x="292" y="76" fill={F.accent} font-size="7" font-family="var(--font-sans)">show me...</text>
+        {/* AI-powered dropdown */}
+        <rect x="276" y="86" width="178" height="110" rx="4" fill={F.bg} stroke={F.accent} stroke-width="1.2" />
+        {[
+          ['show me open roles in eng', 'tool: requisitions'],
+          ['show me top candidates', 'tool: candidates'],
+          ['show me pipeline summary', 'tool: analytics'],
+        ].map(([label, tool], i) => (
+          <g key={i}>
+            <text x="290" y={106 + i * 32} fill={F.accent} font-size="7" font-family="var(--font-sans)">{label}</text>
+            <rect x="290" y={110 + i * 32} width="60" height="12" rx="6" fill={F.accent} opacity="0.1" />
+            <text x="320" y={120 + i * 32} text-anchor="middle" fill={F.accent} font-size="5" font-family="var(--font-mono)">{tool}</text>
+          </g>
+        ))}
+        <text x="365" y="230" text-anchor="middle" fill={F.accent} font-size="7" font-family="var(--font-sans)">Context-aware + tool-grounded</text>
+      </svg>
+    ),
+    34: () => (
+      // Follow-Up Chips — Today: empty after response. New: chips below response
+      <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
+        <text x="115" y="24" text-anchor="middle" fill={F.muted} font-size="9" font-family="var(--font-sans)" font-weight="600">Today</text>
+        <rect x="16" y="34" width="198" height="260" rx="6" fill="none" stroke={F.border} stroke-width="1.2" />
+        {/* Response */}
+        <rect x="36" y="54" width="158" height="80" rx="6" fill={F.bg} stroke={F.border} stroke-width="1" />
+        <rect x="48" y="66" width="100" height="8" rx="2" fill={F.border} opacity="0.3" />
+        <rect x="48" y="80" width="130" height="6" rx="2" fill={F.border} opacity="0.2" />
+        <rect x="48" y="92" width="110" height="6" rx="2" fill={F.border} opacity="0.2" />
+        <rect x="48" y="104" width="80" height="6" rx="2" fill={F.border} opacity="0.15" />
+        {/* Empty state below */}
+        <text x="115" y="180" text-anchor="middle" fill={F.muted} font-size="8" font-family="var(--font-sans)">Dead end</text>
+        <text x="115" y="196" text-anchor="middle" fill={F.muted} font-size="7" font-family="var(--font-sans)">User must think of next step</text>
+
+        <text x="240" y="170" text-anchor="middle" fill={F.muted} font-size="18" font-family="var(--font-sans)">→</text>
+
+        <text x="365" y="24" text-anchor="middle" fill={F.accent} font-size="9" font-family="var(--font-sans)" font-weight="600">New</text>
+        <rect x="266" y="34" width="198" height="260" rx="6" fill="none" stroke={F.accent} stroke-width="1.5" />
+        {/* Response card */}
+        <rect x="280" y="54" width="170" height="80" rx="6" fill={F.bg} stroke={F.accent} stroke-width="1.2" />
+        <rect x="292" y="66" width="100" height="8" rx="2" fill={F.accent} opacity="0.25" />
+        <rect x="292" y="80" width="140" height="6" rx="2" fill={F.accent} opacity="0.15" />
+        <rect x="292" y="92" width="120" height="6" rx="2" fill={F.accent} opacity="0.15" />
+        <rect x="292" y="104" width="80" height="6" rx="2" fill={F.accent} opacity="0.1" />
+        {/* Follow-up chips */}
+        {['See details', 'Compare roles', 'Export CSV'].map((l, i) => (
+          <g key={i}>
+            <rect x={284 + i * 56} y="148" width={50} height="20" rx="10" fill={F.accent} opacity="0.12" stroke={F.accent} stroke-width="0.8" />
+            <text x={309 + i * 56} y="162" text-anchor="middle" fill={F.accent} font-size="6" font-family="var(--font-sans)">{l}</text>
+          </g>
+        ))}
+        <text x="365" y="200" text-anchor="middle" fill={F.accent} font-size="7" font-family="var(--font-sans)">AI suggests next actions</text>
+      </svg>
+    ),
+    35: () => (
+      // Confidence Indicator — Today: plain response. New: verified badge
+      <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
+        <text x="115" y="24" text-anchor="middle" fill={F.muted} font-size="9" font-family="var(--font-sans)" font-weight="600">Today</text>
+        <rect x="16" y="34" width="198" height="260" rx="6" fill="none" stroke={F.border} stroke-width="1.2" />
+        {/* Plain response - no provenance */}
+        <rect x="36" y="70" width="158" height="120" rx="6" fill={F.bg} stroke={F.border} stroke-width="1" />
+        <rect x="48" y="82" width="130" height="8" rx="2" fill={F.border} opacity="0.3" />
+        <rect x="48" y="96" width="100" height="6" rx="2" fill={F.border} opacity="0.2" />
+        <rect x="48" y="108" width="120" height="6" rx="2" fill={F.border} opacity="0.2" />
+        <rect x="48" y="120" width="90" height="6" rx="2" fill={F.border} opacity="0.2" />
+        <rect x="48" y="132" width="110" height="6" rx="2" fill={F.border} opacity="0.15" />
+        <text x="115" y="230" text-anchor="middle" fill={F.muted} font-size="7" font-family="var(--font-sans)">No provenance info</text>
+
+        <text x="240" y="170" text-anchor="middle" fill={F.muted} font-size="18" font-family="var(--font-sans)">→</text>
+
+        <text x="365" y="24" text-anchor="middle" fill={F.accent} font-size="9" font-family="var(--font-sans)" font-weight="600">New</text>
+        <rect x="266" y="34" width="198" height="260" rx="6" fill="none" stroke={F.accent} stroke-width="1.5" />
+        {/* Response with badge */}
+        <rect x="280" y="70" width="170" height="120" rx="6" fill={F.bg} stroke={F.accent} stroke-width="1.2" />
+        <rect x="292" y="82" width="130" height="8" rx="2" fill={F.accent} opacity="0.25" />
+        <rect x="292" y="96" width="100" height="6" rx="2" fill={F.accent} opacity="0.15" />
+        <rect x="292" y="108" width="120" height="6" rx="2" fill={F.accent} opacity="0.15" />
+        <rect x="292" y="120" width="90" height="6" rx="2" fill={F.accent} opacity="0.15" />
+        {/* Confidence badge */}
+        <rect x="292" y="148" width="110" height="20" rx="10" fill={F.accent} opacity="0.12" stroke={F.accent} stroke-width="0.8" />
+        <circle cx="306" cy="158" r="5" fill={F.accent} opacity="0.5" />
+        <text x="306" y="161" text-anchor="middle" fill="white" font-size="5" font-family="var(--font-sans)" font-weight="700">✓</text>
+        <text x="354" y="162" text-anchor="middle" fill={F.accent} font-size="7" font-family="var(--font-sans)">Based on verified data</text>
+        <text x="365" y="230" text-anchor="middle" fill={F.accent} font-size="7" font-family="var(--font-sans)">Provenance is visible</text>
+      </svg>
+    ),
+    36: () => (
+      // Source Attribution — Today: no source. New: citation markers + panel
+      <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
+        <text x="115" y="24" text-anchor="middle" fill={F.muted} font-size="9" font-family="var(--font-sans)" font-weight="600">Today</text>
+        <rect x="16" y="34" width="198" height="260" rx="6" fill="none" stroke={F.border} stroke-width="1.2" />
+        {/* Unsourced claims */}
+        <rect x="36" y="60" width="158" height="100" rx="6" fill={F.bg} stroke={F.border} stroke-width="1" />
+        <rect x="48" y="74" width="130" height="7" rx="2" fill={F.border} opacity="0.3" />
+        <rect x="48" y="88" width="110" height="7" rx="2" fill={F.border} opacity="0.3" />
+        <rect x="48" y="102" width="120" height="7" rx="2" fill={F.border} opacity="0.3" />
+        <rect x="48" y="116" width="100" height="7" rx="2" fill={F.border} opacity="0.3" />
+        <text x="115" y="200" text-anchor="middle" fill={F.muted} font-size="7" font-family="var(--font-sans)">Claims with no source</text>
+
+        <text x="240" y="170" text-anchor="middle" fill={F.muted} font-size="18" font-family="var(--font-sans)">→</text>
+
+        <text x="365" y="24" text-anchor="middle" fill={F.accent} font-size="9" font-family="var(--font-sans)" font-weight="600">New</text>
+        <rect x="266" y="34" width="198" height="260" rx="6" fill="none" stroke={F.accent} stroke-width="1.5" />
+        {/* Claims with citation markers */}
+        <rect x="280" y="54" width="170" height="100" rx="6" fill={F.bg} stroke={F.accent} stroke-width="1.2" />
+        <rect x="292" y="68" width="110" height="7" rx="2" fill={F.accent} opacity="0.2" />
+        <circle cx="410" cy="71" r="6" fill={F.accent} opacity="0.8" />
+        <text x="410" y="74" text-anchor="middle" fill="white" font-size="6" font-family="var(--font-sans)" font-weight="700">1</text>
+        <rect x="292" y="82" width="100" height="7" rx="2" fill={F.accent} opacity="0.2" />
+        <circle cx="400" cy="85" r="6" fill={F.accent} opacity="0.8" />
+        <text x="400" y="88" text-anchor="middle" fill="white" font-size="6" font-family="var(--font-sans)" font-weight="700">2</text>
+        <rect x="292" y="96" width="120" height="7" rx="2" fill={F.accent} opacity="0.2" />
+        <rect x="292" y="112" width="80" height="7" rx="2" fill={F.accent} opacity="0.15" />
+        {/* Source panel */}
+        <rect x="280" y="170" width="170" height="60" rx="4" fill={F.bg} stroke={F.accent} stroke-width="1" />
+        <text x="292" y="186" fill={F.accent} font-size="7" font-family="var(--font-sans)" font-weight="600">Sources</text>
+        <text x="292" y="200" fill={F.accent} font-size="6" font-family="var(--font-sans)" opacity="0.7">[1] ATS record — Jane Doe profile</text>
+        <text x="292" y="214" fill={F.accent} font-size="6" font-family="var(--font-sans)" opacity="0.7">[2] Pipeline report — Q4 2025</text>
+      </svg>
+    ),
+    37: () => (
+      // Sensitive Action Confirmation — Today: generic dialog. New: detailed confirmation
+      <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
+        <text x="115" y="24" text-anchor="middle" fill={F.muted} font-size="9" font-family="var(--font-sans)" font-weight="600">Today</text>
+        <rect x="16" y="34" width="198" height="260" rx="6" fill="none" stroke={F.border} stroke-width="1.2" />
+        {/* Generic confirm dialog */}
+        <rect x="40" y="100" width="150" height="90" rx="6" fill={F.bg} stroke={F.border} stroke-width="1.5" />
+        <text x="115" y="125" text-anchor="middle" fill={F.muted} font-size="9" font-family="var(--font-sans)" font-weight="600">Are you sure?</text>
+        <text x="115" y="145" text-anchor="middle" fill={F.muted} font-size="7" font-family="var(--font-sans)">This action cannot be undone.</text>
+        <rect x="60" y="160" width="46" height="18" rx="4" fill="none" stroke={F.border} stroke-width="1" />
+        <text x="83" y="173" text-anchor="middle" fill={F.muted} font-size="7" font-family="var(--font-sans)">Cancel</text>
+        <rect x="116" y="160" width="46" height="18" rx="4" fill={F.border} opacity="0.5" />
+        <text x="139" y="173" text-anchor="middle" fill={F.muted} font-size="7" font-family="var(--font-sans)">OK</text>
+
+        <text x="240" y="170" text-anchor="middle" fill={F.muted} font-size="18" font-family="var(--font-sans)">→</text>
+
+        <text x="365" y="24" text-anchor="middle" fill={F.accent} font-size="9" font-family="var(--font-sans)" font-weight="600">New</text>
+        <rect x="266" y="34" width="198" height="260" rx="6" fill="none" stroke={F.accent} stroke-width="1.5" />
+        {/* Detailed confirmation card */}
+        <rect x="278" y="60" width="174" height="160" rx="6" fill={F.bg} stroke={F.accent} stroke-width="1.5" />
+        <text x="365" y="82" text-anchor="middle" fill={F.accent} font-size="9" font-family="var(--font-sans)" font-weight="600">Reject 12 candidates?</text>
+        <line x1="290" y1="90" x2="440" y2="90" stroke={F.accent} stroke-width="0.5" opacity="0.3" />
+        <text x="290" y="108" fill={F.accent} font-size="7" font-family="var(--font-sans)" opacity="0.7">Requisition: Senior Engineer</text>
+        <text x="290" y="122" fill={F.accent} font-size="7" font-family="var(--font-sans)" opacity="0.7">Stage: Phone Screen</text>
+        <text x="290" y="136" fill={F.accent} font-size="7" font-family="var(--font-sans)" opacity="0.7">Affected: 12 candidates</text>
+        <text x="290" y="150" fill={F.accent} font-size="7" font-family="var(--font-sans)" opacity="0.7">Action: Send rejection email</text>
+        <rect x="290" y="170" width="56" height="20" rx="4" fill="none" stroke={F.accent} stroke-width="0.8" />
+        <text x="318" y="184" text-anchor="middle" fill={F.accent} font-size="7" font-family="var(--font-sans)">Cancel</text>
+        <rect x="356" y="170" width="80" height="20" rx="4" fill={F.accent} opacity="0.25" stroke={F.accent} stroke-width="0.8" />
+        <text x="396" y="184" text-anchor="middle" fill={F.accent} font-size="7" font-family="var(--font-sans)" font-weight="600">Reject All 12</text>
+      </svg>
+    ),
+    38: () => (
+      // Hallucination Warning — Today: all equal. New: targeted warning badge
+      <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
+        <text x="115" y="24" text-anchor="middle" fill={F.muted} font-size="9" font-family="var(--font-sans)" font-weight="600">Today</text>
+        <rect x="16" y="34" width="198" height="260" rx="6" fill="none" stroke={F.border} stroke-width="1.2" />
+        {/* Three identical-looking responses */}
+        {[0,1,2].map(i => (
+          <g key={i}>
+            <rect x="36" y={56 + i * 72} width="158" height="60" rx="6" fill={F.bg} stroke={F.border} stroke-width="1" />
+            <rect x="48" y={68 + i * 72} width="100" height="7" rx="2" fill={F.border} opacity="0.3" />
+            <rect x="48" y={82 + i * 72} width="130" height="6" rx="2" fill={F.border} opacity="0.2" />
+            <rect x="48" y={94 + i * 72} width="90" height="6" rx="2" fill={F.border} opacity="0.2" />
+          </g>
+        ))}
+        <text x="115" y="280" text-anchor="middle" fill={F.muted} font-size="7" font-family="var(--font-sans)">All responses look the same</text>
+
+        <text x="240" y="170" text-anchor="middle" fill={F.muted} font-size="18" font-family="var(--font-sans)">→</text>
+
+        <text x="365" y="24" text-anchor="middle" fill={F.accent} font-size="9" font-family="var(--font-sans)" font-weight="600">New</text>
+        <rect x="266" y="34" width="198" height="260" rx="6" fill="none" stroke={F.accent} stroke-width="1.5" />
+        {/* Normal response */}
+        <rect x="280" y="56" width="170" height="60" rx="6" fill={F.bg} stroke={F.accent} stroke-width="1" />
+        <rect x="292" y="68" width="100" height="7" rx="2" fill={F.accent} opacity="0.2" />
+        <rect x="292" y="82" width="140" height="6" rx="2" fill={F.accent} opacity="0.15" />
+        <rect x="292" y="94" width="90" height="6" rx="2" fill={F.accent} opacity="0.1" />
+        {/* Flagged response with warning */}
+        <rect x="280" y="128" width="170" height="74" rx="6" fill={F.bg} stroke="orange" stroke-width="1.5" />
+        <rect x="292" y="140" width="100" height="7" rx="2" fill="orange" opacity="0.25" />
+        <rect x="292" y="154" width="140" height="6" rx="2" fill="orange" opacity="0.15" />
+        {/* Warning badge */}
+        <rect x="292" y="170" width="80" height="18" rx="9" fill="orange" opacity="0.15" stroke="orange" stroke-width="0.8" />
+        <text x="332" y="183" text-anchor="middle" fill="orange" font-size="7" font-family="var(--font-sans)" font-weight="600">⚠ Verify this</text>
+        {/* Normal response */}
+        <rect x="280" y="214" width="170" height="50" rx="6" fill={F.bg} stroke={F.accent} stroke-width="1" />
+        <rect x="292" y="226" width="100" height="7" rx="2" fill={F.accent} opacity="0.2" />
+        <rect x="292" y="240" width="130" height="6" rx="2" fill={F.accent} opacity="0.15" />
+      </svg>
+    ),
+    39: () => (
+      // Voice Input — Today: mic button→text field. New: voice surface with waveform
+      <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
+        <text x="115" y="24" text-anchor="middle" fill={F.muted} font-size="9" font-family="var(--font-sans)" font-weight="600">Today</text>
+        <rect x="16" y="34" width="198" height="260" rx="6" fill="none" stroke={F.border} stroke-width="1.2" />
+        {/* Text input with mic button */}
+        <rect x="36" y="130" width="158" height="32" rx="6" fill="none" stroke={F.border} stroke-width="1.2" />
+        <text x="52" y="150" fill={F.muted} font-size="7" font-family="var(--font-sans)">Type here...</text>
+        <circle cx="176" cy="146" r="10" fill={F.bg} stroke={F.border} stroke-width="1.2" />
+        <text x="176" y="150" text-anchor="middle" fill={F.muted} font-size="9" font-family="var(--font-sans)">🎤</text>
+        <text x="115" y="200" text-anchor="middle" fill={F.muted} font-size="7" font-family="var(--font-sans)">Mic button fills text field</text>
+
+        <text x="240" y="170" text-anchor="middle" fill={F.muted} font-size="18" font-family="var(--font-sans)">→</text>
+
+        <text x="365" y="24" text-anchor="middle" fill={F.accent} font-size="9" font-family="var(--font-sans)" font-weight="600">New</text>
+        <rect x="266" y="34" width="198" height="260" rx="6" fill="none" stroke={F.accent} stroke-width="1.5" />
+        {/* Voice surface */}
+        <rect x="286" y="80" width="158" height="130" rx="8" fill={F.bg} stroke={F.accent} stroke-width="1.5" />
+        {/* Waveform */}
+        {[0,1,2,3,4,5,6,7,8,9,10,11].map(i => {
+          const h = [12,20,28,16,32,24,18,30,14,22,26,10][i];
+          return <rect key={i} x={300 + i * 12} y={120 - h/2} width="4" height={h} rx="2" fill={F.accent} opacity="0.6" />;
+        })}
+        {/* Live transcript */}
+        <text x="365" y="160" text-anchor="middle" fill={F.accent} font-size="8" font-family="var(--font-sans)">"show open engineering..."</text>
+        {/* Submit button */}
+        <rect x="330" y="178" width="70" height="22" rx="11" fill={F.accent} opacity="0.2" stroke={F.accent} stroke-width="0.8" />
+        <text x="365" y="193" text-anchor="middle" fill={F.accent} font-size="7" font-family="var(--font-sans)">Submit</text>
+        <text x="365" y="240" text-anchor="middle" fill={F.accent} font-size="7" font-family="var(--font-sans)">Waveform + live transcript</text>
+      </svg>
+    ),
+    40: () => (
+      // Live Voice Conversation — Today: press-to-talk. New: continuous session
+      <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
+        <text x="115" y="24" text-anchor="middle" fill={F.muted} font-size="9" font-family="var(--font-sans)" font-weight="600">Today</text>
+        <rect x="16" y="34" width="198" height="260" rx="6" fill="none" stroke={F.border} stroke-width="1.2" />
+        {/* Single push-to-talk button */}
+        <circle cx="115" cy="140" r="30" fill={F.bg} stroke={F.border} stroke-width="2" />
+        <text x="115" y="136" text-anchor="middle" fill={F.muted} font-size="18" font-family="var(--font-sans)">🎤</text>
+        <text x="115" y="155" text-anchor="middle" fill={F.muted} font-size="6" font-family="var(--font-sans)">Hold to talk</text>
+        <text x="115" y="220" text-anchor="middle" fill={F.muted} font-size="7" font-family="var(--font-sans)">Single press-to-talk</text>
+
+        <text x="240" y="170" text-anchor="middle" fill={F.muted} font-size="18" font-family="var(--font-sans)">→</text>
+
+        <text x="365" y="24" text-anchor="middle" fill={F.accent} font-size="9" font-family="var(--font-sans)" font-weight="600">New</text>
+        <rect x="266" y="34" width="198" height="260" rx="6" fill="none" stroke={F.accent} stroke-width="1.5" />
+        {/* Continuous audio session */}
+        <rect x="286" y="50" width="158" height="180" rx="8" fill={F.bg} stroke={F.accent} stroke-width="1.2" />
+        {/* Status: Listening */}
+        <circle cx="365" cy="72" r="6" fill={F.accent} opacity="0.6" />
+        <text x="365" y="90" text-anchor="middle" fill={F.accent} font-size="8" font-family="var(--font-sans)" font-weight="600">Listening...</text>
+        {/* Waveform */}
+        {[0,1,2,3,4,5,6,7].map(i => {
+          const h = [8,16,12,20,14,18,10,6][i];
+          return <rect key={i} x={310 + i * 14} y={108 - h/2} width="4" height={h} rx="2" fill={F.accent} opacity="0.5" />;
+        })}
+        {/* Transcript lines */}
+        <text x="298" y="136" fill={F.accent} font-size="6" font-family="var(--font-sans)" opacity="0.5">You: show me open roles</text>
+        <text x="298" y="150" fill={F.accent} font-size="6" font-family="var(--font-sans)" opacity="0.7">AI: Found 5 open roles...</text>
+        <text x="298" y="164" fill={F.accent} font-size="6" font-family="var(--font-sans)" opacity="0.5">You: which have the most...</text>
+        {/* Status toggle */}
+        <rect x="320" y="196" width="90" height="22" rx="11" fill={F.accent} opacity="0.15" stroke={F.accent} stroke-width="0.8" />
+        <text x="365" y="211" text-anchor="middle" fill={F.accent} font-size="7" font-family="var(--font-sans)">End session</text>
+        <text x="365" y="266" text-anchor="middle" fill={F.accent} font-size="7" font-family="var(--font-sans)">Continuous with transcript</text>
+      </svg>
+    ),
+    41: () => (
+      // Drag to Prompt — Today: copy-paste. New: drag cards as reference tokens
+      <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
+        <text x="115" y="24" text-anchor="middle" fill={F.muted} font-size="9" font-family="var(--font-sans)" font-weight="600">Today</text>
+        <rect x="16" y="34" width="198" height="260" rx="6" fill="none" stroke={F.border} stroke-width="1.2" />
+        {/* Text being copied */}
+        <rect x="36" y="60" width="158" height="60" rx="4" fill={F.bg} stroke={F.border} stroke-width="1" />
+        <rect x="48" y="72" width="130" height="6" rx="2" fill="rgba(100,150,255,0.2)" />
+        <rect x="48" y="84" width="100" height="6" rx="2" fill="rgba(100,150,255,0.2)" />
+        <rect x="48" y="96" width="110" height="6" rx="2" fill="rgba(100,150,255,0.2)" />
+        {/* Arrow to text field */}
+        <text x="115" y="140" text-anchor="middle" fill={F.muted} font-size="7" font-family="var(--font-sans)">Ctrl+C → Ctrl+V</text>
+        {/* Text field */}
+        <rect x="36" y="156" width="158" height="24" rx="4" fill="none" stroke={F.border} stroke-width="1" />
+        <rect x="44" y="164" width="70" height="6" rx="2" fill={F.border} opacity="0.3" />
+        <text x="115" y="220" text-anchor="middle" fill={F.muted} font-size="7" font-family="var(--font-sans)">Copy-paste text</text>
+
+        <text x="240" y="170" text-anchor="middle" fill={F.muted} font-size="18" font-family="var(--font-sans)">→</text>
+
+        <text x="365" y="24" text-anchor="middle" fill={F.accent} font-size="9" font-family="var(--font-sans)" font-weight="600">New</text>
+        <rect x="266" y="34" width="198" height="260" rx="6" fill="none" stroke={F.accent} stroke-width="1.5" />
+        {/* Two pinned cards */}
+        <rect x="280" y="50" width="76" height="50" rx="4" fill={F.bg} stroke={F.accent} stroke-width="1.2" />
+        <rect x="288" y="58" width="50" height="6" rx="2" fill={F.accent} opacity="0.3" />
+        <rect x="288" y="70" width="60" height="6" rx="2" fill={F.accent} opacity="0.15" />
+        <text x="348" y="60" fill={F.accent} font-size="7" font-family="var(--font-sans)">📌</text>
+        <rect x="366" y="50" width="76" height="50" rx="4" fill={F.bg} stroke={F.accent} stroke-width="1.2" />
+        <rect x="374" y="58" width="50" height="6" rx="2" fill={F.accent} opacity="0.3" />
+        <rect x="374" y="70" width="60" height="6" rx="2" fill={F.accent} opacity="0.15" />
+        <text x="434" y="60" fill={F.accent} font-size="7" font-family="var(--font-sans)">📌</text>
+        {/* Drag arrows */}
+        <path d="M318 104 L340 140" stroke={F.accent} stroke-width="1.2" stroke-dasharray="4 2" />
+        <path d="M404 104 L380 140" stroke={F.accent} stroke-width="1.2" stroke-dasharray="4 2" />
+        {/* Prompt bar with reference tokens */}
+        <rect x="286" y="150" width="158" height="32" rx="6" fill="none" stroke={F.accent} stroke-width="1.2" />
+        <rect x="294" y="158" width="44" height="16" rx="8" fill={F.accent} opacity="0.2" stroke={F.accent} stroke-width="0.6" />
+        <text x="316" y="170" text-anchor="middle" fill={F.accent} font-size="5" font-family="var(--font-sans)">Card A</text>
+        <rect x="344" y="158" width="44" height="16" rx="8" fill={F.accent} opacity="0.2" stroke={F.accent} stroke-width="0.6" />
+        <text x="366" y="170" text-anchor="middle" fill={F.accent} font-size="5" font-family="var(--font-sans)">Card B</text>
+        <text x="400" y="170" fill={F.accent} font-size="6" font-family="var(--font-sans)" opacity="0.5">compare</text>
+        <text x="365" y="220" text-anchor="middle" fill={F.accent} font-size="7" font-family="var(--font-sans)">Drag cards as reference tokens</text>
+      </svg>
+    ),
+    42: () => (
+      // Bottom Sheet Snap Points — Today: open/closed. New: peek/half/full
+      <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
+        <text x="115" y="24" text-anchor="middle" fill={F.muted} font-size="9" font-family="var(--font-sans)" font-weight="600">Today</text>
+        <rect x="16" y="34" width="198" height="260" rx="6" fill="none" stroke={F.border} stroke-width="1.2" />
+        {/* Binary: closed state */}
+        <rect x="36" y="50" width="74" height="100" rx="4" fill="none" stroke={F.border} stroke-width="1" />
+        <text x="73" y="94" text-anchor="middle" fill={F.muted} font-size="7" font-family="var(--font-sans)">Closed</text>
+        <rect x="36" y="140" width="74" height="8" rx="2" fill={F.border} opacity="0.3" />
+        {/* Binary: open state */}
+        <rect x="120" y="50" width="74" height="100" rx="4" fill="none" stroke={F.border} stroke-width="1" />
+        <rect x="120" y="90" width="74" height="60" rx="4" fill={F.bg} stroke={F.border} stroke-width="1.2" />
+        <text x="157" y="124" text-anchor="middle" fill={F.muted} font-size="7" font-family="var(--font-sans)">Open</text>
+        <text x="115" y="190" text-anchor="middle" fill={F.muted} font-size="7" font-family="var(--font-sans)">Binary: open or closed</text>
+
+        <text x="240" y="170" text-anchor="middle" fill={F.muted} font-size="18" font-family="var(--font-sans)">→</text>
+
+        <text x="365" y="24" text-anchor="middle" fill={F.accent} font-size="9" font-family="var(--font-sans)" font-weight="600">New</text>
+        <rect x="266" y="34" width="198" height="260" rx="6" fill="none" stroke={F.accent} stroke-width="1.5" />
+        {/* Three snap states */}
+        {/* Peek */}
+        <rect x="274" y="48" width="54" height="100" rx="4" fill="none" stroke={F.accent} stroke-width="0.8" />
+        <rect x="274" y="128" width="54" height="20" rx="4" fill={F.accent} opacity="0.15" stroke={F.accent} stroke-width="1" />
+        <rect x="290" y="132" width="22" height="3" rx="1.5" fill={F.accent} opacity="0.5" />
+        <text x="301" y="156" text-anchor="middle" fill={F.accent} font-size="6" font-family="var(--font-sans)">Peek</text>
+        {/* Half */}
+        <rect x="338" y="48" width="54" height="100" rx="4" fill="none" stroke={F.accent} stroke-width="0.8" />
+        <rect x="338" y="98" width="54" height="50" rx="4" fill={F.accent} opacity="0.15" stroke={F.accent} stroke-width="1" />
+        <rect x="354" y="102" width="22" height="3" rx="1.5" fill={F.accent} opacity="0.5" />
+        <rect x="346" y="112" width="38" height="4" rx="2" fill={F.accent} opacity="0.2" />
+        <rect x="346" y="120" width="34" height="4" rx="2" fill={F.accent} opacity="0.15" />
+        <text x="365" y="156" text-anchor="middle" fill={F.accent} font-size="6" font-family="var(--font-sans)">Half</text>
+        {/* Full */}
+        <rect x="402" y="48" width="54" height="100" rx="4" fill="none" stroke={F.accent} stroke-width="0.8" />
+        <rect x="402" y="56" width="54" height="92" rx="4" fill={F.accent} opacity="0.15" stroke={F.accent} stroke-width="1" />
+        <rect x="418" y="60" width="22" height="3" rx="1.5" fill={F.accent} opacity="0.5" />
+        <rect x="410" y="70" width="38" height="4" rx="2" fill={F.accent} opacity="0.2" />
+        <rect x="410" y="80" width="34" height="4" rx="2" fill={F.accent} opacity="0.15" />
+        <rect x="410" y="90" width="38" height="4" rx="2" fill={F.accent} opacity="0.2" />
+        <rect x="410" y="100" width="30" height="4" rx="2" fill={F.accent} opacity="0.15" />
+        <text x="429" y="156" text-anchor="middle" fill={F.accent} font-size="6" font-family="var(--font-sans)">Full</text>
+        <text x="365" y="190" text-anchor="middle" fill={F.accent} font-size="7" font-family="var(--font-sans)">Three snap points</text>
+      </svg>
+    ),
+    43: () => (
+      // Offline Mode — Today: error screen. New: saved responses + queued prompt
+      <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
+        <text x="115" y="24" text-anchor="middle" fill={F.muted} font-size="9" font-family="var(--font-sans)" font-weight="600">Today</text>
+        <rect x="16" y="34" width="198" height="260" rx="6" fill="none" stroke={F.border} stroke-width="1.2" />
+        {/* Error screen */}
+        <rect x="40" y="80" width="150" height="140" rx="8" fill={F.bg} stroke={F.border} stroke-width="1.5" />
+        <text x="115" y="130" text-anchor="middle" fill={F.border} font-size="24" font-family="var(--font-sans)">⚡</text>
+        <text x="115" y="155" text-anchor="middle" fill={F.muted} font-size="9" font-family="var(--font-sans)" font-weight="600">No Connection</text>
+        <text x="115" y="172" text-anchor="middle" fill={F.muted} font-size="7" font-family="var(--font-sans)">Please check your network</text>
+        <rect x="80" y="186" width="70" height="20" rx="4" fill={F.border} opacity="0.3" />
+        <text x="115" y="200" text-anchor="middle" fill={F.muted} font-size="7" font-family="var(--font-sans)">Retry</text>
+
+        <text x="240" y="170" text-anchor="middle" fill={F.muted} font-size="18" font-family="var(--font-sans)">→</text>
+
+        <text x="365" y="24" text-anchor="middle" fill={F.accent} font-size="9" font-family="var(--font-sans)" font-weight="600">New</text>
+        <rect x="266" y="34" width="198" height="260" rx="6" fill="none" stroke={F.accent} stroke-width="1.5" />
+        {/* Offline indicator */}
+        <rect x="370" y="40" width="56" height="14" rx="7" fill="orange" opacity="0.15" stroke="orange" stroke-width="0.6" />
+        <text x="398" y="50" text-anchor="middle" fill="orange" font-size="6" font-family="var(--font-sans)">Offline</text>
+        {/* Saved response cards */}
+        <rect x="280" y="60" width="170" height="46" rx="4" fill={F.bg} stroke={F.accent} stroke-width="1" />
+        <rect x="290" y="70" width="80" height="6" rx="2" fill={F.accent} opacity="0.2" />
+        <rect x="290" y="82" width="140" height="5" rx="2" fill={F.accent} opacity="0.12" />
+        <text x="440" y="70" fill={F.accent} font-size="6" font-family="var(--font-sans)">📌</text>
+        <rect x="280" y="114" width="170" height="46" rx="4" fill={F.bg} stroke={F.accent} stroke-width="1" />
+        <rect x="290" y="124" width="100" height="6" rx="2" fill={F.accent} opacity="0.2" />
+        <rect x="290" y="136" width="130" height="5" rx="2" fill={F.accent} opacity="0.12" />
+        <text x="440" y="124" fill={F.accent} font-size="6" font-family="var(--font-sans)">📌</text>
+        {/* Queued prompt */}
+        <rect x="280" y="180" width="170" height="30" rx="6" fill="none" stroke="orange" stroke-width="1" stroke-dasharray="4 2" />
+        <text x="296" y="200" fill="orange" font-size="7" font-family="var(--font-sans)">"update status..."</text>
+        <rect x="410" y="188" width="30" height="14" rx="7" fill="orange" opacity="0.15" />
+        <text x="425" y="198" text-anchor="middle" fill="orange" font-size="5" font-family="var(--font-sans)">Queued</text>
+        <text x="365" y="240" text-anchor="middle" fill={F.accent} font-size="7" font-family="var(--font-sans)">Saved data + queued actions</text>
+      </svg>
+    ),
   };
 
   // Default illustration for slides without a custom one
