@@ -10,14 +10,14 @@ const { currentSlug } = Astro.props;
 const chapters = (await getCollection('chapters')).sort((a, b) => a.data.order - b.data.order);
 
 const referenceLinks = [
-  { href: '/patterns', label: 'Pattern Catalog' },
+  { href: '/patterns', label: 'Patterns' },
   { href: '/glossary', label: 'Glossary' },
   { href: '/landmarks', label: 'Landmarks' },
 ];
 
 const toolLinks = [
-  { href: '/slides', label: 'Slide Deck' },
-  { href: '/prototype', label: 'Interactive Prototype' },
+  { href: '/slides', label: 'Slides' },
+  { href: '/prototype', label: 'Prototype' },
 ];
 ---
 
@@ -57,7 +57,7 @@ const toolLinks = [
 
     <hr class="my-4 border-(--color-border)" />
 
-    <p id="sidebar-reference-heading" class="px-2 text-xs font-semibold uppercase tracking-wider text-(--color-text-muted) mb-2">Reference</p>
+    <p id="sidebar-reference-heading" class="px-2 text-xs font-semibold uppercase tracking-wider text-(--color-text-muted) mb-2">Look up</p>
     <ul class="space-y-0.5" aria-labelledby="sidebar-reference-heading">
       {referenceLinks.map(({ href, label }) => {
         const isActive = currentSlug === href;
@@ -82,7 +82,7 @@ const toolLinks = [
 
     <hr class="my-4 border-(--color-border)" />
 
-    <p id="sidebar-explore-heading" class="px-2 text-xs font-semibold uppercase tracking-wider text-(--color-text-muted) mb-2">Explore</p>
+    <p id="sidebar-explore-heading" class="px-2 text-xs font-semibold uppercase tracking-wider text-(--color-text-muted) mb-2">Try it</p>
     <ul class="space-y-0.5" aria-labelledby="sidebar-explore-heading">
       {toolLinks.map(({ href, label }) => {
         const isActive = currentSlug === href;
