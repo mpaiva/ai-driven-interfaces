@@ -971,39 +971,45 @@ function SlideIllustration({ order }: { order: number }) {
       </svg>
     ),
     22: () => (
-      // 71 Patterns overview — grid of category labels
+      // Patterns intro — simple "Today → New" preview
       <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
-        <text x="240" y="30" text-anchor="middle" fill={F.text} font-size="14" font-family="var(--font-sans)" font-weight="700">71 Patterns Across 14 Categories</text>
+        {/* A single before/after preview to set the format */}
+        <text x="240" y="40" text-anchor="middle" fill={F.text} font-size="12" font-family="var(--font-sans)" font-weight="600">Each pattern, side by side</text>
 
-        {/* Grid of category pills */}
-        {[
-          ['Established (10)', 'Output & Content (6)', 'Navigation (6)', 'Data Interaction (6)'],
-          ['Workspace (6)', 'Collaboration (6)', 'Forms & Input (6)', 'Feedback & Status (6)'],
-          ['Accessibility (6)', 'Settings (6)', 'AI-Native (5)', 'Trust & Safety (5)'],
-          ['Multimodal (6)', 'Mobile (6)', '', ''],
-        ].map((row, ri) =>
-          row.map((label, ci) => {
-            if (!label) return null;
-            const x = 28 + ci * 114;
-            const y = 52 + ri * 46;
-            const isNew = label.includes('AI-Native') || label.includes('Trust') || label.includes('Multimodal') || label.includes('Mobile');
-            return (
-              <g key={`${ri}-${ci}`}>
-                <rect x={x} y={y} width={108} height={36} rx="6" fill={isNew ? F.accent : F.bg} fill-opacity={isNew ? 0.1 : 1} stroke={isNew ? F.accent : F.border} stroke-width={isNew ? 1.5 : 1} />
-                <text x={x + 54} y={y + 22} text-anchor="middle" fill={isNew ? F.accent : F.text} font-size="8" font-family="var(--font-sans)" font-weight="500">{label}</text>
-              </g>
-            );
-          })
-        )}
+        {/* Today side */}
+        <text x="130" y="80" text-anchor="middle" fill={F.muted} font-size="9" font-family="var(--font-sans)" font-weight="600">Today</text>
+        <rect x="30" y="92" width="200" height="160" rx="8" fill="none" stroke={F.border} stroke-width="1.5" />
+        {/* Generic page wireframe */}
+        <rect x="30" y="92" width="200" height="22" rx="8" fill={F.bg} stroke={F.border} stroke-width="1" />
+        <text x="130" y="107" text-anchor="middle" fill={F.muted} font-size="7" font-family="var(--font-sans)">Navigate → Find → Click → Use</text>
+        <rect x="48" y="130" width="164" height="10" rx="3" fill={F.border} opacity="0.25" />
+        <rect x="48" y="148" width="120" height="10" rx="3" fill={F.border} opacity="0.2" />
+        <rect x="48" y="166" width="80" height="22" rx="4" fill={F.border} opacity="0.3" />
+        <rect x="48" y="200" width="164" height="10" rx="3" fill={F.border} opacity="0.15" />
+        <rect x="48" y="218" width="140" height="10" rx="3" fill={F.border} opacity="0.1" />
 
-        {/* Legend */}
-        <rect x="140" y="244" width="12" height="12" rx="2" fill={F.bg} stroke={F.border} stroke-width="1" />
-        <text x="158" y="254" fill={F.muted} font-size="8" font-family="var(--font-sans)">Adapted from existing</text>
-        <rect x="280" y="244" width="12" height="12" rx="2" fill={F.accent} fill-opacity="0.1" stroke={F.accent} stroke-width="1" />
-        <text x="298" y="254" fill={F.muted} font-size="8" font-family="var(--font-sans)">New for AI interfaces</text>
+        {/* Arrow */}
+        <text x="240" y="180" text-anchor="middle" fill={F.accent} font-size="20" font-family="var(--font-sans)">→</text>
 
-        {/* Bottom callout */}
-        <text x="240" y="290" text-anchor="middle" fill={F.muted} font-size="9" font-family="var(--font-sans)">Each pattern: how it works today, what is awkward, how it works in the new model, accessibility notes</text>
+        {/* New side */}
+        <text x="350" y="80" text-anchor="middle" fill={F.accent} font-size="9" font-family="var(--font-sans)" font-weight="600">New</text>
+        <rect x="250" y="92" width="200" height="160" rx="8" fill="none" stroke={F.accent} stroke-width="2" />
+        {/* Canvas with response */}
+        <rect x="268" y="110" width="164" height="46" rx="4" fill={F.bg} stroke={F.accent} stroke-width="1" />
+        <rect x="278" y="120" width="80" height="6" rx="3" fill={F.accent} opacity="0.2" />
+        <rect x="278" y="132" width="140" height="6" rx="3" fill={F.accent} opacity="0.12" />
+        <rect x="278" y="144" width="100" height="6" rx="3" fill={F.accent} opacity="0.08" />
+        {/* Prompt bar */}
+        <rect x="260" y="214" width="180" height="22" rx="4" fill="none" stroke={F.accent} stroke-width="1" />
+        <text x="304" y="229" fill={F.accent} font-size="7" font-family="var(--font-sans)" opacity="0.5">Say what you need...</text>
+        <circle cx="432" cy="225" r="7" fill={F.accent} />
+        <path d="M432 229 L432 222 M429 224 L432 221 L435 224" stroke="white" stroke-width="1.2" stroke-linecap="round" fill="none" />
+        {/* Label */}
+        <text x="350" y="180" text-anchor="middle" fill={F.accent} font-size="7" font-family="var(--font-sans)">Ask → Get exactly what you need</text>
+
+        {/* Bottom text */}
+        <text x="240" y="300" text-anchor="middle" fill={F.muted} font-size="10" font-family="var(--font-sans)">19 patterns coming up</text>
+        <text x="240" y="320" text-anchor="middle" fill={F.muted} font-size="8" font-family="var(--font-sans)">Tables, modals, wizards, voice, trust, accessibility, and more</text>
       </svg>
     ),
 

@@ -68,7 +68,7 @@ const slides = [
   { file: '11-response-history-as-table-of-contents.md', slug: 'response-history-as-toc', title: 'Every Response is a Chapter', order: 19 },
   { file: '12-coexistence-with-existing-patterns.md', slug: 'coexistence-with-existing-patterns', title: 'It Hosts Existing Patterns', order: 20 },
   { file: '12b-section-the-patterns.md', slug: 'section-the-patterns', title: 'The Patterns', order: 21 },
-  { file: '12c-71-patterns.md', slug: '71-patterns', title: '71 Patterns, Five Categories', order: 22 },
+  { file: '12c-71-patterns.md', slug: 'patterns-intro', title: 'What Does This Look Like in Practice?', order: 22 },
   { file: '12e-pattern-02.md', slug: 'pattern-data-table', title: 'Pattern: Data Table', order: 23 },
   { file: '12e-pattern-03.md', slug: 'pattern-multi-step-wizard', title: 'Pattern: Multi-Step Wizard', order: 24 },
   { file: '12e-pattern-04.md', slug: 'pattern-share-response', title: 'Pattern: Share Response', order: 25 },
