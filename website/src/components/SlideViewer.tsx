@@ -970,11 +970,47 @@ function SlideIllustration({ order }: { order: number }) {
         <text x="378" y="362" text-anchor="middle" fill={F.accent} font-size="9" font-family="var(--font-sans)">Composed on demand</text>
       </svg>
     ),
+    22: () => (
+      // 71 Patterns overview — grid of category labels
+      <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
+        <text x="240" y="30" text-anchor="middle" fill={F.text} font-size="14" font-family="var(--font-sans)" font-weight="700">71 Patterns Across 14 Categories</text>
+
+        {/* Grid of category pills */}
+        {[
+          ['Established (10)', 'Output & Content (6)', 'Navigation (6)', 'Data Interaction (6)'],
+          ['Workspace (6)', 'Collaboration (6)', 'Forms & Input (6)', 'Feedback & Status (6)'],
+          ['Accessibility (6)', 'Settings (6)', 'AI-Native (5)', 'Trust & Safety (5)'],
+          ['Multimodal (6)', 'Mobile (6)', '', ''],
+        ].map((row, ri) =>
+          row.map((label, ci) => {
+            if (!label) return null;
+            const x = 28 + ci * 114;
+            const y = 52 + ri * 46;
+            const isNew = label.includes('AI-Native') || label.includes('Trust') || label.includes('Multimodal') || label.includes('Mobile');
+            return (
+              <g key={`${ri}-${ci}`}>
+                <rect x={x} y={y} width={108} height={36} rx="6" fill={isNew ? F.accent : F.bg} fill-opacity={isNew ? 0.1 : 1} stroke={isNew ? F.accent : F.border} stroke-width={isNew ? 1.5 : 1} />
+                <text x={x + 54} y={y + 22} text-anchor="middle" fill={isNew ? F.accent : F.text} font-size="8" font-family="var(--font-sans)" font-weight="500">{label}</text>
+              </g>
+            );
+          })
+        )}
+
+        {/* Legend */}
+        <rect x="140" y="244" width="12" height="12" rx="2" fill={F.bg} stroke={F.border} stroke-width="1" />
+        <text x="158" y="254" fill={F.muted} font-size="8" font-family="var(--font-sans)">Adapted from existing</text>
+        <rect x="280" y="244" width="12" height="12" rx="2" fill={F.accent} fill-opacity="0.1" stroke={F.accent} stroke-width="1" />
+        <text x="298" y="254" fill={F.muted} font-size="8" font-family="var(--font-sans)">New for AI interfaces</text>
+
+        {/* Bottom callout */}
+        <text x="240" y="290" text-anchor="middle" fill={F.muted} font-size="9" font-family="var(--font-sans)">Each pattern: how it works today, what is awkward, how it works in the new model, accessibility notes</text>
+      </svg>
+    ),
 
     1: () => (
       // Section divider: The Problem
       <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
-        <text x="240" y="140" text-anchor="middle" fill={F.border} font-size="90" font-family="var(--font-sans)" font-weight="300">I</text>
+        <text x="240" y="140" text-anchor="middle" fill={F.border} font-size="90" font-family="var(--font-sans)" font-weight="700">1</text>
         <text x="240" y="200" text-anchor="middle" fill={F.text} font-size="24" font-family="var(--font-sans)" font-weight="700">The Problem</text>
         <line x1="210" y1="216" x2="270" y2="216" stroke={F.accent} stroke-width="3" stroke-linecap="round" />
         <text x="240" y="248" text-anchor="middle" fill={F.muted} font-size="12" font-family="var(--font-sans)">What's wrong with the interface we've been building for 30 years</text>
@@ -983,7 +1019,7 @@ function SlideIllustration({ order }: { order: number }) {
     5: () => (
       // Section divider: The Model
       <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
-        <text x="240" y="140" text-anchor="middle" fill={F.border} font-size="90" font-family="var(--font-sans)" font-weight="300">II</text>
+        <text x="240" y="140" text-anchor="middle" fill={F.border} font-size="90" font-family="var(--font-sans)" font-weight="700">2</text>
         <text x="240" y="200" text-anchor="middle" fill={F.text} font-size="24" font-family="var(--font-sans)" font-weight="700">The Model</text>
         <line x1="210" y1="216" x2="270" y2="216" stroke={F.accent} stroke-width="3" stroke-linecap="round" />
         <text x="240" y="248" text-anchor="middle" fill={F.muted} font-size="12" font-family="var(--font-sans)">A new spatial architecture built from the prompt up</text>
@@ -992,7 +1028,7 @@ function SlideIllustration({ order }: { order: number }) {
     11: () => (
       // Section divider: The AI Layer
       <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
-        <text x="240" y="140" text-anchor="middle" fill={F.border} font-size="90" font-family="var(--font-sans)" font-weight="300">III</text>
+        <text x="240" y="140" text-anchor="middle" fill={F.border} font-size="90" font-family="var(--font-sans)" font-weight="700">3</text>
         <text x="240" y="200" text-anchor="middle" fill={F.text} font-size="24" font-family="var(--font-sans)" font-weight="700">The AI Layer</text>
         <line x1="210" y1="216" x2="270" y2="216" stroke={F.accent} stroke-width="3" stroke-linecap="round" />
         <text x="240" y="248" text-anchor="middle" fill={F.muted} font-size="12" font-family="var(--font-sans)">What the AI puts on the canvas and how users keep it</text>
@@ -1001,7 +1037,7 @@ function SlideIllustration({ order }: { order: number }) {
     16: () => (
       // Section divider: Built for Everyone
       <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
-        <text x="240" y="140" text-anchor="middle" fill={F.border} font-size="90" font-family="var(--font-sans)" font-weight="300">IV</text>
+        <text x="240" y="140" text-anchor="middle" fill={F.border} font-size="90" font-family="var(--font-sans)" font-weight="700">4</text>
         <text x="240" y="200" text-anchor="middle" fill={F.text} font-size="24" font-family="var(--font-sans)" font-weight="700">Built for Everyone</text>
         <line x1="210" y1="216" x2="270" y2="216" stroke={F.accent} stroke-width="3" stroke-linecap="round" />
         <text x="240" y="248" text-anchor="middle" fill={F.muted} font-size="12" font-family="var(--font-sans)">Why this model is more accessible by design</text>
@@ -1027,7 +1063,7 @@ export default function SlideViewer({ slides }: Props) {
 
   const slide = slides[current];
   const total = slides.length;
-  const dividerOrders = new Set([1, 5, 11, 16]);
+  const dividerOrders = new Set([1, 5, 11, 16, 21]);
   const isDivider = dividerOrders.has(slide.order);
 
   const prev = useCallback(() => setCurrent(i => Math.max(0, i - 1)), []);
@@ -1162,7 +1198,7 @@ export default function SlideViewer({ slides }: Props) {
         <div class={`flex items-center justify-center ${isFullscreen ? 'flex-1 p-8 md:p-16' : 'py-16 md:py-24 px-6'}`}>
           <div class="text-center max-w-xl">
             <p class={`text-[var(--color-primary)] font-bold mb-4 ${isFullscreen ? 'text-8xl md:text-[10rem]' : 'text-6xl md:text-8xl'}`}>
-              {({1:'1', 5:'2', 11:'3', 16:'4'} as Record<number,string>)[slide.order] || ''}
+              {({1:'1', 5:'2', 11:'3', 16:'4', 21:'5'} as Record<number,string>)[slide.order] || ''}
             </p>
             <h2 class={`font-bold text-[var(--color-primary)] mb-3 ${isFullscreen ? 'text-3xl md:text-5xl' : 'text-2xl md:text-3xl'}`}>
               {slide.title}

@@ -67,6 +67,8 @@ const slides = [
   { file: '10-a-new-landmark-vocabulary.md', slug: 'a-new-landmark-vocabulary', title: 'New Landmarks for a New World', order: 18 },
   { file: '11-response-history-as-table-of-contents.md', slug: 'response-history-as-toc', title: 'Every Response is a Chapter', order: 19 },
   { file: '12-coexistence-with-existing-patterns.md', slug: 'coexistence-with-existing-patterns', title: 'It Hosts Existing Patterns', order: 20 },
+  { file: '12b-section-the-patterns.md', slug: 'section-the-patterns', title: 'The Patterns', order: 21 },
+  { file: '12c-71-patterns.md', slug: '71-patterns', title: '71 Patterns, Five Categories', order: 22 },
 ];
 
 /**
