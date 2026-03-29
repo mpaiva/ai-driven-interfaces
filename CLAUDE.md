@@ -87,5 +87,5 @@ Design file: https://www.figma.com/design/Ssddg83FlaQUKgF5OxYHEz/AI-drive-interf
 
 ## Author
 
-Marcelo Paiva — UX Designer & Accessibility Specialist, ClearCo
+Marcelo Paiva — Head of UX and Accessibility, ClearCo
 Dissertation: "Rethinking the Web Interface for the Age of AI"

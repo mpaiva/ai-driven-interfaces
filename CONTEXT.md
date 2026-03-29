@@ -87,5 +87,5 @@ Use it as the interaction reference when building the React version.
 
 ## Author
 
-Marcelo Paiva — UX Designer & Accessibility Specialist, ClearCompany
+Marcelo Paiva — Head of UX and Accessibility, ClearCo
 Dissertation: "Rethinking the Web Interface for the Age of AI"

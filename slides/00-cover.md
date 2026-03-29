@@ -2,4 +2,4 @@
 
 A new interaction paradigm: bottom-anchored, intent-driven interfaces that build themselves in response to the user.
 
-Marcelo Paiva · UX Designer & Accessibility Specialist · ClearCompany
+Marcelo Paiva · Head of UX and Accessibility · ClearCo
