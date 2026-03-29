@@ -1,6 +1,6 @@
 ---
-title: "The AI Output Canvas"
-order: 6
+title: "A Three-Column Living Canvas"
+order: 7
 slug: "the-ai-output-canvas"
 type: "slide"
 ---
@@ -22,4 +22,4 @@ Column 3: Reserved
 
 ---
 
-*Speaker notes: Separating conversation from workspace. Reserved columns = on-demand surfaces. Never break the output stream.*
+*Speaker notes: 2 min. The key insight: conversation and workspace are separate layers. The center column is the AI talking. The side columns are the user's workspace. They can expand and collapse without interrupting the conversation. Transition: "That is the spatial model. Prompt at the bottom, content upward, controls below, workspace on the sides. Now — what fills the canvas?"*

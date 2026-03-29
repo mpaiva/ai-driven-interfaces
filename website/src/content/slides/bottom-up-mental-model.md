@@ -1,6 +1,6 @@
 ---
-title: "Bottom-Up Mental Model"
-order: 4
+title: "Content Flows Upward"
+order: 5
 slug: "bottom-up-mental-model"
 type: "slide"
 ---
@@ -20,4 +20,4 @@ AI output grows upward from prompt. Dashed arrows = infinite canvas above.
 
 ---
 
-*Speaker notes: Inversion of scroll direction metaphor. Mobile-first thinking applied to desktop. Reading order implications.*
+*Speaker notes: 2 min. Chat apps already work this way — newest at the bottom. We are applying the same logic to the entire application. Reading order for accessibility: DOM order follows visual order bottom-to-top. Transition: "If content grows upward, where do the controls go?"*

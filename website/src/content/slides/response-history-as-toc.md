@@ -1,23 +1,19 @@
 ---
-title: "Response History as TOC"
-order: 11
+title: "Every Response is a Chapter"
+order: 13
 slug: "response-history-as-toc"
 type: "slide"
 ---
 # Every Response is a Chapter
 
-> Section 11 · Accessibility
+> Section 11 · Better Architecture, Not Just Compliance
 
-The left reserved column becomes a live table of contents for all AI responses. Keyboard and screen reader users can jump between conversation turns like chapters in a book.
+The left column becomes a live table of contents for all AI responses. Keyboard and screen reader users can jump between conversation turns like chapters in a book.
 
-Each response section owns its own `<h1>`. The heading is simultaneously the section title and the navigation label. Heading quality is enforced by architecture.
+Each response section owns its own `<h1>`. The heading is simultaneously the section title and the navigation label. Heading quality is enforced by architecture, not by linting rules.
 
----
-
-**Sketch 09 — Three-column layout**
-
-Left column = live TOC. `<ol>` > `<li>` > `<a href>` anchors to sections.
+This means a screen reader user navigating by headings gets the same experience as a sighted user scanning the left panel.
 
 ---
 
-*Speaker notes: `tabindex="-1"` on sections. `<ol>` not `<ul>` — order matters. `<h1>` per response, not per page. New pattern, no current equivalent.*
+*Speaker notes: 2 min. `tabindex="-1"` on sections for programmatic focus. `<ol>` not `<ul>` because order matters. One `<h1>` per response, not one per page. There is no current equivalent to this pattern. Transition: "So if the architecture is new but the components are familiar — what does that mean for existing design systems?"*

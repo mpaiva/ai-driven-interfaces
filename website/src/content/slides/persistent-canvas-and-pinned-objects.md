@@ -1,6 +1,6 @@
 ---
-title: "Persistent Canvas & Pinned Objects"
-order: 8
+title: "Pin It. Keep It. Come Back to It."
+order: 10
 slug: "persistent-canvas-and-pinned-objects"
 type: "slide"
 ---
@@ -20,4 +20,4 @@ Star/pin action sends card to persistent canvas zone.
 
 ---
 
-*Speaker notes: Canvas state vs. conversation state. Multi-object reasoning. Parallel saved-items list for accessibility.*
+*Speaker notes: 2 min. This is the difference between a chatbot and a workspace. Chatbots lose everything when the conversation scrolls away. The canvas keeps things the user chose to keep. For accessibility: pinned items also appear in a parallel list in the left panel. Transition: "We have built a new spatial model. But we need to ask: is it accessible?"*

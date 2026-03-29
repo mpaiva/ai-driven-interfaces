@@ -1,23 +1,19 @@
 ---
-title: "Skip Links Evolved"
-order: 9
+title: "Skip Links Are an Apology"
+order: 11
 slug: "skip-links-evolved"
 type: "slide"
 ---
 # Skip Links Are an Apology
 
-> Section 09 · Accessibility
+> Section 09 · Why This Is Better for Everyone
 
-Skip links exist because top-anchored navigation is in the way. In the bottom-up model, that problem dissolves structurally. The navigation is already below the content.
+Skip links exist because top-anchored navigation is in the way. They are a workaround for bad architecture. In the bottom-up model, that problem dissolves structurally.
 
-Focus lands on the prompt input on page load. There is nothing above it to skip. The architectural fix is the accessibility fix.
+Focus lands on the prompt input on page load. There is nothing above it to skip. The navigation is already below the content.
 
----
-
-**Sketch 05 — Bottom nav bar**
-
-Navigation below content = no barrier. Skip links become orientation tools.
+The old model needs workarounds to be accessible. This model is accessible because of how it is built. That is not a compliance feature. That is better architecture.
 
 ---
 
-*Speaker notes: WCAG 2.4.1 Bypass Blocks. Skip link as workaround vs. architectural fix. New role: landmark navigation shortcuts.*
+*Speaker notes: 2 min. WCAG 2.4.1 Bypass Blocks. Skip links were always a patch, not a solution. The new model eliminates the need. This is the slide that makes accessibility specialists sit up. Transition: "And if the layout is new, we need a new vocabulary to describe it."*

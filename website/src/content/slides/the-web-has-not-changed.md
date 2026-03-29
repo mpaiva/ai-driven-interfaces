@@ -20,4 +20,4 @@ Early thinking: existing layouts, bottom banner vs. top banner
 
 ---
 
-*Speaker notes: Establish the status quo. WIMP paradigm, supply-side architecture, cost of pre-authored interfaces.*
+*Speaker notes: 2 min. Establish the status quo. WIMP paradigm inherited from Xerox PARC in the 1970s. Supply-side architecture: the system broadcasts possibilities and asks the user to locate themselves within them. Transition: "This is what every SaaS app looks like. But there is another way to think about it."*

@@ -1,5 +1,7 @@
 # Rethinking the Web Interface for the Age of AI
 
+Every app you have ever designed uses the same layout. Banner. Navigation. Main content. Footer. What if AI means we don't need any of it?
+
 A new interaction paradigm: bottom-anchored, intent-driven interfaces that build themselves in response to the user.
 
 Marcelo Paiva · Head of UX and Accessibility · ClearCo

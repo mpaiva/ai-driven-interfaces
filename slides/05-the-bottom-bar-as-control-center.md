@@ -18,4 +18,4 @@ Nav item → panel slides up. Context arrives at the user.
 
 ---
 
-*Speaker notes: Mobile patterns (bottom sheets) validated by industry. Fitts's Law. Contextual panel vs. page navigation.*
+*Speaker notes: 2 min. iOS and Android have validated bottom navigation. This extends it from navigation to a full control surface. Panels slide up — they do not replace the canvas. The user never loses context. Transition: "So we have the input at the bottom, controls below, content growing up. What does the full workspace look like?"*
