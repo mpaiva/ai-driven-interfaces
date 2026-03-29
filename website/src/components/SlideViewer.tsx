@@ -72,7 +72,7 @@ function SlideIllustration({ order }: { order: number }) {
   const illustrations: Record<number, () => preact.JSX.Element> = {
     0: () => (
       // Cover: the actual blank slate — matches prototype proportions
-      <svg viewBox="0 0 480 270" class="w-full" aria-hidden="true">
+      <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
         {/* App frame */}
         <rect x="16" y="6" width="448" height="368" rx="10" fill="none" stroke={F.border} stroke-width="1.5" />
 
@@ -128,7 +128,7 @@ function SlideIllustration({ order }: { order: number }) {
     ),
     2: () => (
       // Traditional layout: banner, nav, main, footer
-      <svg viewBox="0 0 480 270" class="w-full" aria-hidden="true">
+      <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
         <text x="240" y="20" text-anchor="middle" fill={F.muted} font-size="10" font-family="var(--font-sans)">Same layout since 1995</text>
         <rect x="60" y="32" width="360" height="322" rx="8" fill="none" stroke={F.border} stroke-width="1.5" />
         {/* Banner */}
@@ -153,7 +153,7 @@ function SlideIllustration({ order }: { order: number }) {
     ),
     3: () => (
       // Supply-Side vs Demand-Side comparison
-      <svg viewBox="0 0 480 270" class="w-full" aria-hidden="true">
+      <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
         {/* === LEFT SIDE: Traditional SaaS === */}
         <rect x="16" y="28" width="196" height="280" rx="8" fill="none" stroke={F.border} stroke-width="1.5" />
 
@@ -238,7 +238,7 @@ function SlideIllustration({ order }: { order: number }) {
     ),
     6: () => (
       // Blank slate: empty canvas, same frame as slide 0
-      <svg viewBox="0 0 480 270" class="w-full" aria-hidden="true">
+      <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
         <rect x="16" y="6" width="448" height="368" rx="10" fill="none" stroke={F.border} stroke-width="1.5" />
 
         {/* Empty canvas — message centered */}
@@ -269,7 +269,7 @@ function SlideIllustration({ order }: { order: number }) {
     ),
     7: () => (
       // Prompt as entry point with conversation starters
-      <svg viewBox="0 0 480 270" class="w-full" aria-hidden="true">
+      <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
         {/* App frame */}
         <rect x="16" y="6" width="448" height="368" rx="10" fill="none" stroke={F.border} stroke-width="1.5" />
 
@@ -320,7 +320,7 @@ function SlideIllustration({ order }: { order: number }) {
     ),
     8: () => (
       // Content flows upward from the prompt
-      <svg viewBox="0 0 480 270" class="w-full" aria-hidden="true">
+      <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
         {/* App frame */}
         <rect x="16" y="6" width="448" height="368" rx="10" fill="none" stroke={F.border} stroke-width="1.5" />
 
@@ -364,7 +364,7 @@ function SlideIllustration({ order }: { order: number }) {
     ),
     9: () => (
       // Bottom bar as control center with panel sliding up, icons in nav
-      <svg viewBox="0 0 480 270" class="w-full" aria-hidden="true">
+      <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
         {/* App frame */}
         <rect x="16" y="6" width="448" height="368" rx="10" fill="none" stroke={F.border} stroke-width="1.5" />
 
@@ -439,7 +439,7 @@ function SlideIllustration({ order }: { order: number }) {
     ),
     10: () => (
       // Three-column canvas with side panels visible
-      <svg viewBox="0 0 480 270" class="w-full" aria-hidden="true">
+      <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
         {/* App frame */}
         <rect x="16" y="6" width="448" height="368" rx="10" fill="none" stroke={F.border} stroke-width="1.5" />
 
@@ -499,7 +499,7 @@ function SlideIllustration({ order }: { order: number }) {
     ),
     12: () => (
       // Transition: What fills the canvas?
-      <svg viewBox="0 0 480 270" class="w-full" aria-hidden="true">
+      <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
         {/* App frame */}
         <rect x="16" y="6" width="448" height="368" rx="10" fill="none" stroke={F.border} stroke-width="1.5" />
 
@@ -546,7 +546,7 @@ function SlideIllustration({ order }: { order: number }) {
     ),
     13: () => (
       // Generative UI: prompt → MCP tool → rendered card
-      <svg viewBox="0 0 480 270" class="w-full" aria-hidden="true">
+      <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
         {/* Step 1: Prompt */}
         <rect x="24" y="314" width="432" height="46" rx="23" fill="none" stroke={F.accent} stroke-width="2" />
         <text x="48" y="342" fill={F.text} font-size="11" font-family="var(--font-sans)">"Show me the top candidate for senior engineer"</text>
@@ -604,7 +604,7 @@ function SlideIllustration({ order }: { order: number }) {
     ),
     14: () => (
       // Pin to canvas — card in center, pinned copy in left panel
-      <svg viewBox="0 0 480 270" class="w-full" aria-hidden="true">
+      <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
         {/* App frame */}
         <rect x="16" y="6" width="448" height="368" rx="10" fill="none" stroke={F.border} stroke-width="1.5" />
 
@@ -670,7 +670,7 @@ function SlideIllustration({ order }: { order: number }) {
     ),
     16: () => (
       // Skip links evolved: side-by-side comparison, old vs new
-      <svg viewBox="0 0 480 270" class="w-full" aria-hidden="true">
+      <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
         {/* Labels */}
         <text x="128" y="20" text-anchor="middle" fill="#b91c1c" font-size="11" font-family="var(--font-sans)" font-weight="600">Traditional layout</text>
         <text x="352" y="20" text-anchor="middle" fill={F.accent} font-size="11" font-family="var(--font-sans)" font-weight="600">Bottom-up layout</text>
@@ -731,7 +731,7 @@ function SlideIllustration({ order }: { order: number }) {
     17: () => (
       // New landmark vocabulary: accurate 5-region layout
       // Three columns on top, full-width prompt bar, full-width control center
-      <svg viewBox="0 0 480 270" class="w-full" aria-hidden="true">
+      <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
         {/* Outer frame */}
         <rect x="30" y="10" width="420" height="330" rx="8" fill="none" stroke={F.border} stroke-width="1.5" />
 
@@ -776,7 +776,7 @@ function SlideIllustration({ order }: { order: number }) {
     ),
     18: () => (
       // Response history as TOC: left panel with numbered anchors
-      <svg viewBox="0 0 480 270" class="w-full" aria-hidden="true">
+      <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
         {/* Left panel — TOC */}
         <rect x="24" y="16" width="144" height="316" rx="8" fill={F.bg} stroke={F.accent} stroke-width="2" />
         <text x="96" y="44" text-anchor="middle" fill={F.accent} font-size="10" font-family="var(--font-sans)" font-weight="600">Response TOC</text>
@@ -814,7 +814,7 @@ function SlideIllustration({ order }: { order: number }) {
     ),
     19: () => (
       // Coexistence: modal floating over the canvas
-      <svg viewBox="0 0 480 270" class="w-full" aria-hidden="true">
+      <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
         {/* Canvas behind (dimmed) */}
         <rect x="36" y="16" width="408" height="300" rx="8" fill="none" stroke={F.border} stroke-width="1.5" opacity="0.4" />
         <rect x="36" y="266" width="408" height="50" rx="8" fill={F.bg} stroke={F.border} stroke-width="1" opacity="0.4" />
@@ -853,7 +853,7 @@ function SlideIllustration({ order }: { order: number }) {
     ),
     4: () => (
       // From pages to canvases: transformation arrow
-      <svg viewBox="0 0 480 270" class="w-full" aria-hidden="true">
+      <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
         {/* Left: old page model */}
         <rect x="24" y="48" width="156" height="254" rx="8" fill="none" stroke={F.border} stroke-width="1.5" />
         <rect x="24" y="48" width="156" height="38" rx="8" fill={F.bg} stroke={F.border} stroke-width="1" />
@@ -901,7 +901,7 @@ function SlideIllustration({ order }: { order: number }) {
 
     1: () => (
       // Section divider: The Problem
-      <svg viewBox="0 0 480 270" class="w-full" aria-hidden="true">
+      <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
         <text x="240" y="140" text-anchor="middle" fill={F.border} font-size="90" font-family="var(--font-sans)" font-weight="300">I</text>
         <text x="240" y="200" text-anchor="middle" fill={F.text} font-size="24" font-family="var(--font-sans)" font-weight="700">The Problem</text>
         <line x1="210" y1="216" x2="270" y2="216" stroke={F.accent} stroke-width="3" stroke-linecap="round" />
@@ -910,7 +910,7 @@ function SlideIllustration({ order }: { order: number }) {
     ),
     5: () => (
       // Section divider: The Model
-      <svg viewBox="0 0 480 270" class="w-full" aria-hidden="true">
+      <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
         <text x="240" y="140" text-anchor="middle" fill={F.border} font-size="90" font-family="var(--font-sans)" font-weight="300">II</text>
         <text x="240" y="200" text-anchor="middle" fill={F.text} font-size="24" font-family="var(--font-sans)" font-weight="700">The Model</text>
         <line x1="210" y1="216" x2="270" y2="216" stroke={F.accent} stroke-width="3" stroke-linecap="round" />
@@ -919,7 +919,7 @@ function SlideIllustration({ order }: { order: number }) {
     ),
     11: () => (
       // Section divider: The AI Layer
-      <svg viewBox="0 0 480 270" class="w-full" aria-hidden="true">
+      <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
         <text x="240" y="140" text-anchor="middle" fill={F.border} font-size="90" font-family="var(--font-sans)" font-weight="300">III</text>
         <text x="240" y="200" text-anchor="middle" fill={F.text} font-size="24" font-family="var(--font-sans)" font-weight="700">The AI Layer</text>
         <line x1="210" y1="216" x2="270" y2="216" stroke={F.accent} stroke-width="3" stroke-linecap="round" />
@@ -928,7 +928,7 @@ function SlideIllustration({ order }: { order: number }) {
     ),
     15: () => (
       // Section divider: Built for Everyone
-      <svg viewBox="0 0 480 270" class="w-full" aria-hidden="true">
+      <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
         <text x="240" y="140" text-anchor="middle" fill={F.border} font-size="90" font-family="var(--font-sans)" font-weight="300">IV</text>
         <text x="240" y="200" text-anchor="middle" fill={F.text} font-size="24" font-family="var(--font-sans)" font-weight="700">Built for Everyone</text>
         <line x1="210" y1="216" x2="270" y2="216" stroke={F.accent} stroke-width="3" stroke-linecap="round" />
@@ -939,7 +939,7 @@ function SlideIllustration({ order }: { order: number }) {
 
   // Default illustration for slides without a custom one
   const defaultIllustration = () => (
-    <svg viewBox="0 0 480 270" class="w-full" aria-hidden="true">
+    <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
       <rect x="120" y="95" width="240" height="190" rx="10" fill="none" stroke={F.border} stroke-width="1.5" stroke-dasharray="6 3" />
       <text x="240" y="198" text-anchor="middle" fill={F.muted} font-size="13" font-family="var(--font-sans)">Slide {order}</text>
     </svg>
