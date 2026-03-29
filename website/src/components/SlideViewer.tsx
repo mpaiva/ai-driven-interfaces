@@ -54,7 +54,7 @@ function SlideIllustration({ order }: { order: number }) {
         <text x={x0 + 30} y={y + 18} fill={F.muted} font-size="7" font-family="var(--font-sans)">{placeholder}</text>
         {/* Send button */}
         <circle cx={x0 + 346} cy={y + 14} r="9" fill={F.accent} />
-        <path d={`M${x0 + 343} ${y + 14} L${x0 + 349} ${y + 14} M${x0 + 346} ${y + 11} L${x0 + 346} ${y + 17}`} stroke="white" stroke-width="1.5" />
+        <path d={`M${x0 + 346} ${y + 18} L${x0 + 346} ${y + 10} M${x0 + 343} ${y + 13} L${x0 + 346} ${y + 9} L${x0 + 349} ${y + 13}`} stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
       </g>
     );
   }
@@ -394,7 +394,7 @@ function SlideIllustration({ order }: { order: number }) {
         <rect x="24" y="314" width="432" height="46" rx="23" fill="none" stroke={F.accent} stroke-width="2" />
         <text x="48" y="342" fill={F.text} font-size="11" font-family="var(--font-sans)">"Show me the top candidate for senior engineer"</text>
         <circle cx="434" cy="337" r="13" fill={F.accent} />
-        <path d="M430 337 L438 337 M434 333 L434 341" stroke="white" stroke-width="1.5" />
+        <path d="M434 342 L434 333 M430 336 L434 332 L438 336" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
 
         {/* Arrow up from prompt */}
         <path d="M240 308 L240 284" stroke={F.accent} stroke-width="1.5" />
