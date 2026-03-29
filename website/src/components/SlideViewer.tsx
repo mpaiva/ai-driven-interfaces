@@ -118,22 +118,61 @@ function SlideIllustration({ order }: { order: number }) {
       </svg>
     ),
     7: () => (
-      // Generative UI: AI composes a card
-      <svg viewBox="0 0 400 240" class="w-full" aria-hidden="true">
-        <rect x="120" y="30" width="160" height="120" rx="8" fill="none" stroke={shared.accent} stroke-width="2" />
-        <circle cx="160" cy="65" r="16" fill={shared.bg} stroke={shared.border} stroke-width="1.5" />
-        <text x="160" y="69" text-anchor="middle" fill={shared.muted} font-size="10">MP</text>
-        <text x="190" y="60" fill={shared.text} font-size="10" font-family="var(--font-sans)" font-weight="600">Maria P.</text>
-        <text x="190" y="74" fill={shared.muted} font-size="8" font-family="var(--font-sans)">Sr. Engineer · 94% match</text>
-        <rect x="136" y="92" width="50" height="18" rx="9" fill={shared.accent} opacity="0.15" />
-        <text x="161" y="104" text-anchor="middle" fill={shared.accent} font-size="8" font-family="var(--font-sans)">React</text>
-        <rect x="192" y="92" width="38" height="18" rx="9" fill={shared.accent} opacity="0.15" />
-        <text x="211" y="104" text-anchor="middle" fill={shared.accent} font-size="8" font-family="var(--font-sans)">Go</text>
-        <rect x="236" y="92" width="30" height="18" rx="9" fill={shared.accent} opacity="0.15" />
-        <text x="251" y="104" text-anchor="middle" fill={shared.accent} font-size="8" font-family="var(--font-sans)">AI</text>
-        <text x="136" y="140" fill={shared.muted} font-size="8" font-family="var(--font-sans)">Available in 2 weeks</text>
-        <path d="M200 170 L200 190" stroke={shared.accent} stroke-width="1.5" stroke-dasharray="3 2" />
-        <text x="200" y="208" text-anchor="middle" fill={shared.accent} font-size="9" font-family="var(--font-sans)">AI composed this from live data</text>
+      // Generative UI: prompt → MCP tool → rendered card
+      <svg viewBox="0 0 400 280" class="w-full" aria-hidden="true">
+        {/* Step 1: Prompt */}
+        <rect x="20" y="230" width="360" height="34" rx="17" fill="none" stroke={shared.accent} stroke-width="2" />
+        <text x="40" y="251" fill={shared.text} font-size="10" font-family="var(--font-sans)">"Show me the top candidate for senior engineer"</text>
+        <circle cx="362" cy="247" r="10" fill={shared.accent} />
+        <path d="M358 247 L366 247 M362 243 L362 251" stroke="white" stroke-width="1.5" />
+
+        {/* Arrow up from prompt */}
+        <path d="M200 226 L200 206" stroke={shared.accent} stroke-width="1.5" />
+        <path d="M196 210 L200 202 L204 210" fill="none" stroke={shared.accent} stroke-width="1.5" />
+
+        {/* Step 2: MCP tool call */}
+        <rect x="120" y="174" width="160" height="26" rx="4" fill={shared.bg} stroke={shared.border} stroke-width="1.5" />
+        <text x="134" y="191" fill={shared.accent} font-size="8" font-family="var(--font-mono)">MCP</text>
+        <text x="162" y="191" fill={shared.muted} font-size="8" font-family="var(--font-sans)">→ fetch candidate data</text>
+
+        {/* Arrow up from MCP to card */}
+        <path d="M200 170 L200 150" stroke={shared.accent} stroke-width="1.5" />
+        <path d="M196 154 L200 146 L204 154" fill="none" stroke={shared.accent} stroke-width="1.5" />
+
+        {/* Step 3: Rendered card — the main visual */}
+        <rect x="40" y="10" width="320" height="134" rx="10" fill="none" stroke={shared.accent} stroke-width="2" />
+
+        {/* Card header with avatar */}
+        <circle cx="80" cy="46" r="20" fill={shared.bg} stroke={shared.border} stroke-width="1.5" />
+        <text x="80" y="51" text-anchor="middle" fill={shared.accent} font-size="13" font-family="var(--font-sans)" font-weight="600">MP</text>
+        <text x="112" y="38" fill={shared.text} font-size="13" font-family="var(--font-sans)" font-weight="700">Maria Pereira</text>
+        <text x="112" y="54" fill={shared.muted} font-size="10" font-family="var(--font-sans)">Sr. Engineer · 94% match</text>
+
+        {/* Progress bar for match score */}
+        <rect x="112" y="62" width="120" height="5" rx="2.5" fill={shared.border} opacity="0.4" />
+        <rect x="112" y="62" width="113" height="5" rx="2.5" fill={shared.accent} />
+
+        {/* Skill pills */}
+        <rect x="58" y="82" width="56" height="22" rx="11" fill={shared.accent} opacity="0.12" />
+        <text x="86" y="97" text-anchor="middle" fill={shared.accent} font-size="9" font-family="var(--font-sans)">React</text>
+        <rect x="120" y="82" width="38" height="22" rx="11" fill={shared.accent} opacity="0.12" />
+        <text x="139" y="97" text-anchor="middle" fill={shared.accent} font-size="9" font-family="var(--font-sans)">Go</text>
+        <rect x="164" y="82" width="62" height="22" rx="11" fill={shared.accent} opacity="0.12" />
+        <text x="195" y="97" text-anchor="middle" fill={shared.accent} font-size="9" font-family="var(--font-sans)">Python</text>
+        <rect x="232" y="82" width="36" height="22" rx="11" fill={shared.accent} opacity="0.12" />
+        <text x="250" y="97" text-anchor="middle" fill={shared.accent} font-size="9" font-family="var(--font-sans)">AI</text>
+        <rect x="274" y="82" width="70" height="22" rx="11" fill={shared.accent} opacity="0.12" />
+        <text x="309" y="97" text-anchor="middle" fill={shared.accent} font-size="9" font-family="var(--font-sans)">TypeScript</text>
+
+        {/* Footer row */}
+        <line x1="58" y1="114" x2="342" y2="114" stroke={shared.border} stroke-width="1" />
+        <text x="58" y="132" fill={shared.muted} font-size="9" font-family="var(--font-sans)">Available in 2 weeks</text>
+
+        {/* Action buttons */}
+        <rect x="262" y="120" width="44" height="18" rx="9" fill="none" stroke={shared.accent} stroke-width="1" />
+        <text x="284" y="133" text-anchor="middle" fill={shared.accent} font-size="8" font-family="var(--font-sans)">Pin</text>
+        <rect x="310" y="120" width="32" height="18" rx="9" fill={shared.accent} />
+        <text x="326" y="133" text-anchor="middle" fill="white" font-size="8" font-family="var(--font-sans)">View</text>
       </svg>
     ),
     8: () => (
