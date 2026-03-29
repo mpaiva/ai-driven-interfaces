@@ -597,44 +597,49 @@ function SlideIllustration({ order }: { order: number }) {
       </svg>
     ),
     10: () => (
-      // New landmark vocabulary: 5-region layout with HTML labels
+      // New landmark vocabulary: accurate 5-region layout
+      // Three columns on top, full-width prompt bar, full-width control center
       <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
-        {/* Frame */}
-        <rect x="72" y="14" width="336" height="308" rx="8" fill="none" stroke={F.border} stroke-width="1.5" />
+        {/* Outer frame */}
+        <rect x="30" y="10" width="420" height="330" rx="8" fill="none" stroke={F.border} stroke-width="1.5" />
+
+        {/* === Row 1: Three columns (top area) === */}
 
         {/* Left panel */}
-        <rect x="72" y="14" width="84" height="248" rx="8" fill={F.bg} stroke={F.border} stroke-width="1.5" />
-        <text x="114" y="78" text-anchor="middle" fill={F.muted} font-size="8" font-family="var(--font-mono)">&lt;section&gt;</text>
-        <text x="114" y="96" text-anchor="middle" fill={F.text} font-size="9" font-family="var(--font-sans)" font-weight="500">Left panel</text>
-        <text x="114" y="114" text-anchor="middle" fill={F.muted} font-size="7.5" font-family="var(--font-sans)">Pins &amp; TOC</text>
+        <rect x="30" y="10" width="100" height="230" rx="8" fill={F.bg} stroke={F.border} stroke-width="1.5" />
+        <text x="80" y="55" text-anchor="middle" fill={F.muted} font-size="8" font-family="var(--font-mono)">&lt;section&gt;</text>
+        <text x="80" y="74" text-anchor="middle" fill={F.text} font-size="10" font-family="var(--font-sans)" font-weight="600">Left panel</text>
+        <text x="80" y="92" text-anchor="middle" fill={F.muted} font-size="8" font-family="var(--font-sans)">aria-label=</text>
+        <text x="80" y="104" text-anchor="middle" fill={F.muted} font-size="8" font-family="var(--font-sans)">"Left panel"</text>
+        <text x="80" y="130" text-anchor="middle" fill={F.muted} font-size="8" font-family="var(--font-sans)">TOC + Pins</text>
 
-        {/* Center: AI output (main) */}
-        <rect x="160" y="14" width="164" height="248" rx="0" fill="none" stroke={F.accent} stroke-width="2" />
-        <text x="242" y="78" text-anchor="middle" fill={F.accent} font-size="8" font-family="var(--font-mono)">&lt;main&gt;</text>
-        <text x="242" y="98" text-anchor="middle" fill={F.accent} font-size="10" font-family="var(--font-sans)" font-weight="600">AI Output</text>
-        <text x="242" y="116" text-anchor="middle" fill={F.muted} font-size="7.5" font-family="var(--font-sans)">aria-label="AI output"</text>
+        {/* Center: AI output */}
+        <rect x="134" y="10" width="212" height="230" rx="0" fill="none" stroke={F.accent} stroke-width="2" />
+        <text x="240" y="55" text-anchor="middle" fill={F.accent} font-size="9" font-family="var(--font-mono)" font-weight="600">&lt;main&gt;</text>
+        <text x="240" y="76" text-anchor="middle" fill={F.accent} font-size="12" font-family="var(--font-sans)" font-weight="700">AI Output</text>
+        <text x="240" y="96" text-anchor="middle" fill={F.muted} font-size="8" font-family="var(--font-sans)">aria-label="AI output"</text>
+        <text x="240" y="130" text-anchor="middle" fill={F.muted} font-size="8" font-family="var(--font-sans)">Response stream</text>
 
         {/* Right panel */}
-        <rect x="328" y="14" width="80" height="248" rx="8" fill={F.bg} stroke={F.border} stroke-width="1.5" />
-        <text x="368" y="78" text-anchor="middle" fill={F.muted} font-size="8" font-family="var(--font-mono)">&lt;section&gt;</text>
-        <text x="368" y="96" text-anchor="middle" fill={F.text} font-size="9" font-family="var(--font-sans)" font-weight="500">Right panel</text>
-        <text x="368" y="114" text-anchor="middle" fill={F.muted} font-size="7.5" font-family="var(--font-sans)">Filters</text>
+        <rect x="350" y="10" width="100" height="230" rx="8" fill={F.bg} stroke={F.border} stroke-width="1.5" />
+        <text x="400" y="55" text-anchor="middle" fill={F.muted} font-size="8" font-family="var(--font-mono)">&lt;section&gt;</text>
+        <text x="400" y="74" text-anchor="middle" fill={F.text} font-size="10" font-family="var(--font-sans)" font-weight="600">Right panel</text>
+        <text x="400" y="92" text-anchor="middle" fill={F.muted} font-size="8" font-family="var(--font-sans)">aria-label=</text>
+        <text x="400" y="104" text-anchor="middle" fill={F.muted} font-size="8" font-family="var(--font-sans)">"Right panel"</text>
+        <text x="400" y="130" text-anchor="middle" fill={F.muted} font-size="8" font-family="var(--font-sans)">Filters</text>
 
-        {/* Prompt input */}
-        <rect x="160" y="268" width="164" height="54" rx="8" fill="none" stroke={F.accent} stroke-width="1.5" />
-        <text x="242" y="290" text-anchor="middle" fill={F.muted} font-size="8" font-family="var(--font-mono)">&lt;section&gt;</text>
-        <text x="242" y="308" text-anchor="middle" fill={F.text} font-size="9" font-family="var(--font-sans)" font-weight="500">Prompt input</text>
+        {/* === Row 2: Prompt input — full width === */}
+        <rect x="30" y="244" width="420" height="48" rx="0" fill="none" stroke={F.accent} stroke-width="1.5" />
+        <text x="240" y="265" text-anchor="middle" fill={F.accent} font-size="8" font-family="var(--font-mono)">&lt;section aria-label="Prompt input"&gt;</text>
+        <text x="240" y="282" text-anchor="middle" fill={F.text} font-size="10" font-family="var(--font-sans)" font-weight="600">Prompt input</text>
 
-        {/* Bottom bar / control center */}
-        <rect x="72" y="268" width="84" height="54" rx="8" fill={F.bg} stroke={F.accent} stroke-width="1.5" />
-        <text x="114" y="290" text-anchor="middle" fill={F.accent} font-size="8" font-family="var(--font-mono)">&lt;nav&gt;</text>
-        <text x="114" y="306" text-anchor="middle" fill={F.accent} font-size="8" font-family="var(--font-sans)" font-weight="500">Control</text>
-
-        <rect x="328" y="268" width="80" height="54" rx="8" fill={F.bg} stroke={F.border} stroke-width="1" />
-        <text x="368" y="300" text-anchor="middle" fill={F.muted} font-size="8" font-family="var(--font-sans)">User</text>
+        {/* === Row 3: Control center — full width === */}
+        <rect x="30" y="296" width="420" height="44" rx="8" fill={F.bg} stroke={F.accent} stroke-width="1.5" />
+        <text x="240" y="314" text-anchor="middle" fill={F.accent} font-size="8" font-family="var(--font-mono)">&lt;nav aria-label="Control center"&gt;</text>
+        <text x="240" y="332" text-anchor="middle" fill={F.accent} font-size="10" font-family="var(--font-sans)" font-weight="600">Control center — navigation, notifications, session</text>
 
         {/* Callout */}
-        <text x="240" y="360" text-anchor="middle" fill={F.text} font-size="10" font-family="var(--font-sans)">No &lt;header&gt; or &lt;footer&gt; — only &lt;section&gt; with aria-label</text>
+        <text x="240" y="366" text-anchor="middle" fill={F.text} font-size="10" font-family="var(--font-sans)">No &lt;header&gt; or &lt;footer&gt; — only &lt;section&gt; and &lt;nav&gt; with aria-label</text>
       </svg>
     ),
     11: () => (
