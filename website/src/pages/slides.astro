@@ -2,16 +2,17 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Sidebar from '../components/Sidebar.astro';
 import MobileNav from '../components/MobileNav.astro';
-import { getCollection, render } from 'astro:content';
+import SlideViewer from '../components/SlideViewer.tsx';
+import { getCollection } from 'astro:content';
 
-const slides = (await getCollection('slides')).sort((a, b) => a.data.order - b.data.order);
+const slideEntries = (await getCollection('slides')).sort((a, b) => a.data.order - b.data.order);
 
-const rendered = await Promise.all(
-  slides.map(async (slide) => {
-    const { Content } = await render(slide);
-    return { ...slide.data, Content };
-  })
-);
+// Pass raw markdown content and metadata to the Preact island
+const slides = slideEntries.map((s) => ({
+  order: s.data.order,
+  title: s.data.title,
+  content: s.body || '',
+}));
 ---
 
 <BaseLayout title="Slides" description="The whole argument in 14 slides. Good for sharing or getting the idea quickly.">
@@ -20,25 +21,13 @@ const rendered = await Promise.all(
     <Sidebar currentSlug="/slides" />
     <main id="main-content" class="flex-1 min-w-0" role="main">
       <div class="max-w-4xl mx-auto px-6 py-12 lg:px-8">
-        <header class="mb-10">
-          <p class="text-sm font-medium text-(--color-accent) mb-2">Explore</p>
+        <header class="mb-8">
+          <p class="text-sm font-medium text-(--color-accent) mb-2">Try it</p>
           <h1 class="text-3xl md:text-4xl font-bold tracking-tight text-(--color-primary)">Slides</h1>
           <p class="mt-3 text-lg text-(--color-text-muted)">The short version. 14 slides that walk through the whole argument from problem to proposal.</p>
         </header>
 
-        <div class="space-y-12">
-          {rendered.map(({ title, order, Content }) => (
-            <article
-              class="p-8 rounded-xl border border-(--color-border) bg-(--color-surface-alt)"
-              id={`slide-${order}`}
-            >
-              <p class="text-xs font-medium text-(--color-accent) mb-2">Slide {order}</p>
-              <div class="prose prose-lg max-w-none prose-headings:text-(--color-primary) prose-a:text-(--color-accent) prose-blockquote:border-(--color-accent)">
-                <Content />
-              </div>
-            </article>
-          ))}
-        </div>
+        <SlideViewer slides={slides} client:load />
       </div>
     </main>
   </div>
