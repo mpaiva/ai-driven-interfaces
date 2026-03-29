@@ -1,6 +1,5 @@
 ---
 import { getCollection } from 'astro:content';
-import ThemeToggle from './ThemeToggle.astro';
 
 interface Props {
   currentSlug: string;
@@ -23,14 +22,11 @@ const toolLinks = [
 ---
 
 <aside class="hidden lg:flex flex-col w-72 shrink-0 border-r border-(--color-border) bg-(--color-surface-alt) h-screen sticky top-0 overflow-y-auto">
-  <div class="p-6 flex items-center justify-between">
-    <div>
-      <a href="/" class="block text-lg font-bold text-(--color-primary) hover:text-(--color-accent) transition-colors">
-        AI Interface Thesis
-      </a>
-      <p class="text-xs text-(--color-text-muted) mt-1">by Marcelo Paiva</p>
-    </div>
-    <ThemeToggle />
+  <div class="p-6">
+    <a href="/" class="block text-lg font-bold text-(--color-primary) hover:text-(--color-accent) transition-colors">
+      AI Interface Thesis
+    </a>
+    <p class="text-xs text-(--color-text-muted) mt-1">by Marcelo Paiva</p>
   </div>
 
   <nav aria-label="Site navigation" class="flex-1 px-4 pb-6">

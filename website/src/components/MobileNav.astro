@@ -1,6 +1,5 @@
 ---
 import { getCollection } from 'astro:content';
-import ThemeToggle from './ThemeToggle.astro';
 
 interface Props {
   currentSlug: string;
@@ -25,7 +24,6 @@ const toolLinks = [
 <div class="lg:hidden sticky top-0 z-40 flex items-center justify-between px-4 py-3 border-b border-(--color-border) bg-(--color-surface)">
   <a href="/" class="text-sm font-bold text-(--color-primary)">AI Interface Thesis</a>
   <div class="flex items-center gap-2">
-    <ThemeToggle />
     <button
       id="mobile-menu-btn"
       type="button"

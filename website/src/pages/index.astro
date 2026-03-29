@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ThemeToggle from '../components/ThemeToggle.astro';
 import { getCollection } from 'astro:content';
 
 const chapters = (await getCollection('chapters')).sort((a, b) => a.data.order - b.data.order);
@@ -9,10 +8,7 @@ const chapters = (await getCollection('chapters')).sort((a, b) => a.data.order -
 <BaseLayout title="AI Interface Thesis" description="Rethinking the Web Interface for the Age of AI — a UX dissertation proposing a bottom-up, prompt-driven interface model.">
   <main id="main-content" class="min-h-screen flex flex-col">
     <!-- Hero -->
-    <header class="flex-1 flex items-center justify-center px-6 py-24 relative">
-      <div class="absolute top-4 right-4">
-        <ThemeToggle />
-      </div>
+    <header class="flex-1 flex items-center justify-center px-6 py-24">
       <div class="max-w-3xl text-center">
         <p class="text-sm font-medium uppercase tracking-widest text-(--color-accent) mb-4">A UX Dissertation</p>
         <h1 class="text-4xl md:text-6xl font-bold tracking-tight text-(--color-primary) leading-tight">
