@@ -1234,42 +1234,66 @@ function SlideIllustration({ order }: { order: number }) {
       </svg>
     ),
     27: () => (
-      // Breadcrumb — Today: breadcrumb trail. New: TOC in left panel
+      // Breadcrumb — Today: page with breadcrumb. New: TOC + response sections
       <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
         <text x="115" y="24" text-anchor="middle" fill={F.muted} font-size="9" font-family="var(--font-sans)" font-weight="600">Today</text>
         <rect x="16" y="34" width="198" height="260" rx="6" fill="none" stroke={F.border} stroke-width="1.2" />
-        {/* Breadcrumb trail */}
-        <rect x="30" y="50" width="170" height="20" rx="3" fill={F.bg} stroke={F.border} stroke-width="0.8" />
-        <text x="42" y="64" fill={F.muted} font-size="7" font-family="var(--font-sans)">Home</text>
-        <text x="72" y="64" fill={F.border} font-size="7" font-family="var(--font-sans)">›</text>
-        <text x="84" y="64" fill={F.muted} font-size="7" font-family="var(--font-sans)">Jobs</text>
-        <text x="108" y="64" fill={F.border} font-size="7" font-family="var(--font-sans)">›</text>
-        <text x="120" y="64" fill={F.text} font-size="7" font-family="var(--font-sans)" font-weight="600">Senior Eng</text>
+        {/* Header bar */}
+        <rect x="16" y="34" width="198" height="20" rx="6" fill={F.bg} stroke={F.border} stroke-width="0.8" />
+        <text x="32" y="48" fill={F.muted} font-size="6" font-family="var(--font-sans)">Logo</text>
+        {/* Nav bar */}
+        <rect x="16" y="56" width="198" height="16" fill={F.bg} stroke={F.border} stroke-width="0.5" />
+        {['Dashboard','Jobs','Reports'].map((n, i) => (
+          <text key={i} x={52 + i * 60} y={67} text-anchor="middle" fill={F.muted} font-size="5.5" font-family="var(--font-sans)">{n}</text>
+        ))}
+        {/* Breadcrumb */}
+        <rect x="26" y="80" width="178" height="16" rx="2" fill={F.bg} stroke={F.border} stroke-width="0.5" />
+        <text x="36" y="91" fill={F.muted} font-size="6" font-family="var(--font-sans)">Home</text>
+        <text x="62" y="91" fill={F.border} font-size="6">›</text>
+        <text x="72" y="91" fill={F.muted} font-size="6" font-family="var(--font-sans)">Jobs</text>
+        <text x="92" y="91" fill={F.border} font-size="6">›</text>
+        <text x="102" y="91" fill={F.text} font-size="6" font-family="var(--font-sans)" font-weight="600">Senior Eng</text>
         {/* Page content */}
-        <rect x="30" y="80" width="170" height="180" rx="4" fill="none" stroke={F.border} stroke-width="1" stroke-dasharray="4 2" />
-        <text x="115" y="170" text-anchor="middle" fill={F.muted} font-size="8" font-family="var(--font-sans)">Hierarchical location</text>
+        <text x="32" y="118" fill={F.text} font-size="8" font-family="var(--font-sans)" font-weight="600">Senior Engineer</text>
+        <rect x="26" y="126" width="170" height="6" rx="2" fill={F.border} opacity="0.2" />
+        <rect x="26" y="138" width="140" height="6" rx="2" fill={F.border} opacity="0.15" />
+        <rect x="26" y="150" width="160" height="6" rx="2" fill={F.border} opacity="0.15" />
+        <rect x="26" y="168" width="80" height="50" rx="3" fill="none" stroke={F.border} stroke-width="0.8" />
+        <rect x="116" y="168" width="80" height="50" rx="3" fill="none" stroke={F.border} stroke-width="0.8" />
+        <text x="115" y="258" text-anchor="middle" fill={F.muted} font-size="7" font-family="var(--font-sans)">User navigated here through pages</text>
 
         <text x="240" y="170" text-anchor="middle" fill={F.muted} font-size="18" font-family="var(--font-sans)">→</text>
 
         <text x="365" y="24" text-anchor="middle" fill={F.accent} font-size="9" font-family="var(--font-sans)" font-weight="600">New</text>
         <rect x="266" y="34" width="198" height="260" rx="6" fill="none" stroke={F.accent} stroke-width="1.5" />
-        {/* Left panel TOC */}
-        <rect x="272" y="44" width="60" height="230" rx="4" fill={F.bg} stroke={F.accent} stroke-width="1" />
-        <text x="302" y="60" text-anchor="middle" fill={F.accent} font-size="6" font-family="var(--font-sans)" font-weight="600">TOC</text>
-        {['Roles','Pipeline','Schedule','Senior Eng'].map((l, i) => (
+
+        {/* Left panel: TOC */}
+        <rect x="272" y="40" width="62" height="214" rx="4" fill={F.bg} stroke={F.accent} stroke-width="1" />
+        <text x="303" y="56" text-anchor="middle" fill={F.accent} font-size="6" font-family="var(--font-sans)" font-weight="600">Responses</text>
+        <line x1="278" y1="62" x2="328" y2="62" stroke={F.accent} stroke-width="0.5" opacity="0.3" />
+        {['1. Open roles', '2. Pipeline', '3. Schedule', '4. Senior Eng'].map((l, i) => (
           <g key={i}>
-            <rect x="278" y={70 + i * 26} width="48" height="18" rx="3" fill={i === 3 ? F.accent : 'none'} fill-opacity={i === 3 ? 0.15 : 0} stroke={i === 3 ? F.accent : F.accent} stroke-width={i === 3 ? 1.2 : 0.6} opacity={i === 3 ? 1 : 0.4} />
-            <text x="302" y={83 + i * 26} text-anchor="middle" fill={F.accent} font-size="6" font-family="var(--font-sans)" font-weight={i === 3 ? '600' : '400'} opacity={i === 3 ? 1 : 0.5}>{l}</text>
+            {i === 3 && <rect x="278" y={66 + i * 22} width="50" height="16" rx="2" fill={F.accent} opacity="0.1" />}
+            <text x="282" y={78 + i * 22} fill={F.accent} font-size="5.5" font-family="var(--font-sans)" font-weight={i === 3 ? '600' : '400'} opacity={i === 3 ? 1 : 0.5}>{l}</text>
           </g>
         ))}
-        {/* Main content */}
-        <rect x="338" y="44" width="120" height="230" rx="4" fill="none" stroke={F.accent} stroke-width="0.8" stroke-dasharray="4 2" opacity="0.3" />
-        <text x="398" y="164" text-anchor="middle" fill={F.accent} font-size="7" font-family="var(--font-sans)">Response sections</text>
-        {/* Prompt bar */}
-        <rect x="276" y="264" width="178" height="20" rx="4" fill="none" stroke={F.accent} stroke-width="0.8" opacity="0.5" />
-        <text x="290" y="278" fill={F.accent} font-size="6" font-family="var(--font-sans)" opacity="0.4">Ask anything...</text>
-        <circle cx="448" cy="274" r="6" fill={F.accent} opacity="0.4" />
-        <path d="M448 278 L448 271 M446 273 L448 270 L450 273" stroke="white" stroke-width="1" stroke-linecap="round" fill="none" />
+
+        {/* Center: Response sections */}
+        <rect x="340" y="40" width="118" height="214" rx="0" fill="none" stroke={F.accent} stroke-width="0.8" opacity="0.3" />
+        {['Open Roles', 'Pipeline', 'Schedule', 'Senior Eng'].map((title, i) => (
+          <g key={i}>
+            <rect x="346" y={48 + i * 50} width="106" height="42" rx="3" fill="none" stroke={i === 3 ? F.accent : F.border} stroke-width={i === 3 ? 1.2 : 0.6} opacity={i === 3 ? 1 : 0.4} />
+            <text x="354" y={62 + i * 50} fill={i === 3 ? F.accent : F.muted} font-size="6" font-family="var(--font-sans)" font-weight="600">{title}</text>
+            <rect x="354" y={68 + i * 50} width="80" height="4" rx="2" fill={i === 3 ? F.accent : F.border} opacity={i === 3 ? 0.2 : 0.15} />
+            <rect x="354" y={76 + i * 50} width="60" height="4" rx="2" fill={i === 3 ? F.accent : F.border} opacity={i === 3 ? 0.15 : 0.1} />
+          </g>
+        ))}
+
+        {/* Prompt bar at bottom */}
+        <rect x="276" y="262" width="178" height="20" rx="4" fill="none" stroke={F.accent} stroke-width="0.8" opacity="0.5" />
+        <text x="290" y="276" fill={F.accent} font-size="6" font-family="var(--font-sans)" opacity="0.4">Ask anything...</text>
+        <circle cx="448" cy="272" r="6" fill={F.accent} opacity="0.4" />
+        <path d="M448 276 L448 269 M446 271 L448 268 L450 271" stroke="white" stroke-width="1" stroke-linecap="round" fill="none" />
       </svg>
     ),
     28: () => (
