@@ -1674,10 +1674,7 @@ function SlideIllustration({ order }: { order: number }) {
         })}
         {/* Live transcript */}
         <text x="365" y="160" text-anchor="middle" fill={F.accent} font-size="8" font-family="var(--font-sans)">"show open engineering..."</text>
-        {/* Submit button */}
-        <rect x="330" y="178" width="70" height="22" rx="11" fill={F.accent} opacity="0.2" stroke={F.accent} stroke-width="0.8" />
-        <text x="365" y="193" text-anchor="middle" fill={F.accent} font-size="7" font-family="var(--font-sans)">Submit</text>
-        <text x="365" y="240" text-anchor="middle" fill={F.accent} font-size="7" font-family="var(--font-sans)">Waveform + live transcript</text>
+        <text x="365" y="200" text-anchor="middle" fill={F.accent} font-size="7" font-family="var(--font-sans)">Waveform + live transcript</text>
         {/* Prompt bar */}
         <rect x="276" y="264" width="178" height="20" rx="4" fill="none" stroke={F.accent} stroke-width="0.8" opacity="0.5" />
         <text x="290" y="278" fill={F.accent} font-size="6" font-family="var(--font-sans)" opacity="0.4">Ask anything...</text>
