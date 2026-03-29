@@ -1459,7 +1459,7 @@ function SlideIllustration({ order }: { order: number }) {
           ['show me pipeline summary', 'tool: analytics'],
         ].map(([label, tool], i) => (
           <g key={i}>
-            <text x="290" y={158 + i * 32} fill={F.accent} font-size="7" font-family="var(--font-sans)" font-weight="600">{label}</text>
+            <text x="290" y={158 + i * 32} fill={F.accent} font-size="7" font-family="var(--font-sans)"><tspan font-weight="700">show me</tspan>{label.replace('show me', '')}</text>
             <rect x="290" y={162 + i * 32} width="60" height="12" rx="6" fill={F.accent} opacity="0.1" />
             <text x="320" y={172 + i * 32} text-anchor="middle" fill={F.accent} font-size="5" font-family="var(--font-mono)">{tool}</text>
           </g>
