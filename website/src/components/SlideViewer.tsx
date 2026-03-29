@@ -1513,40 +1513,53 @@ function SlideIllustration({ order }: { order: number }) {
       </svg>
     ),
     33: () => (
-      // Confidence Indicator — Today: plain response. New: verified badge
+      // Trust Signals — three responses with different trust levels
       <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
         <text x="115" y="24" text-anchor="middle" fill={F.muted} font-size="9" font-family="var(--font-sans)" font-weight="600">Today</text>
         <rect x="16" y="34" width="198" height="260" rx="6" fill="none" stroke={F.border} stroke-width="1.2" />
-        {/* Plain response - no provenance */}
-        <rect x="36" y="70" width="158" height="120" rx="6" fill={F.bg} stroke={F.border} stroke-width="1" />
-        <rect x="48" y="82" width="130" height="8" rx="2" fill={F.border} opacity="0.3" />
-        <rect x="48" y="96" width="100" height="6" rx="2" fill={F.border} opacity="0.2" />
-        <rect x="48" y="108" width="120" height="6" rx="2" fill={F.border} opacity="0.2" />
-        <rect x="48" y="120" width="90" height="6" rx="2" fill={F.border} opacity="0.2" />
-        <rect x="48" y="132" width="110" height="6" rx="2" fill={F.border} opacity="0.15" />
-        <text x="115" y="230" text-anchor="middle" fill={F.muted} font-size="7" font-family="var(--font-sans)">No provenance info</text>
+        {/* Three identical-looking responses */}
+        {[0,1,2].map(i => (
+          <g key={i}>
+            <rect x="32" y={50 + i * 68} width="166" height="56" rx="4" fill={F.bg} stroke={F.border} stroke-width="0.8" />
+            <rect x="44" y={62 + i * 68} width="110" height="6" rx="2" fill={F.border} opacity="0.3" />
+            <rect x="44" y={74 + i * 68} width="130" height="5" rx="2" fill={F.border} opacity="0.2" />
+            <rect x="44" y={84 + i * 68} width="90" height="5" rx="2" fill={F.border} opacity="0.15" />
+          </g>
+        ))}
+        <text x="115" y="272" text-anchor="middle" fill={F.muted} font-size="7" font-family="var(--font-sans)">All responses look the same</text>
+        <text x="115" y="284" text-anchor="middle" fill={F.muted} font-size="6" font-family="var(--font-sans)">No way to know what to trust</text>
 
         <text x="240" y="170" text-anchor="middle" fill={F.muted} font-size="18" font-family="var(--font-sans)">→</text>
 
         <text x="365" y="24" text-anchor="middle" fill={F.accent} font-size="9" font-family="var(--font-sans)" font-weight="600">New</text>
         <rect x="266" y="34" width="198" height="260" rx="6" fill="none" stroke={F.accent} stroke-width="1.5" />
-        {/* Response with badge */}
-        <rect x="280" y="70" width="170" height="120" rx="6" fill={F.bg} stroke={F.accent} stroke-width="1.2" />
-        <rect x="292" y="82" width="130" height="8" rx="2" fill={F.accent} opacity="0.25" />
-        <rect x="292" y="96" width="100" height="6" rx="2" fill={F.accent} opacity="0.15" />
-        <rect x="292" y="108" width="120" height="6" rx="2" fill={F.accent} opacity="0.15" />
-        <rect x="292" y="120" width="90" height="6" rx="2" fill={F.accent} opacity="0.15" />
-        {/* Confidence badge */}
-        <rect x="292" y="148" width="110" height="20" rx="10" fill={F.accent} opacity="0.12" stroke={F.accent} stroke-width="0.8" />
-        <circle cx="306" cy="158" r="5" fill={F.accent} opacity="0.5" />
-        <text x="306" y="161" text-anchor="middle" fill="white" font-size="5" font-family="var(--font-sans)" font-weight="700">✓</text>
-        <text x="354" y="162" text-anchor="middle" fill={F.accent} font-size="7" font-family="var(--font-sans)">Based on verified data</text>
-        <text x="365" y="230" text-anchor="middle" fill={F.accent} font-size="7" font-family="var(--font-sans)">Provenance is visible</text>
+
+        {/* Response 1: Verified */}
+        <rect x="278" y="46" width="174" height="56" rx="4" fill={F.bg} stroke={F.accent} stroke-width="1" />
+        <rect x="290" y="56" width="110" height="6" rx="2" fill={F.accent} opacity="0.2" />
+        <rect x="290" y="68" width="140" height="5" rx="2" fill={F.accent} opacity="0.12" />
+        <rect x="290" y="80" width="90" height="14" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="0.6" />
+        <text x="335" y="90" text-anchor="middle" fill="#16a34a" font-size="6" font-family="var(--font-sans)" font-weight="600">✓ Verified data</text>
+
+        {/* Response 2: Reasoning */}
+        <rect x="278" y="112" width="174" height="56" rx="4" fill={F.bg} stroke={F.accent} stroke-width="1" />
+        <rect x="290" y="122" width="120" height="6" rx="2" fill={F.accent} opacity="0.2" />
+        <rect x="290" y="134" width="140" height="5" rx="2" fill={F.accent} opacity="0.12" />
+        <rect x="290" y="146" width="100" height="14" rx="7" fill="#fef9c3" stroke="#ca8a04" stroke-width="0.6" />
+        <text x="340" y="156" text-anchor="middle" fill="#ca8a04" font-size="6" font-family="var(--font-sans)" font-weight="600">◐ Based on reasoning</text>
+
+        {/* Response 3: Warning */}
+        <rect x="278" y="178" width="174" height="56" rx="4" fill={F.bg} stroke="#ea580c" stroke-width="1" />
+        <rect x="290" y="188" width="100" height="6" rx="2" fill="#ea580c" opacity="0.2" />
+        <rect x="290" y="200" width="130" height="5" rx="2" fill="#ea580c" opacity="0.12" />
+        <rect x="290" y="212" width="82" height="14" rx="7" fill="#fef2f2" stroke="#dc2626" stroke-width="0.6" />
+        <text x="331" y="222" text-anchor="middle" fill="#dc2626" font-size="6" font-family="var(--font-sans)" font-weight="600">⚠ Verify this</text>
+
         {/* Prompt bar */}
-        <rect x="276" y="264" width="178" height="20" rx="4" fill="none" stroke={F.accent} stroke-width="0.8" opacity="0.5" />
-        <text x="290" y="278" fill={F.accent} font-size="6" font-family="var(--font-sans)" opacity="0.4">Ask anything...</text>
-        <circle cx="448" cy="274" r="6" fill={F.accent} opacity="0.4" />
-        <path d="M448 278 L448 271 M446 273 L448 270 L450 273" stroke="white" stroke-width="1" stroke-linecap="round" fill="none" />
+        <rect x="276" y="260" width="178" height="22" rx="4" fill="none" stroke={F.accent} stroke-width="1" />
+        <text x="290" y="275" fill={F.accent} font-size="7" font-family="var(--font-sans)" opacity="0.5">Ask anything...</text>
+        <circle cx="448" cy="271" r="7" fill={F.accent} />
+        <path d="M448 275 L448 268 M445 270 L448 267 L451 270" stroke="white" stroke-width="1.2" stroke-linecap="round" fill="none" />
       </svg>
     ),
     34: () => (
@@ -1626,49 +1639,6 @@ function SlideIllustration({ order }: { order: number }) {
       </svg>
     ),
     36: () => (
-      // Hallucination Warning — Today: all equal. New: targeted warning badge
-      <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
-        <text x="115" y="24" text-anchor="middle" fill={F.muted} font-size="9" font-family="var(--font-sans)" font-weight="600">Today</text>
-        <rect x="16" y="34" width="198" height="260" rx="6" fill="none" stroke={F.border} stroke-width="1.2" />
-        {/* Three identical-looking responses */}
-        {[0,1,2].map(i => (
-          <g key={i}>
-            <rect x="36" y={56 + i * 72} width="158" height="60" rx="6" fill={F.bg} stroke={F.border} stroke-width="1" />
-            <rect x="48" y={68 + i * 72} width="100" height="7" rx="2" fill={F.border} opacity="0.3" />
-            <rect x="48" y={82 + i * 72} width="130" height="6" rx="2" fill={F.border} opacity="0.2" />
-            <rect x="48" y={94 + i * 72} width="90" height="6" rx="2" fill={F.border} opacity="0.2" />
-          </g>
-        ))}
-        <text x="115" y="280" text-anchor="middle" fill={F.muted} font-size="7" font-family="var(--font-sans)">All responses look the same</text>
-
-        <text x="240" y="170" text-anchor="middle" fill={F.muted} font-size="18" font-family="var(--font-sans)">→</text>
-
-        <text x="365" y="24" text-anchor="middle" fill={F.accent} font-size="9" font-family="var(--font-sans)" font-weight="600">New</text>
-        <rect x="266" y="34" width="198" height="260" rx="6" fill="none" stroke={F.accent} stroke-width="1.5" />
-        {/* Normal response */}
-        <rect x="280" y="56" width="170" height="60" rx="6" fill={F.bg} stroke={F.accent} stroke-width="1" />
-        <rect x="292" y="68" width="100" height="7" rx="2" fill={F.accent} opacity="0.2" />
-        <rect x="292" y="82" width="140" height="6" rx="2" fill={F.accent} opacity="0.15" />
-        <rect x="292" y="94" width="90" height="6" rx="2" fill={F.accent} opacity="0.1" />
-        {/* Flagged response with warning */}
-        <rect x="280" y="128" width="170" height="74" rx="6" fill={F.bg} stroke="orange" stroke-width="1.5" />
-        <rect x="292" y="140" width="100" height="7" rx="2" fill="orange" opacity="0.25" />
-        <rect x="292" y="154" width="140" height="6" rx="2" fill="orange" opacity="0.15" />
-        {/* Warning badge */}
-        <rect x="292" y="170" width="80" height="18" rx="9" fill="orange" opacity="0.15" stroke="orange" stroke-width="0.8" />
-        <text x="332" y="183" text-anchor="middle" fill="orange" font-size="7" font-family="var(--font-sans)" font-weight="600">⚠ Verify this</text>
-        {/* Normal response */}
-        <rect x="280" y="214" width="170" height="50" rx="6" fill={F.bg} stroke={F.accent} stroke-width="1" />
-        <rect x="292" y="226" width="100" height="7" rx="2" fill={F.accent} opacity="0.2" />
-        <rect x="292" y="240" width="130" height="6" rx="2" fill={F.accent} opacity="0.15" />
-        {/* Prompt bar */}
-        <rect x="276" y="264" width="178" height="20" rx="4" fill="none" stroke={F.accent} stroke-width="0.8" opacity="0.5" />
-        <text x="290" y="278" fill={F.accent} font-size="6" font-family="var(--font-sans)" opacity="0.4">Ask anything...</text>
-        <circle cx="448" cy="274" r="6" fill={F.accent} opacity="0.4" />
-        <path d="M448 278 L448 271 M446 273 L448 270 L450 273" stroke="white" stroke-width="1" stroke-linecap="round" fill="none" />
-      </svg>
-    ),
-    37: () => (
       // Voice Input — Today: mic button→text field. New: voice surface with waveform
       <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
         <text x="115" y="24" text-anchor="middle" fill={F.muted} font-size="9" font-family="var(--font-sans)" font-weight="600">Today</text>
@@ -1704,7 +1674,7 @@ function SlideIllustration({ order }: { order: number }) {
         <path d="M448 278 L448 271 M446 273 L448 270 L450 273" stroke="white" stroke-width="1" stroke-linecap="round" fill="none" />
       </svg>
     ),
-    38: () => (
+    37: () => (
       // Live Voice Conversation — Today: press-to-talk. New: continuous session
       <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
         <text x="115" y="24" text-anchor="middle" fill={F.muted} font-size="9" font-family="var(--font-sans)" font-weight="600">Today</text>
@@ -1744,7 +1714,7 @@ function SlideIllustration({ order }: { order: number }) {
         <path d="M448 278 L448 271 M446 273 L448 270 L450 273" stroke="white" stroke-width="1" stroke-linecap="round" fill="none" />
       </svg>
     ),
-    39: () => (
+    38: () => (
       // Drag to Prompt — Today: copy-paste. New: drag cards as reference tokens
       <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
         <text x="115" y="24" text-anchor="middle" fill={F.muted} font-size="9" font-family="var(--font-sans)" font-weight="600">Today</text>
@@ -1787,7 +1757,7 @@ function SlideIllustration({ order }: { order: number }) {
         <text x="365" y="220" text-anchor="middle" fill={F.accent} font-size="7" font-family="var(--font-sans)">Drag cards as reference tokens</text>
       </svg>
     ),
-    40: () => (
+    39: () => (
       // Bottom Sheet Snap Points — Today: open/closed. New: peek/half/full
       <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
         <text x="115" y="24" text-anchor="middle" fill={F.muted} font-size="9" font-family="var(--font-sans)" font-weight="600">Today</text>
@@ -1836,7 +1806,7 @@ function SlideIllustration({ order }: { order: number }) {
         <path d="M448 278 L448 271 M446 273 L448 270 L450 273" stroke="white" stroke-width="1" stroke-linecap="round" fill="none" />
       </svg>
     ),
-    41: () => (
+    40: () => (
       // Offline Mode — Today: error screen. New: saved responses + queued prompt
       <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
         <text x="115" y="24" text-anchor="middle" fill={F.muted} font-size="9" font-family="var(--font-sans)" font-weight="600">Today</text>

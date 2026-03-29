@@ -79,15 +79,14 @@ const slides = [
   { file: '12e-pattern-09.md', slug: 'pattern-loading-skeleton', title: 'Pattern: Loading Skeleton', order: 30 },
   { file: '12e-pattern-10.md', slug: 'pattern-prompt-suggestion', title: 'Pattern: Prompt Suggestion', order: 31 },
   { file: '12e-pattern-11.md', slug: 'pattern-follow-up-chips', title: 'Pattern: Follow-Up Chips', order: 32 },
-  { file: '12e-pattern-12.md', slug: 'pattern-confidence-indicator', title: 'Pattern: Confidence Indicator', order: 33 },
+  { file: '12e-pattern-12.md', slug: 'pattern-trust-signals', title: 'Trust Signals: Confidence & Warnings', order: 33 },
   { file: '12e-pattern-13.md', slug: 'pattern-source-attribution', title: 'Pattern: Source Attribution', order: 34 },
   { file: '12e-pattern-14.md', slug: 'pattern-sensitive-action', title: 'Pattern: Sensitive Action Confirmation', order: 35 },
-  { file: '12e-pattern-15.md', slug: 'pattern-hallucination-warning', title: 'Pattern: Hallucination Warning', order: 36 },
-  { file: '12e-pattern-16.md', slug: 'pattern-voice-input', title: 'Pattern: Voice Input', order: 37 },
-  { file: '12e-pattern-17.md', slug: 'pattern-live-voice', title: 'Pattern: Live Voice Conversation', order: 38 },
-  { file: '12e-pattern-18.md', slug: 'pattern-drag-to-prompt', title: 'Pattern: Drag to Prompt', order: 39 },
-  { file: '12e-pattern-19.md', slug: 'pattern-bottom-sheet', title: 'Pattern: Bottom Sheet Snap Points', order: 40 },
-  { file: '12e-pattern-20.md', slug: 'pattern-offline-mode', title: 'Pattern: Offline Mode', order: 41 },
+  { file: '12e-pattern-16.md', slug: 'pattern-voice-input', title: 'Pattern: Voice Input', order: 36 },
+  { file: '12e-pattern-17.md', slug: 'pattern-live-voice', title: 'Pattern: Live Voice Conversation', order: 37 },
+  { file: '12e-pattern-18.md', slug: 'pattern-drag-to-prompt', title: 'Pattern: Drag to Prompt', order: 38 },
+  { file: '12e-pattern-19.md', slug: 'pattern-bottom-sheet', title: 'Pattern: Bottom Sheet Snap Points', order: 39 },
+  { file: '12e-pattern-20.md', slug: 'pattern-offline-mode', title: 'Pattern: Offline Mode', order: 40 },
 ];
 
 /**
