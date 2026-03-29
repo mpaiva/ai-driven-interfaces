@@ -1,0 +1,872 @@
+{
+  "categories": [
+    {
+      "key": "Established",
+      "label": "Established Patterns"
+    },
+    {
+      "key": "A",
+      "label": "Output & Content Actions"
+    },
+    {
+      "key": "B",
+      "label": "Navigation & Wayfinding"
+    },
+    {
+      "key": "C",
+      "label": "Data Interaction"
+    },
+    {
+      "key": "D",
+      "label": "Workspace & Session"
+    },
+    {
+      "key": "E",
+      "label": "Collaboration"
+    },
+    {
+      "key": "F",
+      "label": "Forms & Input"
+    },
+    {
+      "key": "G",
+      "label": "Feedback & Status"
+    },
+    {
+      "key": "H",
+      "label": "Accessibility & Orientation"
+    },
+    {
+      "key": "I",
+      "label": "Settings & Preferences"
+    },
+    {
+      "key": "J",
+      "label": "AI-Native"
+    },
+    {
+      "key": "K",
+      "label": "Trust & Safety"
+    },
+    {
+      "key": "L",
+      "label": "Multimodal Input"
+    },
+    {
+      "key": "M",
+      "label": "Mobile"
+    }
+  ],
+  "patterns": [
+    {
+      "number": 1,
+      "name": "Modal Dialog",
+      "category": "Established",
+      "categoryName": "Established Patterns",
+      "traditional": "A modal dialog is a focused overlay that appears above the current page content, requiring the user to complete a task or make a decision before returning to the page below. It traps keyboard focus within its boundaries and is dismissed by completing the task, cancelling it, or pressing Escape.",
+      "friction": "Modals are typically reached through navigation — the user goes to a page, finds a button, and activates it. This journey is overhead for users who know exactly what they want to do. Modals also suffer from trigger ambiguity: when a modal is dismissed, returning focus to the element that opened it assumes that element is still visible and relevant, which is not always true on a page that may have scrolled or reflowed.",
+      "newModel": "The modal dialog is fully preserved. Its structure, focus management, and interaction contract are unchanged. What changes is how the user arrives at it. A user who types \"create a new requisition\" into the prompt input should have the requisition creation modal open directly, without navigating to a page or locating a button. The AI interprets the intent, determines that this task requires a structured modal form, and opens it. The canvas remains behind the modal, unchanged. On dismissal, focus returns to the prompt input — a stable, always-present target — which is a more reliable focus return point than a button on a page that may have scrolled.",
+      "accessibility": "No changes to the established modal focus contract are required. The prompt input as a focus return target is a new case handled by existing focus management conventions."
+    },
+    {
+      "number": 1,
+      "name": "Share Response Traditional form: Sharing in conventional interfaces means sharing a page URL. The user copies a link, sends it to a colleague, and the colleague lands on the same page — which may look different depending on their role, permissions, or the state of the data.",
+      "category": "A",
+      "categoryName": "Output & Content Actions",
+      "traditional": "",
+      "friction": "Shared URLs share destinations, not states. The recipient sees a generic page, not the specific insight.",
+      "newModel": "Each AI response section has a stable anchor ID. Sharing a response means generating a deep link to that specific section — including the prompt that generated it and the session context needed to reproduce it. The recipient can view the response as a read- only snapshot or replay it in their own session with their own data permissions. The share action is triggered from the response card, not from a browser address bar.",
+      "accessibility": "Share button uses aria-label identifying the response: \"Share Open Requisitions response.\" The generated link dialog follows standard modal focus management."
+    },
+    {
+      "number": 2,
+      "name": "Multi-Step Wizard",
+      "category": "Established",
+      "categoryName": "Established Patterns",
+      "traditional": "A multi-step wizard guides the user through a sequential decision process, typically presented as a series of numbered steps within a modal or a full-page flow. Each step must be completed before the next is accessible.",
+      "friction": "Wizards are often reached through deep navigation. Full- page wizard flows discard the application context entirely, leaving the user disoriented if they need to reference information from elsewhere in the system while completing the wizard.",
+      "newModel": "The multi-step wizard appears as a task surface over the canvas — a modal containing the step sequence — rather than replacing the canvas entirely. The canvas remains behind the wizard, giving the user the option to reference a previously generated response or a pinned card without cancelling the wizard. A \"minimize\" affordance collapses the wizard to the bottom bar as a persistent in-progress indicator. Re-expanding the wizard restores the step and the data entered so far. The user can arrive at the wizard by typing \"onboard a new employee\" — direct conversational access to a task that conventionally requires multiple navigation steps.",
+      "accessibility": "Step indicators should use aria-current=\"step\" on the active step. The minimized wizard state in the bottom bar should announce its presence as a live region update."
+    },
+    {
+      "number": 2,
+      "name": "Print / Export Response Traditional form: Printing captures the current page as rendered — navigation, sidebars, and all. Print stylesheets attempt to suppress non-content elements inconsistently.",
+      "category": "A",
+      "categoryName": "Output & Content Actions",
+      "traditional": "",
+      "friction": "Printed output reflects page layout, not user intent.",
+      "newModel": "Each response section can be printed or exported independently. A print action on a response card triggers a print view containing only that response — heading, text, and generated components — formatted for paper. Export to PDF produces the same content as a downloadable file. Export format is inferred from data type.",
+      "accessibility": "Download confirmation uses the notification zone, not a toast."
+    },
+    {
+      "number": 3,
+      "name": "Data Table",
+      "category": "Established",
+      "categoryName": "Established Patterns",
+      "traditional": "A data table presents structured records in rows and columns, typically with sortable headers, filterable results, pagination, and inline row actions.",
+      "friction": "Data tables are static destinations — the user navigates to a page, the table is pre-loaded with default data, and the user applies filters to narrow it. The table reflects the default state the designer chose, not the user's current need.",
+      "newModel": "The data table is a generated response component. When the user asks \"show me all open requisitions in engineering,\" the AI fetches the relevant data via MCP tools and renders a data table component populated with exactly the results the user asked for. The right reserved column opens automatically to host sort and filter controls when the table is in view. The table carries its full accessibility contract — role=\"table\", column headers with scope=\"col\", aria-sort on sortable columns, and aria-label derived from the query that generated it.",
+      "accessibility": "The table's aria-label should reflect the query: \"Open requisitions — Engineering department, 4 results.\" This gives screen reader users immediate context before they begin navigating the table's cells."
+    },
+    {
+      "number": 3,
+      "name": "Copy to Clipboard Traditional form: Copy is typically implemented on specific fields via a small icon button.",
+      "category": "A",
+      "categoryName": "Output & Content Actions",
+      "traditional": "",
+      "friction": "Copying entire sections requires manual text selection, losing formatting.",
+      "newModel": "Each response card has a format-aware copy action. Text responses copy as plain text or markdown. Data tables copy as tab-separated values. Candidate cards copy as structured summaries. Copy confirmation appears in the notification zone.",
+      "accessibility": "Copy button announces action via aria-live on notification zone. Label specifies what is copied: \"Copy response as markdown.\""
+    },
+    {
+      "number": 4,
+      "name": "Side Drawer",
+      "category": "Established",
+      "categoryName": "Established Patterns",
+      "traditional": "A side drawer is a panel that slides in from the left or right edge of the screen, triggered by a navigation item or contextual action, providing additional detail or configuration without fully replacing the current view.",
+      "friction": "Side drawers overlay the current content, covering a variable portion of the screen. On smaller screens they often cover the entire viewport. They have no consistent spatial relationship to their trigger.",
+      "newModel": "The side drawer is replaced by the reserved column model. Content that would traditionally appear in a side drawer opens in the left or right reserved column — a zone that is part of the canvas structure rather than layered above it. The column expands with a smooth CSS grid transition, pushing the center column rather than overlaying it. For content that genuinely requires a full-width overlay, the traditional drawer remains available, but the column model handles the majority of drawer use cases more cleanly.",
+      "accessibility": "The reserved column panel receives focus when it opens. It is a named section landmark, not a dialog, so it does not trap focus — the user can tab freely between the column, the center output, and the bottom bar."
+    },
+    {
+      "number": 4,
+      "name": "Download as File Traditional form: File download triggered by explicit links, typically producing one pre-defined format.",
+      "category": "A",
+      "categoryName": "Output & Content Actions",
+      "traditional": "",
+      "friction": "Download options defined at build time. User needs beyond defined formats require workarounds.",
+      "newModel": "Download available on any response section containing structured data. Formats determined at runtime — table: CSV/XLSX/PDF; candidate list: PDF report or CSV; text: DOCX or PDF. Notification zone shows download progress.",
+      "accessibility": "Buttons labeled with format and scope: \"Download as CSV.\" Progress uses role=\"progressbar\" with aria-valuenow and aria-valuemax."
+    },
+    {
+      "number": 5,
+      "name": "Toast Notification",
+      "category": "Established",
+      "categoryName": "Established Patterns",
+      "traditional": "A toast is a small, auto-dismissing notification that appears temporarily in a corner of the screen to confirm an action, report a system event, or communicate an error.",
+      "friction": "Toasts have no fixed position. They are dynamically inserted DOM elements, producing unreliable behavior with assistive technologies. They are auto-dismissing, creating time pressure for users who read slowly. They can obscure the content the user is trying to read.",
+      "newModel": "Toasts are replaced entirely by the resident notification zone in the bottom bar. A notification is a permanent DOM element in a named section — populated when active, empty when not. It does not float, does not auto-dismiss without acknowledgment, does not obscure content, and always appears in the same location. The notification zone's aria-live=\"polite\" region announces the notification when the user is not actively interacting.",
+      "accessibility": "Because the notification is a permanent DOM element rather than dynamically inserted, it produces more consistent behavior across screen readers and avoids the common failure mode of live region announcements firing before content is fully rendered."
+    },
+    {
+      "number": 5,
+      "name": "Bookmark / Save Response Traditional form: Browser bookmarks save URLs, not application states.",
+      "category": "A",
+      "categoryName": "Output & Content Actions",
+      "traditional": "",
+      "friction": "Bookmarks save where you were, not what you were seeing.",
+      "newModel": "Bookmarking a response section saves it to the user's persistent session library — available in future sessions, referenceable in future prompts. The saved library persists across sessions and is retrievable via the bottom bar.",
+      "accessibility": "Bookmark toggle uses aria-pressed to communicate state."
+    },
+    {
+      "number": 6,
+      "name": "Form",
+      "category": "Established",
+      "categoryName": "Established Patterns",
+      "traditional": "A form is a structured input surface containing labeled fields, validation feedback, and a submission action. Forms range from simple single-field inputs to complex multi-section records with conditional logic.",
+      "friction": "Forms are reached through navigation and pre-loaded with empty or default values. For simple tasks, the overhead of navigating to a form page is disproportionate to the complexity of the action.",
+      "newModel": "Simple forms appear as inline response components within the center column. When the user asks \"update Maria Silva's start date,\" the AI generates a minimal form component — one or two fields, a save button — directly in the canvas. Complex forms that require structured multi-field input appear as modal task surfaces. The design system's form components are unchanged. The access path is different; the component is the same.",
+      "accessibility": "Inline form components generated by the AI must carry correct label associations (label[for] or aria-labelledby), error message associations (aria-describedby), and required field indicators (aria-required=\"true\"). These must be specified in the component's accessibility contract."
+    },
+    {
+      "number": 6,
+      "name": "Regenerate / Retry Response Traditional form: No conventional equivalent. Native to AI interfaces.",
+      "category": "B",
+      "categoryName": "Navigation & Wayfinding",
+      "traditional": "",
+      "friction": "Most AI interfaces replace the previous response on regeneration, preventing comparison.",
+      "newModel": "Regeneration produces a new response section appended above the original in the center column, not replacing it. Both versions are visible and navigable via the response history TOC. The user can compare them, pin either or both, and reference them in follow-up prompts.",
+      "accessibility": "New response announced via aria-live=\"polite\" on the AI output region. TOC updates immediately to reflect the new entry. --- ###"
+    },
+    {
+      "number": 7,
+      "name": "Empty State",
+      "category": "Established",
+      "categoryName": "Established Patterns",
+      "traditional": "An empty state is the view shown when a page, table, or section has no content — a new user's dashboard before any data exists, a search with no results, an inbox with no messages.",
+      "friction": "Empty states are authored defensively at build time and can only offer generic guidance rather than guidance specific to the user's actual situation.",
+      "newModel": "The blank slate is the application's primary empty state — intentional rather than defensive. The absence of content on first load is not a failure condition but the correct initial state. Conversation starters provide specific, role-aware guidance that a conventional empty state cannot offer. For within-session empty states — a search that returned no results — the AI generates a contextual response explaining the result and offering refined options, rather than displaying a static illustration.",
+      "accessibility": "The blank slate should place focus on the prompt input on load, ensuring screen reader users understand that the interface is ready for input rather than loading or erroring."
+    },
+    {
+      "number": 7,
+      "name": "Breadcrumb Trail Traditional form: Displays current location within the navigation hierarchy.",
+      "category": "B",
+      "categoryName": "Navigation & Wayfinding",
+      "traditional": "",
+      "friction": "Meaningless when the user arrived through conversational query, not navigation.",
+      "newModel": "Replaced by two mechanisms — the response history TOC for temporal orientation and the response h1 for content orientation. Where breadcrumbs are retained in task surfaces during progressive adoption, they remain valid.",
+      "accessibility": "Retained breadcrumbs use nav[aria-label=\"Breadcrumb\"] with ol and aria-current=\"page\" on the last item."
+    },
+    {
+      "number": 8,
+      "name": "Contextual Menu and Dropdown",
+      "category": "Established",
+      "categoryName": "Established Patterns",
+      "traditional": "A contextual menu is a small overlay of actions relevant to a specific object, appearing on right-click or a kebab button. A dropdown presents a list of options for a field or filter.",
+      "friction": "Contextual menus hide their actions until opened, making them invisible to users who do not know to look for them. On touch interfaces, right-click menus are inaccessible.",
+      "newModel": "Contextual menus are replaced by explicit action buttons on AI-generated cards — visible affordances rather than hidden menus. A candidate card has visible action buttons: pin, view full profile, move to next stage. For actions that require a list, the dropdown remains the correct component and is composed into the card by the AI at generation time.",
+      "accessibility": "All action buttons on generated cards must have explicit aria-label values that include the object's name: \"Pin Maria Silva to canvas,\" not just \"Pin.\" This is specified in the component's accessibility contract."
+    },
+    {
+      "number": 8,
+      "name": "Pagination Traditional form: Divides large datasets into discrete pages with navigation controls.",
+      "category": "B",
+      "categoryName": "Navigation & Wayfinding",
+      "traditional": "",
+      "friction": "Interrupts analytical flow. Users must navigate between pages, losing context.",
+      "newModel": "Replaced by conversational refinement — \"show me the next 20 candidates\" rather than clicking \"next page.\" Where pagination is a technical constraint, the data table exposes \"load more\" that appends records in place — not a page navigation.",
+      "accessibility": "Load more buttons use aria-controls pointing to the table they expand. New rows announced via aria-live region adjacent to the table."
+    },
+    {
+      "number": 9,
+      "name": "Tabs",
+      "category": "Established",
+      "categoryName": "Established Patterns",
+      "traditional": "Tabs organize content within a single surface into named sections, allowing the user to switch between them without navigating to a new page. Commonly used to segment a record's details.",
+      "friction": "Tabs in conventional interfaces often duplicate navigation. Content behind inactive tabs is hidden, which can be disorienting for keyboard and screen reader users who expect content to follow DOM order.",
+      "newModel": "The response history TOC replaces tab-based session navigation. Within individual response sections, tabs remain valid for organizing multi-part content — a summary view and a detailed data table of the same results, for example. For record-level tab navigation — different aspects of a candidate record — the AI can generate a tabbed component using the design system's tab implementation.",
+      "accessibility": "Generated tabbed components must correctly associate each tab with its tabpanel via aria-controls and aria-labelledby. Tab keyboard navigation (arrow keys within the tab list, Tab to move to the panel) must be enforced by the component contract."
+    },
+    {
+      "number": 9,
+      "name": "Infinite Scroll Traditional form: Automatically loads content as the user scrolls toward the bottom.",
+      "category": "B",
+      "categoryName": "Navigation & Wayfinding",
+      "traditional": "",
+      "friction": "Downward infinite scroll contradicts the upward direction of the AI canvas.",
+      "newModel": "The response stream already behaves as upward infinite scroll — new content arrives at bottom, older content moves up. For data components with large datasets, infinite scroll loads additional records within the component's own scroll context.",
+      "accessibility": "Infinite scroll components announce loaded content: \"Loaded 20 more results. 60 total.\" A skip link appears when new content is appended."
+    },
+    {
+      "number": 10,
+      "name": "Confirmation Dialog",
+      "category": "Established",
+      "categoryName": "Established Patterns",
+      "traditional": "A confirmation dialog is a modal that asks the user to confirm an irreversible or significant action — deleting a record, sending a message to a large group, publishing a change.",
+      "friction": "Confirmation dialogs are triggered by actions deep in navigation, appearing with no ambient context about what is being confirmed. Users navigating quickly may confirm reflexively without reading carefully.",
+      "newModel": "Confirmation dialogs are triggered by action buttons on AI-generated cards. When the user clicks \"Archive this requisition\" on a generated card, the dialog appears with full context: the card is still visible behind the modal, the description references the specific record by name, and the confirm button's label is specific — \"Archive Senior Engineer requisition\" rather than \"Confirm.\" On confirmation, the dialog dismisses, the AI generates a response confirming the action, and focus returns to the prompt input.",
+      "accessibility": "Confirmation dialogs should use role=\"alertdialog\" rather than role=\"dialog\" to signal urgency to screen reader users. The dialog's aria-describedby should point to the full description of the action, ensuring the complete consequence is announced."
+    },
+    {
+      "number": 10,
+      "name": "Jump to Top / Scroll Anchor Traditional form: Returns user to top of page. Assumes the top is meaningful.",
+      "category": "B",
+      "categoryName": "Navigation & Wayfinding",
+      "traditional": "",
+      "friction": "In a bottom-up interface, the top is the oldest, least relevant content.",
+      "newModel": "\"Jump to latest\" is the meaningful action — returning to the most recent response nearest the prompt input. Appears when the user has scrolled up through history.",
+      "accessibility": "Button uses aria-label=\"Jump to latest response\" and moves focus to the most recent response section on activation."
+    },
+    {
+      "number": 11,
+      "name": "Command Palette (⌘K) Traditional form: Keyboard-triggered overlay for text search across all application actions and destinations.",
+      "category": "B",
+      "categoryName": "Navigation & Wayfinding",
+      "traditional": "",
+      "friction": "Distinct from search and from AI prompts, requiring users to know which to use.",
+      "newModel": "Command palette and AI prompt input converge. The \"/\" trigger activates slash commands that invoke specific application actions directly — /create requisition, /open settings — bypassing the AI's language understanding layer for speed.",
+      "accessibility": "Command suggestion dropdown uses role=\"listbox\" with role=\"option\" items following the ARIA combobox pattern."
+    },
+    {
+      "number": 12,
+      "name": "Search Within Session Traditional form: Browser find-in-page searches rendered text including non-content strings.",
+      "category": "C",
+      "categoryName": "Data Interaction",
+      "traditional": "",
+      "friction": "No semantic understanding of what is being searched.",
+      "newModel": "Session search is triggered via \"/\" command or shortcut. Results are presented in the left panel as a filtered subset of the response history TOC — matching responses highlighted, non-matching ones dimmed. Activating a result moves focus to the corresponding response section.",
+      "accessibility": "Search results use aria-selected on matching TOC items. Count announced via live region: \"3 responses match your search.\" --- ###"
+    },
+    {
+      "number": 13,
+      "name": "Inline Edit Traditional form: Modifies a field directly within a table row or record view.",
+      "category": "C",
+      "categoryName": "Data Interaction",
+      "traditional": "",
+      "friction": "Limited to pre-defined editable fields on pre-authored screens.",
+      "newModel": "Any field in an AI-generated component is inline-editable if the underlying MCP tool supports write operations. The AI marks writable fields with an edit affordance. Editing invokes the appropriate MCP write tool on save.",
+      "accessibility": "Editable fields use role=\"button\" in inactive state with aria-label \"Edit [field name]\". On activation, focus moves to input. On save or cancel, returns to trigger."
+    },
+    {
+      "number": 14,
+      "name": "Bulk Select / Multi-Select Traditional form: Select multiple records and apply a single action to all of them.",
+      "category": "C",
+      "categoryName": "Data Interaction",
+      "traditional": "",
+      "friction": "Bulk actions defined at build time. Users cannot describe bulk actions in natural language.",
+      "newModel": "Bulk selection works conventionally — checkboxes, select all, action bar. New element: \"Ask AI about selected\" triggers a pre-filled prompt referencing selected records. \"Compare these 3 candidates\" combines structured selection with conversational intent.",
+      "accessibility": "Selection count announced live: \"3 candidates selected.\" Action bar appearance announced via aria-live=\"polite\"."
+    },
+    {
+      "number": 15,
+      "name": "Drag and Drop Reorder Traditional form: Changes sequence of items by dragging to a new position.",
+      "category": "C",
+      "categoryName": "Data Interaction",
+      "traditional": "",
+      "friction": "Notoriously difficult to implement accessibly with poor screen reader support.",
+      "newModel": "Available within generated list components where sequence is meaningful. Keyboard alternative always available: arrow key reordering with position announced after each move. Reordering triggers an MCP write tool to persist the new sequence.",
+      "accessibility": "\"Reorder mode active. Use up and down arrows to move. Press Enter to confirm, Escape to cancel.\" Position: \"Moved to position 2 of 5.\""
+    },
+    {
+      "number": 16,
+      "name": "Column Visibility Toggle Traditional form: Show or hide specific table columns to customize the display.",
+      "category": "C",
+      "categoryName": "Data Interaction",
+      "traditional": "",
+      "friction": "Preferences rarely persisted across sessions.",
+      "newModel": "Controlled via the right panel when a data table is active. The AI can also apply via conversation: \"hide the salary column\" generates a new table response with specified columns. Panel approach is better for exploration; conversational approach is faster for known intent.",
+      "accessibility": "Column toggles use input[type=\"checkbox\"] with labels matching column headers. Toggle announces change: \"Salary column hidden.\""
+    },
+    {
+      "number": 17,
+      "name": "Data Export Traditional form: Downloads table or dataset as a file in a specified format.",
+      "category": "C",
+      "categoryName": "Data Interaction",
+      "traditional": "",
+      "friction": "Export options fixed at build time. Export of filtered views inconsistently implemented.",
+      "newModel": "Context-aware — exports exactly the data the AI fetched, respecting any filters or columns applied via conversation or right panel. Available formats inferred from data type. Notification zone confirms completion.",
+      "accessibility": "Buttons labeled with format and scope: \"Export filtered candidates as CSV.\""
+    },
+    {
+      "number": 18,
+      "name": "Record Detail Expand / Collapse Traditional form: Reveals additional record detail inline without navigating away.",
+      "category": "C",
+      "categoryName": "Data Interaction",
+      "traditional": "",
+      "friction": "Expanded content fixed at build time.",
+      "newModel": "Expand on AI-generated list items triggers a tool call to fetch the full record, rendered inline as a mini-card. Lazy-loading keeps initial response fast. The AI can also expand records via conversation: \"show me more about the second candidate.\"",
+      "accessibility": "Expand control uses aria-expanded on trigger and aria-controls pointing to expanded region. Expanded content in natural DOM order immediately after the row."
+    },
+    {
+      "number": 19,
+      "name": "Undo / Redo Traditional form: Reverses or reapplies recent user actions. ⌘Z / ⌘⇧Z.",
+      "category": "D",
+      "categoryName": "Workspace & Session",
+      "traditional": "",
+      "friction": "Inconsistently implemented — most products undo text input but not data mutations.",
+      "newModel": "Two layers. Conversational undo: \"undo that\" triggers the AI to reverse the last MCP write operation. Canvas undo: removing pinned cards, collapsing panels — via keyboard shortcut or undo button in the notification zone after each reversible action.",
+      "accessibility": "Notification zone announces what was undone: \"Archived requisition restored.\""
+    },
+    {
+      "number": 20,
+      "name": "Session History / Conversation Log Traditional form: Browser history saves URLs. Application-level session history rarely exposed to users.",
+      "category": "D",
+      "categoryName": "Workspace & Session",
+      "traditional": "",
+      "friction": "No native way to retrace analytical steps or audit decisions.",
+      "newModel": "The response history TOC is a live session log. Expanding any TOC entry reveals the prompt that generated it, the tools invoked, and the data returned — a full provenance trail. For enterprise users, this provides an auditable record of the data and reasoning that shaped decisions.",
+      "accessibility": "Expanded TOC entry uses details/summary for provenance trail — natively accessible, collapsible, and compatible with screen reader navigation."
+    },
+    {
+      "number": 21,
+      "name": "Save / Export Conversation Traditional form: Session saving exposes conversations as a list of past sessions.",
+      "category": "D",
+      "categoryName": "Workspace & Session",
+      "traditional": "",
+      "friction": "Conversations are viewable but not exportable in structured form.",
+      "newModel": "Session export produces a structured document — not a raw transcript. Formats: Markdown, PDF, or native session format reopenable in a future session. Export includes response headings, generating prompts, and structured data components — not screenshots.",
+      "accessibility": "Exported PDF must be tagged PDF with proper heading structure."
+    },
+    {
+      "number": 22,
+      "name": "Split View / Compare Mode Traditional form: View two items side by side. Typically requires two browser tabs.",
+      "category": "D",
+      "categoryName": "Workspace & Session",
+      "traditional": "",
+      "friction": "Application-native split views rarely implemented.",
+      "newModel": "Compare mode triggered conversationally. \"Compare these two candidates\" when two profiles are pinned generates a comparison response — structured side-by-side rendering using a comparison component. Two original pinned cards remain in left panel.",
+      "accessibility": "Comparison component uses table structure with compared objects as columns and compared attributes as rows."
+    },
+    {
+      "number": 23,
+      "name": "Fullscreen / Focus Mode Traditional form: Expands a component to fill the viewport, suppressing surrounding UI.",
+      "category": "D",
+      "categoryName": "Workspace & Session",
+      "traditional": "",
+      "friction": "Hides navigation, making it difficult to return to context.",
+      "newModel": "Focus mode collapses both reserved columns and hides the bottom bar controls except the prompt input. Bottom bar remains accessible via hover or keyboard shortcut — ensuring the user can always exit or submit a new prompt.",
+      "accessibility": "Focus mode change announced via live region: \"Focus mode active. Press Escape to exit.\" Bottom bar remains in DOM with CSS visibility — not removed."
+    },
+    {
+      "number": 24,
+      "name": "Zoom and Pan Canvas Traditional form: Changes scale and position of canvas in design tools and maps.",
+      "category": "E",
+      "categoryName": "Collaboration",
+      "traditional": "",
+      "friction": "Web application canvases typically non-zoomable at application level.",
+      "newModel": "Canvas zoom supported for sessions containing spatial content — diagrams, visual comparisons, image-based responses. Pinch-to-zoom on touch; scroll+modifier on desktop. Activates only when canvas contains spatial content.",
+      "accessibility": "Keyboard equivalents: + and - for zoom, arrow keys for pan. Current zoom level announced: \"Zoom level 150%.\" --- ###"
+    },
+    {
+      "number": 25,
+      "name": "Share Link to Response Traditional form: Granular deep links — linking to a specific piece of content — poorly supported in conventional SaaS.",
+      "category": "E",
+      "categoryName": "Collaboration",
+      "traditional": "",
+      "friction": "",
+      "newModel": "Every response section has a stable anchor ID and shareable deep link. Recipients with appropriate permissions can continue the conversation from that response. Share link generated from the response card action bar.",
+      "accessibility": "Link dialog uses role=\"dialog\" with focus management. Link field pre-selected on open for immediate copy."
+    },
+    {
+      "number": 26,
+      "name": "Share Session with Teammate Traditional form: Session sharing means sharing a URL or workspace invite. Real-time collaboration on a session uncommon outside purpose-built tools.",
+      "category": "E",
+      "categoryName": "Collaboration",
+      "traditional": "",
+      "friction": "",
+      "newModel": "Sessions can be shared with read or edit access. Shared sessions appear in both users' session libraries. Presence indicators in the bottom bar show when both users are active. Sequential contribution is a first-class feature.",
+      "accessibility": "Presence indicators use aria-label: \"2 people viewing this session.\" Not reliant solely on color or avatar images."
+    },
+    {
+      "number": 27,
+      "name": "Assign to Teammate Traditional form: Attaches a record to a specific user — a task, ticket, candidate.",
+      "category": "E",
+      "categoryName": "Collaboration",
+      "traditional": "",
+      "friction": "Typically implemented as a field on a form requiring navigation.",
+      "newModel": "Conversational: \"Assign this candidate to Sarah\" triggers an MCP write tool. Card-level: \"assign\" action opens a compact assignee picker — searchable dropdown constrained to team members with appropriate permissions.",
+      "accessibility": "Assignee picker follows ARIA combobox pattern with role=\"combobox\", role=\"listbox\", and aria-autocomplete=\"list\"."
+    },
+    {
+      "number": 28,
+      "name": "Comment Thread on Pinned Card Traditional form: Comments attached to records, accessed by navigating to the record.",
+      "category": "E",
+      "categoryName": "Collaboration",
+      "traditional": "",
+      "friction": "Comments divorced from analytical context in which they were written.",
+      "newModel": "Comment threads attached to pinned cards directly on the canvas. Comments can include references to specific response sections. This creates a record of not just what was said but what was being looked at when it was said.",
+      "accessibility": "Comment thread uses article elements for each comment, time for timestamps. New comments announced via live region."
+    },
+    {
+      "number": 29,
+      "name": "Version History / Change Log Traditional form: Records changes to a specific record over time. Accessed via an Activity tab on a record page.",
+      "category": "F",
+      "categoryName": "Forms & Input",
+      "traditional": "",
+      "friction": "Version history is record-level, not session-level. Shows what changed, not why.",
+      "newModel": "Version history enriched by session provenance. Record changes logged with reference to the session response that triggered them. \"Archived by Marcelo Paiva based on session from March 28 — Response: Candidate Pipeline Summary.\"",
+      "accessibility": "Version history entries use time for timestamps. Link to originating session opens in left panel as TOC navigation, not a new page. --- ###"
+    },
+    {
+      "number": 30,
+      "name": "Autofill / Suggestions Traditional form: Suggests completions for form fields based on previous entries or system data.",
+      "category": "F",
+      "categoryName": "Forms & Input",
+      "traditional": "",
+      "friction": "Limited to known field types or explicitly connected suggestion datasets.",
+      "newModel": "Context-aware autofill in AI-generated forms. When editing a candidate record generated in the current session, the AI suggests values based on session context — the role being recruited for, the team's requirements, criteria discussed in prior prompts.",
+      "accessibility": "Uses aria-autocomplete=\"inline\" or \"both\". Ghost text accessible via visually hidden aria-description on the input."
+    },
+    {
+      "number": 31,
+      "name": "File Upload Traditional form: Attaches files to records via a form field on a specific page.",
+      "category": "F",
+      "categoryName": "Forms & Input",
+      "traditional": "",
+      "friction": "Requires navigating to the record, finding the upload field, triggering upload.",
+      "newModel": "Available on generated cards as an action. \"Attach resume to this candidate\" triggers upload UI directly on the candidate card. Drag-and-drop onto a pinned card attaches the file to that record via the appropriate MCP write tool.",
+      "accessibility": "Drop zones use role=\"button\" with keyboard activation. Upload progress uses role=\"progressbar\". Completion announced via notification zone."
+    },
+    {
+      "number": 32,
+      "name": "Date Picker Traditional form: Calendar widget for selecting a date or date range.",
+      "category": "F",
+      "categoryName": "Forms & Input",
+      "traditional": "",
+      "friction": "Among the most inconsistently implemented and least accessible web components.",
+      "newModel": "Follows the ARIA dialog/grid pattern precisely. Also available via natural language: \"filter to candidates available before April 15\" parses the date from text, bypassing the date picker entirely for users who prefer conversational interaction.",
+      "accessibility": "Calendar grids use role=\"grid\" with role=\"gridcell\" for each day. Selected date uses aria-selected=\"true\". Month navigation: \"Go to previous month, February 2026.\""
+    },
+    {
+      "number": 33,
+      "name": "Rich Text Editor Traditional form: Allows formatted text authoring with bold, italic, headings, lists.",
+      "category": "F",
+      "categoryName": "Forms & Input",
+      "traditional": "",
+      "friction": "Most implementations have poor screen reader compatibility and inconsistent keyboard support.",
+      "newModel": "Appears as a task surface when the user needs to author document-length content. AI pre-populates with generated draft — \"draft a job description for senior engineer.\" Uses a well-tested open-source implementation (ProseMirror or TipTap) rather than custom.",
+      "accessibility": "Uses role=\"textbox\" with aria-multiline=\"true\" and aria-label describing the content. Formatting toolbar follows ARIA toolbar pattern."
+    },
+    {
+      "number": 34,
+      "name": "Inline Validation Feedback Traditional form: Immediate feedback on form field values — required fields, format errors.",
+      "category": "F",
+      "categoryName": "Forms & Input",
+      "traditional": "",
+      "friction": "Often visual-only. Error messages frequently placed after the submit button.",
+      "newModel": "Error messages rendered immediately adjacent to the field, associated via aria-describedby. Field receives aria-invalid=\"true\". Error message always visible when active — not a tooltip. Summary of errors at top of form for multi-field forms.",
+      "accessibility": "Error announced via aria-describedby association when focus is on the field. Never visual-only."
+    },
+    {
+      "number": 35,
+      "name": "Field-Level Help / Tooltip Traditional form: Contextual guidance for form fields via a question mark revealing a tooltip on hover.",
+      "category": "G",
+      "categoryName": "Feedback & Status",
+      "traditional": "",
+      "friction": "Hover-based tooltips inaccessible to keyboard-only and touch users. Disappear when cursor moves.",
+      "newModel": "Field-level help as persistent description beneath the field label — not a tooltip. Long guidance uses the right panel via \"learn more\" link. AI can populate field descriptions from the tool contract's field documentation automatically.",
+      "accessibility": "Descriptions associated via aria-describedby. Visible by default. Long descriptions use right panel — not hover-based tooltip. --- ###"
+    },
+    {
+      "number": 36,
+      "name": "Loading Skeleton (Streaming State) Traditional form: Placeholder shapes while content loads, providing spatial anticipation.",
+      "category": "G",
+      "categoryName": "Feedback & Status",
+      "traditional": "",
+      "friction": "Skeletons represent a known layout. Dynamically generated content has no known layout in advance.",
+      "newModel": "Two phases. First: minimal skeleton indicating response is being generated. Second: content streams in as generated — text token by token, components on completion.",
+      "accessibility": "Streaming state announced once via aria-live=\"polite\": \"Generating response.\" Completion: \"Response complete.\" Individual tokens not announced."
+    },
+    {
+      "number": 37,
+      "name": "Progress Indicator Traditional form: Communicates completion status of long-running operations.",
+      "category": "G",
+      "categoryName": "Feedback & Status",
+      "traditional": "",
+      "friction": "Typically modal — user must wait before doing anything else.",
+      "newModel": "Long-running operations are non-blocking. Progress reported in notification zone. User can continue interacting with canvas while operation runs. AI provides natural language updates: \"Your export is 60% complete. I'll notify you when it's ready.\"",
+      "accessibility": "Notification zone progress uses role=\"progressbar\" with aria-valuenow, aria-valuemin, aria-valuemax. Completion announced via live region."
+    },
+    {
+      "number": 38,
+      "name": "Error State / Retry Traditional form: Communicates operation failure. Page-level errors replace current content.",
+      "category": "G",
+      "categoryName": "Feedback & Status",
+      "traditional": "",
+      "friction": "Errors interrupt the user's flow. Page replacement discards working context.",
+      "newModel": "Errors appear as response sections in the center column — not as page replacements. Error card explains what failed, why (if known), and how to proceed. A retry button re-invokes the tool. \"Try a different approach\" pre-fills input with a modified prompt. Errors localized to their response section.",
+      "accessibility": "Error response sections use role=\"alert\" on the error card. Retry button is the first focusable element in the error section."
+    },
+    {
+      "number": 39,
+      "name": "Success Confirmation Traditional form: Communicates successful completion via toasts — ephemeral, floating, positionally unpredictable.",
+      "category": "G",
+      "categoryName": "Feedback & Status",
+      "traditional": "",
+      "friction": "Disappear before slow readers finish. Positionally inconsistent.",
+      "newModel": "Success confirmations are residents of the notification zone. Remain until dismissed. Include brief summary and immediate undo access: \"Senior Engineer requisition archived. Undo?\"",
+      "accessibility": "Announced via aria-live=\"polite\". Undo action within notification is a button element, immediately focusable after announcement."
+    },
+    {
+      "number": 40,
+      "name": "AI Thinking / Reasoning Indicator Traditional form: No conventional equivalent. Native to AI interfaces.",
+      "category": "G",
+      "categoryName": "Feedback & Status",
+      "traditional": "",
+      "friction": "Most AI interfaces show a spinner — communicating only that something is happening, not what.",
+      "newModel": "Structured status display in the center column showing which tools are being invoked in sequence: \"Searching candidates… fetching 3 profiles… generating comparison.\" Each step completes visually as it resolves. Collapses into the response section when generation is complete.",
+      "accessibility": "Step completions announced via aria-live=\"polite\". Final completion uses aria-live=\"assertive\": \"Response ready.\""
+    },
+    {
+      "number": 41,
+      "name": "Rate Limit / Quota Warning Traditional form: Communicates usage limits via banners or modal dialogs at unpredictable times.",
+      "category": "H",
+      "categoryName": "Accessibility & Orientation",
+      "traditional": "",
+      "friction": "Appears suddenly, interrupts current task, rarely explains context or reset time.",
+      "newModel": "Quota warnings appear in notification zone at 80% and 95% before limit is reached. Includes current usage, limit, and reset time. At 100%, prompt input is disabled with aria-disabled=\"true\" and explanatory message.",
+      "accessibility": "100% threshold uses role=\"alert\" for immediate announcement. Earlier warnings use aria-live=\"polite\". Disabled prompt input has aria-describedby pointing to quota warning message. --- ###"
+    },
+    {
+      "number": 42,
+      "name": "Spatial Orientation Tool Traditional form: No conventional equivalent. Proposed in this dissertation.",
+      "category": "H",
+      "categoryName": "Accessibility & Orientation",
+      "traditional": "",
+      "friction": "",
+      "newModel": "? keyboard shortcut announces structured canvas state summary. \"AI output: 4 responses. Left panel open: response history, 2 pinned profiles. Right panel: closed. Notifications: none.\" Also available as persistent canvas summary panel from bottom bar.",
+      "accessibility": "Uses aria-live=\"assertive\" because explicitly requested by user. Brief and structured. Adapts to current canvas state."
+    },
+    {
+      "number": 43,
+      "name": "Landmark Navigation Menu Traditional form: Screen reader technique using built-in landmark navigation.",
+      "category": "H",
+      "categoryName": "Accessibility & Orientation",
+      "traditional": "",
+      "friction": "",
+      "newModel": "Elevated to a first-class feature. Keyboard-triggered menu listing all named regions in the current interface state. Adapts dynamically: if left panel is open, lists it; if closed, does not. Converts static landmark structure into a dynamic state- aware navigation tool.",
+      "accessibility": "Uses role=\"dialog\" with ul of buttons. Dismissed by Escape or by activating a landmark."
+    },
+    {
+      "number": 44,
+      "name": "Reading Mode / Simplified View Traditional form: Browser reading mode strips navigation and chrome, presenting only article text.",
+      "category": "H",
+      "categoryName": "Accessibility & Orientation",
+      "traditional": "",
+      "friction": "",
+      "newModel": "Collapses three-column canvas to single column, hides bottom bar controls except prompt input, increases text size and line height, applies high-contrast reading palette. Toggled from bottom bar or keyboard shortcut. Prompt input remains active.",
+      "accessibility": "Mode change announced via live region. Reduced DOM complexity benefits screen reader users who prefer simpler structure."
+    },
+    {
+      "number": 45,
+      "name": "Focus Indicator (Visible Focus Ring) Traditional form: Visual outline around currently focused interactive element.",
+      "category": "H",
+      "categoryName": "Accessibility & Orientation",
+      "traditional": "",
+      "friction": "Among the most commonly suppressed accessibility features. Many design systems remove focus rings without providing custom replacements.",
+      "newModel": "Every interactive element has a visible, high-contrast focus indicator that is never suppressed. The focus ring is a design system token — consistent, branded, visible in light and dark modes. Part of the component accessibility contract.",
+      "accessibility": "Must meet WCAG 2.2 SC 2.4.11 Focus Appearance — minimum 2px outline, minimum 3:1 contrast against adjacent colors. Hard requirement in component contract."
+    },
+    {
+      "number": 46,
+      "name": "Reduced Motion Preference Traditional form: prefers-reduced-motion CSS media query respects OS preference.",
+      "category": "I",
+      "categoryName": "Settings & Preferences",
+      "traditional": "",
+      "friction": "Often applied as global transition: none override, missing complex components.",
+      "newModel": "All animations — column expansion, response slide-up, notification fade, panel slide-up — respect prefers-reduced-motion preference. Reduced motion behavior is part of every animated component's accessibility contract, tested explicitly per component.",
+      "accessibility": "Must be tested explicitly for every animated component. Not assumed covered by global override. Streaming text and progress indicators require special handling to remain useful without motion. --- ###"
+    },
+    {
+      "number": 47,
+      "name": "User Preferences Panel Traditional form: Settings page or modal for personal experience configuration.",
+      "category": "I",
+      "categoryName": "Settings & Preferences",
+      "traditional": "",
+      "friction": "Isolated page reached through navigation. Connection between preference and its effect on interface rarely demonstrated in place.",
+      "newModel": "Opens in the right reserved column — a persistent configuration surface alongside the canvas, not a page replacement. Changes take effect immediately and are visible in the canvas as the user adjusts them. Adjusting font size updates response text in real time.",
+      "accessibility": "section[aria-label=\"User preferences\"] in right column, not a dialog. Does not trap focus. All controls follow their respective ARIA patterns with descriptive labels."
+    },
+    {
+      "number": 48,
+      "name": "Theme / Dark Mode Toggle Traditional form: Switches interface between color schemes. Often requires page reload.",
+      "category": "I",
+      "categoryName": "Settings & Preferences",
+      "traditional": "",
+      "friction": "Page reload or flash of unstyled content during transition.",
+      "newModel": "Immediate and transition-free for reduced motion users, smooth cross-fade for others. Respects prefers-color-scheme on first load automatically. Design system color tokens structured to support both modes natively.",
+      "accessibility": "Uses role=\"switch\" with aria-checked. Label describes the mode: \"Dark mode\" with aria-checked=\"true\" when active — not \"Toggle theme.\""
+    },
+    {
+      "number": 49,
+      "name": "Notification Preferences Traditional form: Controls which events trigger notifications, via which channels, at what frequency.",
+      "category": "I",
+      "categoryName": "Settings & Preferences",
+      "traditional": "",
+      "friction": "Divorced from the notifications themselves — setting in preferences page with no connection to actual notifications.",
+      "newModel": "Accessible from the notification zone itself — \"manage notification preferences\" link opens the preferences panel in the right column, filtered to the notification type that just appeared. Contextual path makes the connection explicit.",
+      "accessibility": "Notification preferences table uses table semantics with descriptive headers. Toggle controls use role=\"switch\" with aria-label including event name and channel: \"Candidate status change — email notifications.\""
+    },
+    {
+      "number": 50,
+      "name": "AI Behavior Settings Traditional form: No conventional equivalent. Controls AI response verbosity, tone, language, default format, and tool invocation transparency.",
+      "category": "I",
+      "categoryName": "Settings & Preferences",
+      "traditional": "",
+      "friction": "",
+      "newModel": "In the preferences panel with controls for response length (concise to detailed), preferred format (prose, structured components, mixed), language, and thinking indicator visibility. Can be overridden per-session via conversation: \"be more concise for the rest of this session\" temporarily overrides the stored verbosity setting.",
+      "accessibility": "Same patterns as Pattern 47. A \"preview\" section in the preferences panel shows a sample response rendered at current settings — a live reference for adjustments."
+    },
+    {
+      "number": 51,
+      "name": "Prompt Suggestion / Autocomplete Traditional form: Search autocomplete suggests completions based on previous queries or a database of popular searches. Neither operates on natural language intent.",
+      "category": "J",
+      "categoryName": "AI-Native",
+      "traditional": "",
+      "friction": "Autocomplete in conventional interfaces is syntactic — it completes strings it has seen before. It cannot suggest the next meaningful thing based on session context.",
+      "newModel": "As the user types, the AI offers completions based on three signals: current session context, available MCP tools, and prompt history. \"show me candidates\" suggests \"show me candidates for the senior engineer role\" or \"show me candidates who applied this week\" — specific, tool-grounded suggestions. Suggestions appear as a compact dropdown above the prompt input, navigable with arrow keys.",
+      "accessibility": "Follows ARIA combobox pattern. aria-autocomplete=\"list\" on prompt input. role=\"listbox\" on dropdown. Arrow key navigation with aria-activedescendant. Escape dismisses without losing typed text."
+    },
+    {
+      "number": 52,
+      "name": "Follow-Up Question Chips Traditional form: No conventional equivalent. Some chatbots offer \"did you mean\" suggestions after a failed query, but these are error recovery mechanisms, not proactive follow-up affordances.",
+      "category": "J",
+      "categoryName": "AI-Native",
+      "traditional": "",
+      "friction": "Current AI interfaces end at the response. The user must independently formulate the next prompt without guidance about what useful next steps exist.",
+      "newModel": "After each response, three to five follow-up chips appear beneath the response section — generated by the AI based on what was just received. After a response showing open requisitions: \"filter by department,\" \"show applications for the senior role,\" \"which requisitions are past their target fill date.\" Context-specific, not generic. Disappear when the user submits a new prompt.",
+      "accessibility": "Rendered as button elements within the response section, in a nav[aria-label=\"Follow-up suggestions\"]. Appear after response content in DOM order — screen reader users encounter them after reading the response."
+    },
+    {
+      "number": 53,
+      "name": "Confidence Indicator Traditional form: No conventional equivalent. Databases return results without communicating uncertainty. The concept of graduated confidence is native to AI systems.",
+      "category": "J",
+      "categoryName": "AI-Native",
+      "traditional": "",
+      "friction": "Most current AI interfaces present output as equally authoritative regardless of whether it is drawn from verified tool data or inferred from incomplete context.",
+      "newModel": "Response sections carry an epistemic state indicator — \"Based on verified data\" when composed directly from MCP tool results, \"Based on reasoning\" when the AI inferred something not returned by a tool, \"Verify before acting\" when the response involves a consequential claim the AI cannot directly verify. Includes a link to invoke the verification tool.",
+      "accessibility": "Indicators use aria-label to communicate meaning — not icon-only. \"Response based on verified data.\" \"Response includes reasoning — verify before acting.\" Part of the response section's accessible description."
+    },
+    {
+      "number": 54,
+      "name": "Source Attribution Traditional form: No conventional equivalent in application interfaces. Enterprise SaaS applications generally do not expose data provenance to users.",
+      "category": "J",
+      "categoryName": "AI-Native",
+      "traditional": "",
+      "friction": "A response asserting \"Maria Silva has a 94% skills match for this role\" provides no indication of where that figure came from or which tool computed it.",
+      "newModel": "Inline citation markers — numbered superscripts — link each claim to a collapsible source panel at the bottom of the response section. Each source entry identifies the MCP tool that returned the data, the specific record or API endpoint queried, and the timestamp. Sources always visible on demand — no navigation required.",
+      "accessibility": "Citation markers use sup with aria-label: \"Source 1: Candidate skills assessment tool, fetched March 28.\" Source panel uses details/summary pattern — natively accessible and collapsible."
+    },
+    {
+      "number": 55,
+      "name": "Prompt Refinement / Clarifying Question Traditional form: No conventional equivalent. Web search returns results for ambiguous queries without asking for clarification. The concept of pausing to ask a clarifying question is native to conversational AI.",
+      "category": "K",
+      "categoryName": "Trust & Safety",
+      "traditional": "",
+      "friction": "Current AI interfaces handle ambiguous prompts by guessing or generating verbose multi-interpretation responses. Both approaches produce output that may not match intent.",
+      "newModel": "When a prompt is genuinely ambiguous — two or more significantly different interpretations plausible — the AI asks one specific clarifying question before generating. \"I can show you candidates who match the role requirements, or candidates who expressed interest this week. Which do you mean?\" Appears as a compact interaction card with two or three option chips plus a free text option.",
+      "accessibility": "Clarifying question card uses role=\"group\" with aria-labelledby pointing to the question text. Option chips are button elements. Free text option is a pre-filled prompt input that replaces the card on submission. --- ###"
+    },
+    {
+      "number": 56,
+      "name": "Sensitive Action Confirmation Traditional form: Confirmation dialogs ask \"are you sure?\" before irreversible user- initiated actions. They describe what will happen, not why the AI interpreted the intent as it did.",
+      "category": "K",
+      "categoryName": "Trust & Safety",
+      "traditional": "",
+      "friction": "The standard confirmation dialog is designed for actions the user consciously chose — not for actions an AI inferred. Users need to understand both what the AI will do and how it arrived at that interpretation.",
+      "newModel": "AI-invoked write operations that are consequential, irreversible, or affect multiple records use a Sensitive Action Confirmation card — not a modal. The card explains the AI's interpretation, lists specific records that will be affected with a count and sample, offers a \"modify scope\" option before proceeding, and requires explicit confirmation. Appears as a response section in the center column so the user can review relevant data before confirming.",
+      "accessibility": "Uses role=\"alert\" to ensure immediate announcement. Confirm and cancel buttons have explicit labels: \"Archive 12 candidates\" and \"Cancel — return to canvas.\""
+    },
+    {
+      "number": 57,
+      "name": "AI Action Audit Log Traditional form: Application audit logs record user actions for compliance. They are administrator-facing tools, not user-facing features.",
+      "category": "K",
+      "categoryName": "Trust & Safety",
+      "traditional": "",
+      "friction": "Conventional audit logs record what users explicitly did. AI interfaces require a record of what the AI did on the user's behalf — a distinction that does not exist in conventional software.",
+      "newModel": "A dedicated, user-accessible record of every write operation the AI performed. Each entry records: the prompt that triggered the action, the specific MCP write tool invoked, the records modified, the timestamp, and whether the action was user- confirmed or autonomous. Accessible from the bottom bar session controls. Distinct from conversation history. Users can reverse any entry that has an available undo operation.",
+      "accessibility": "Uses table semantics with sortable columns. Each row has an accessible description: \"Archived: Senior Engineer requisition. Confirmed by user. March 28, 2:14 PM.\""
+    },
+    {
+      "number": 58,
+      "name": "Data Permission Indicator Traditional form: No conventional equivalent. Web applications have access to data they have access to — they do not explain their access scope to users.",
+      "category": "K",
+      "categoryName": "Trust & Safety",
+      "traditional": "",
+      "friction": "Users have no visibility into what data the AI can access. A user who receives an insufficient response cannot tell whether the AI lacks the data, lacks the tool, or lacks the permission.",
+      "newModel": "A compact indicator in the bottom bar summarizes tools currently available to the AI — which data sources it can read, which it can write, which are out of scope. When a prompt triggers a tool the AI lacks access to, the response explains explicitly and links to the permission panel: \"I don't have access to compensation data in this session. Your administrator can grant access.\"",
+      "accessibility": "Permission indicator popover uses role=\"dialog\" with focus management. Available tools use dl (description list) with tool names as dt and access levels as dd."
+    },
+    {
+      "number": 59,
+      "name": "Hallucination Warning Traditional form: No conventional equivalent. Databases do not fabricate data. The possibility of a system producing confident, plausible, and factually incorrect output is native to large language models.",
+      "category": "K",
+      "categoryName": "Trust & Safety",
+      "traditional": "",
+      "friction": "Current AI interfaces have no standard pattern for communicating when a response may contain hallucinated content. Generic disclaimers on all responses equally produce disclaimer fatigue and no useful signal.",
+      "newModel": "A targeted, response-specific indicator on response sections where the AI generated content not grounded in tool results — specifically: quantitative claims not present in any tool result, inferred record relationships, or information outside the scope of available tools. More prominent than the confidence indicator. Includes \"I generated this content without a verified source — treat it as a hypothesis, not a fact.\" A \"verify this\" button pre-fills the prompt with a fact-checking query.",
+      "accessibility": "Uses role=\"alert\" on the warning element. Verify button has aria-label describing what will be verified."
+    },
+    {
+      "number": 60,
+      "name": "Consent Gate for Autonomous Actions Traditional form: Terms of service acceptance and permission grant flows. Cookie consent banners are the closest equivalent but are widely regarded as a UX failure.",
+      "category": "K",
+      "categoryName": "Trust & Safety",
+      "traditional": "",
+      "friction": "Conventional interfaces do not take autonomous actions. There is no established pattern for meaningful, granular consent for AI write operations.",
+      "newModel": "On first use of any AI write capability, a Consent Gate explains what categories of autonomous action the AI can take, what data it can modify, and what safeguards are in place (audit log, sensitive action confirmation, undo). Requires explicit opt-in per category — scheduling, data modifications, communications — rather than blanket consent. Not a cookie banner: a meaningful, granular agreement.",
+      "accessibility": "Uses role=\"dialog\" with aria-modal=\"true\". Each action category is a labeled checkbox group. Confirm button inactive until at least one category selected. Follows WCAG 2.1 SC 3.3.4 (Error Prevention for legal commitments)."
+    },
+    {
+      "number": 61,
+      "name": "Voice Input Traditional form: Voice dictation converts speech to text in a form field using Web Speech API or device dictation. Dictated text treated identically to typed text.",
+      "category": "L",
+      "categoryName": "Multimodal Input",
+      "traditional": "",
+      "friction": "Voice dictation in web forms is passive — converts speech and stops. Cannot distinguish intent from dictation, provides no feedback during transcription.",
+      "newModel": "An active mode, not passive transcription. Activating via microphone button in the prompt bar opens a visual voice input surface in the center column — live waveform visualization, real-time transcript, and a thinking state when AI processes. User speaks, sees transcript in real time, can correct before submitting. Supports slash commands and prompt history navigation. The waveform communicates microphone active state as a safety signal.",
+      "accessibility": "Active state announced via live region: \"Voice input active. Speak your prompt.\" Transcript region uses aria-live=\"polite\" for real-time updates. Deactivation announced: \"Voice input stopped.\""
+    },
+    {
+      "number": 62,
+      "name": "Image Upload as Prompt Context Traditional form: File attachment adds a file to a record or message. The file is stored but not understood by the application.",
+      "category": "L",
+      "categoryName": "Multimodal Input",
+      "traditional": "",
+      "friction": "Attaching an image means the server receives a file. The application cannot reason about its content or connect it to other data.",
+      "newModel": "An image attached to a prompt is context for the AI, not a file to store. A recruiter uploading a resume image can ask \"extract the key skills from this resume and compare them to our open senior engineer role.\" AI processes the image, invokes MCP tools, generates a structured comparison response. Attachment via clip icon, drag-and- drop onto the prompt bar, or paste from clipboard. Thumbnail confirms what will be sent.",
+      "accessibility": "Image thumbnail has aria-label: \"Attached: resume.jpg.\" aria-describedby on the prompt input announces when an image is attached: \"Image attached. Your prompt will include this image as context.\""
+    },
+    {
+      "number": 63,
+      "name": "Screen Region Reference Traditional form: No conventional equivalent. Selection and copy-paste require extracting content from context rather than referencing it in place.",
+      "category": "L",
+      "categoryName": "Multimodal Input",
+      "traditional": "",
+      "friction": "Asking about a specific visible element requires the user to translate a spatial reference into a verbal description — \"the third candidate in the list\" — which is imprecise and effortful.",
+      "newModel": "A region reference mode — activated by a keyboard shortcut or crosshair icon in the prompt bar — allows the user to click or draw a selection box around any visible canvas element to reference it in the next prompt. The referenced element is highlighted and represented in the prompt as a structured reference: \"regarding [selected element].\" The AI receives both the text prompt and the element's structured identity. \"Regarding [this candidate card] — what is her notice period?\"",
+      "accessibility": "Mode announced via live region: \"Region reference mode active. Use arrow keys to navigate to an element and press Enter to select it.\" Keyboard alternative ensures usability without pointer interaction."
+    },
+    {
+      "number": 64,
+      "name": "Drag to Prompt Traditional form: Drag and drop moves or copies objects within the interface. No pattern exists for using a drag operation to reference an object as query input.",
+      "category": "L",
+      "categoryName": "Multimodal Input",
+      "traditional": "",
+      "friction": "Copy-paste requires three discrete operations and loses the object's structured identity in favor of its text representation.",
+      "newModel": "Dragging a pinned card, response section, or generated component into the prompt input references that object as context — without moving it. A reference token chip appears in the prompt input labeled with the object's name. Multiple objects can be dragged to accumulate references. \"Compare [Maria Silva] and [James Chen]\" is created by typing \"compare\" and dragging two pinned candidate cards. The most direct expression of the canvas-as-working-context model.",
+      "accessibility": "Keyboard equivalent: select an object and press ⌘↓ to \"reference in prompt.\" Referenced objects appear as removable chips in the prompt input, each with a remove button: aria-label=\"Remove [object name] from prompt.\""
+    },
+    {
+      "number": 65,
+      "name": "Swipe to Dismiss Traditional form: Native mobile gesture — swiping a list item, notification, or card to remove it from view. Universal on iOS and Android. Unavailable on desktop without touch.",
+      "category": "M",
+      "categoryName": "Mobile",
+      "traditional": "",
+      "friction": "Mobile web implementations are inconsistent across browsers and screen reader support for gesture-based interactions is poor.",
+      "newModel": "Implemented on response cards, pinned cards in the left panel, and resident notifications in the bottom bar. Swiping left on a response card archives it — collapses but remains accessible via the response history TOC. Swiping left on a notification dismisses it. Swiping left on a pinned card un-pins it. Each swipe action has a keyboard and pointer equivalent — the gesture is an accelerator, not the only path.",
+      "accessibility": "Must have explicit keyboard equivalents and pointer alternatives. Screen reader users on iOS can use the swipe gesture natively when declared with appropriate accessibility actions. Gesture-only paths violate WCAG 2.5.1 (Pointer Gestures)."
+    },
+    {
+      "number": 66,
+      "name": "Long Press Context Menu Traditional form: Long press on mobile surfaces a context menu of actions for the pressed element — the mobile equivalent of right-click on desktop.",
+      "category": "M",
+      "categoryName": "Mobile",
+      "traditional": "",
+      "friction": "Long press in mobile web applications is inconsistently implemented and often conflicts with browser default long press behavior (text selection, link preview).",
+      "newModel": "Long press on AI-generated cards and response sections surfaces a compact action sheet — the mobile-optimized equivalent of the hover-visible action bar on desktop. Actions include pin to canvas, share response, copy, export, and card-specific actions. Action sheet slides up from the bottom using the bottom sheet pattern. Triggered by long-pressing the card's non-text regions to avoid conflict with text selection.",
+      "accessibility": "Also accessible via visible \"more actions\" button: aria-label=\"More actions for [card name]\". WCAG 2.5.1 applies."
+    },
+    {
+      "number": 67,
+      "name": "Bottom Sheet Snap Points Traditional form: Bottom sheets on mobile have multiple height snap points — peek, half, and full. Native to iOS and Android. Rarely replicated in web implementations.",
+      "category": "M",
+      "categoryName": "Mobile",
+      "traditional": "",
+      "friction": "Mobile web bottom sheets are typically binary — open or closed. Multi-snap-point behavior requires complex gesture handling.",
+      "newModel": "Contextual panels triggered from the bottom bar implement full multi- snap-point behavior. A \"requisitions\" panel first appears in the peek state — a handle and summary line (\"4 open requisitions\") — before fully expanding. Dragging up reveals full content. Dragging further enters focus mode. Dragging below peek dismisses. Arrow keys cycle between snap states. On desktop, equivalent is the column expand/collapse affordance.",
+      "accessibility": "Each snap state announced: \"Panel expanded to half.\" Handle element uses role=\"separator\" with keyboard instructions in aria-description. aria-expanded reflects peek (false) or half/full (true) state."
+    },
+    {
+      "number": 68,
+      "name": "Pull to Refresh Session Traditional form: Pull to refresh triggers content refresh by pulling down past the top of a scrollable area. Standard on iOS and Android.",
+      "category": "M",
+      "categoryName": "Mobile",
+      "traditional": "",
+      "friction": "In a bottom-up AI interface where content grows upward, downward pull-to-refresh has no natural spatial mapping.",
+      "newModel": "Pulling down from the newest response — closest to the prompt input — past a threshold refreshes data underlying all generated components by re-invoking each response's original MCP tools with current parameters. Updating components in place preserves conversation context. Components that refresh show an \"updated\" timestamp; unchanged components show no indicator.",
+      "accessibility": "Keyboard equivalent: ⌘R while focus is in the AI output region. Visible refresh button in the prompt bar. Pull gesture is an accelerator. Refresh completion announced: \"Session data refreshed. 3 components updated.\""
+    },
+    {
+      "number": 69,
+      "name": "Haptic Feedback Integration Traditional form: No web equivalent. Haptic feedback — vibration patterns communicating interaction state — is native to mobile operating systems.",
+      "category": "M",
+      "categoryName": "Mobile",
+      "traditional": "",
+      "friction": "The Web Vibration API exists but is used almost exclusively in games. Enterprise web applications have never considered haptic feedback as part of their design vocabulary.",
+      "newModel": "Used sparingly for three interaction types: a short pulse on prompt submission (confirming send), a double pulse on successful pin-to-canvas (confirming persistence), and a sustained pulse on sensitive action confirmation (alerting to weight of the action). Haptic feedback is a secondary channel — all three interactions are fully communicated visually and acoustically without it.",
+      "accessibility": "Should respect prefers-reduced-motion as a proxy for vestibular sensitivity — if prefers-reduced-motion: reduce is set, haptic feedback is disabled. Never the sole feedback channel for any interaction."
+    },
+    {
+      "number": 70,
+      "name": "Offline Mode and Sync Traditional form: Offline support means service worker caching — application shell loads but dynamic data is unavailable. Most enterprise SaaS applications display an error state when offline.",
+      "category": "M",
+      "categoryName": "Mobile",
+      "traditional": "",
+      "friction": "Offline states are binary — online and functional, or offline and broken. No graceful degradation for AI functionality, which requires network access for model and tool invocation.",
+      "newModel": "Offline mode preserves three layers. First: the session canvas — all generated responses, pinned cards, and bookmarks available offline as stored session state. Second: response history and bookmarked sessions available as read-only library. Third: the prompt input remains active for composing prompts that queue for submission on reconnection. Persistent connectivity indicator in the bottom bar. When connectivity restores, draft queue submits and session refreshes.",
+      "accessibility": "Connectivity state changes announced via aria-live=\"polite\" in notification zone: \"Connection lost. Session saved. Your prompts will send when you reconnect.\" Restoration: \"Connection restored. Sending queued prompts.\""
+    },
+    {
+      "number": 71,
+      "name": "Live Voice Conversation",
+      "category": "M",
+      "categoryName": "Mobile",
+      "traditional": "No web equivalent. Voice assistants (Siri, Alexa) operate in a request-response cycle — the user speaks, waits, hears a response, then speaks again. Each turn is discrete. The web has no convention for sustained, interruptible voice dialogue within an application interface.",
+      "friction": "Pattern 61 (Voice Input) treats voice as a text-equivalent — speak, see transcript, submit, read response. This preserves the prompt-response cycle in audio form. It does not address continuous conversation where the AI speaks responses aloud, the user can interrupt mid-sentence (barge-in), and the dialogue flows without explicit submit actions. Products like Gemini Live and ChatGPT Advanced Voice have demonstrated that users expect fluid, real-time voice exchange — not dictation.",
+      "newModel": "Live Voice mode transforms the center column into a conversational surface. Activating it (via a dedicated mode toggle in the prompt bar, distinct from the voice-input microphone) enters a sustained audio session: - The AI speaks responses using streaming text-to-speech. The transcript renders in the center column in real time, creating a parallel visual record. - The user can interrupt at any time (barge-in). The AI stops speaking, acknowledges the interruption, and processes the new input. The visual transcript marks the interruption point. - Turn-taking is managed by voice activity detection — no push-to-talk required, though a manual push-to-talk fallback is available. - The 5-region layout adapts: the left panel continues to show the response TOC (each voice exchange becomes a section), pinned cards remain accessible, and the bottom bar retains all controls. The prompt input switches from a text field to a voice status indicator (\"Listening...\" / \"Speaking...\"). - An ambient/hands-free sub-mode minimizes the visual interface to a compact floating indicator, freeing the screen while maintaining the audio session. - On session end, the full transcript is preserved as standard response sections in the conversation history — no content is lost by choosing voice.",
+      "accessibility": "Live Voice mode must not be the only path to any capability. Every voice interaction has a text equivalent. The mode toggle announces state changes: \"Live voice conversation active. You can speak freely — I will respond aloud. Say 'stop' or press Escape to end.\" Interruption is announced: \"Listening.\" Visual transcript uses aria-live=\"polite\" for screen reader users who may be simultaneously using the text channel. Captions are always visible during AI speech for deaf and hard-of-hearing users. Respects prefers-reduced-motion for any accompanying visual animations (waveform, pulsing indicators)."
+    }
+  ]
+}
