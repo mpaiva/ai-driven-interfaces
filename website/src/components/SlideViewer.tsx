@@ -1853,49 +1853,6 @@ function SlideIllustration({ order }: { order: number }) {
       </svg>
     ),
     41: () => (
-      // Drag to Prompt — Today: copy-paste. New: drag cards as reference tokens
-      <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
-        <text x="115" y="24" text-anchor="middle" fill={F.muted} font-size="9" font-family="var(--font-sans)" font-weight="600">Today</text>
-        <rect x="16" y="34" width="198" height="260" rx="6" fill="none" stroke={F.border} stroke-width="1.2" />
-        {/* Text being copied */}
-        <rect x="36" y="60" width="158" height="60" rx="4" fill={F.bg} stroke={F.border} stroke-width="1" />
-        <rect x="48" y="72" width="130" height="6" rx="2" fill="rgba(100,150,255,0.2)" />
-        <rect x="48" y="84" width="100" height="6" rx="2" fill="rgba(100,150,255,0.2)" />
-        <rect x="48" y="96" width="110" height="6" rx="2" fill="rgba(100,150,255,0.2)" />
-        {/* Arrow to text field */}
-        <text x="115" y="140" text-anchor="middle" fill={F.muted} font-size="7" font-family="var(--font-sans)">Ctrl+C → Ctrl+V</text>
-        {/* Text field */}
-        <rect x="36" y="156" width="158" height="24" rx="4" fill="none" stroke={F.border} stroke-width="1" />
-        <rect x="44" y="164" width="70" height="6" rx="2" fill={F.border} opacity="0.3" />
-        <text x="115" y="220" text-anchor="middle" fill={F.muted} font-size="7" font-family="var(--font-sans)">Copy-paste text</text>
-
-        <text x="240" y="170" text-anchor="middle" fill={F.muted} font-size="18" font-family="var(--font-sans)">→</text>
-
-        <text x="365" y="24" text-anchor="middle" fill={F.accent} font-size="9" font-family="var(--font-sans)" font-weight="600">New</text>
-        <rect x="266" y="34" width="198" height="260" rx="6" fill="none" stroke={F.accent} stroke-width="1.5" />
-        {/* Two pinned cards */}
-        <rect x="280" y="50" width="76" height="50" rx="4" fill={F.bg} stroke={F.accent} stroke-width="1.2" />
-        <rect x="288" y="58" width="50" height="6" rx="2" fill={F.accent} opacity="0.3" />
-        <rect x="288" y="70" width="60" height="6" rx="2" fill={F.accent} opacity="0.15" />
-        <text x="348" y="60" fill={F.accent} font-size="7" font-family="var(--font-sans)">📌</text>
-        <rect x="366" y="50" width="76" height="50" rx="4" fill={F.bg} stroke={F.accent} stroke-width="1.2" />
-        <rect x="374" y="58" width="50" height="6" rx="2" fill={F.accent} opacity="0.3" />
-        <rect x="374" y="70" width="60" height="6" rx="2" fill={F.accent} opacity="0.15" />
-        <text x="434" y="60" fill={F.accent} font-size="7" font-family="var(--font-sans)">📌</text>
-        {/* Drag arrows */}
-        <path d="M318 104 L340 140" stroke={F.accent} stroke-width="1.2" stroke-dasharray="4 2" />
-        <path d="M404 104 L380 140" stroke={F.accent} stroke-width="1.2" stroke-dasharray="4 2" />
-        {/* Prompt bar with reference tokens */}
-        <rect x="286" y="150" width="158" height="32" rx="6" fill="none" stroke={F.accent} stroke-width="1.2" />
-        <rect x="294" y="158" width="44" height="16" rx="8" fill={F.accent} opacity="0.2" stroke={F.accent} stroke-width="0.6" />
-        <text x="316" y="170" text-anchor="middle" fill={F.accent} font-size="5" font-family="var(--font-sans)">Card A</text>
-        <rect x="344" y="158" width="44" height="16" rx="8" fill={F.accent} opacity="0.2" stroke={F.accent} stroke-width="0.6" />
-        <text x="366" y="170" text-anchor="middle" fill={F.accent} font-size="5" font-family="var(--font-sans)">Card B</text>
-        <text x="400" y="170" fill={F.accent} font-size="6" font-family="var(--font-sans)" opacity="0.5">compare</text>
-        <text x="365" y="220" text-anchor="middle" fill={F.accent} font-size="7" font-family="var(--font-sans)">Drag cards as reference tokens</text>
-      </svg>
-    ),
-    42: () => (
       // Bottom Sheet Snap Points — Today: open/closed. New: peek/half/full
       <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
         <text x="115" y="24" text-anchor="middle" fill={F.muted} font-size="9" font-family="var(--font-sans)" font-weight="600">Today</text>
@@ -1944,7 +1901,7 @@ function SlideIllustration({ order }: { order: number }) {
         <path d="M448 278 L448 271 M446 273 L448 270 L450 273" stroke="white" stroke-width="1" stroke-linecap="round" fill="none" />
       </svg>
     ),
-    43: () => (
+    42: () => (
       // Offline Mode — Today: error screen. New: saved responses + queued prompt
       <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
         <text x="115" y="24" text-anchor="middle" fill={F.muted} font-size="9" font-family="var(--font-sans)" font-weight="600">Today</text>

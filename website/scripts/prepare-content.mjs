@@ -87,9 +87,8 @@ const slides = [
   { file: '12e-pattern-17b.md', slug: 'pattern-voice-pipeline', title: 'Where are we stuck?', order: 38 },
   { file: '12e-pattern-17c.md', slug: 'pattern-voice-resume', title: 'How does this person match?', order: 39 },
   { file: '12e-pattern-17d.md', slug: 'pattern-voice-compare', title: 'Compare these two', order: 40 },
-  { file: '12e-pattern-18.md', slug: 'pattern-drag-to-prompt', title: 'Pattern: Drag to Prompt', order: 41 },
-  { file: '12e-pattern-19.md', slug: 'pattern-bottom-sheet', title: 'Pattern: Bottom Sheet Snap Points', order: 42 },
-  { file: '12e-pattern-20.md', slug: 'pattern-offline-mode', title: 'Pattern: Offline Mode', order: 43 },
+  { file: '12e-pattern-19.md', slug: 'pattern-bottom-sheet', title: 'Pattern: Bottom Sheet Snap Points', order: 41 },
+  { file: '12e-pattern-20.md', slug: 'pattern-offline-mode', title: 'Pattern: Offline Mode', order: 42 },
 ];
 
 /**
