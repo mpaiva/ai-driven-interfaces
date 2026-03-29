@@ -71,28 +71,58 @@ function SlideIllustration({ order }: { order: number }) {
 
   const illustrations: Record<number, () => preact.JSX.Element> = {
     0: () => (
-      // Cover: the actual blank slate view
-      <svg viewBox="0 0 400 300" class="w-full" aria-hidden="true">
-        <AppFrame h={300}>
-          {/* Blank slate centered content */}
-          <text x="200" y="115" text-anchor="middle" fill={F.text} font-size="13" font-family="var(--font-sans)" font-weight="700">What do you need today?</text>
-          <text x="200" y="134" text-anchor="middle" fill={F.muted} font-size="9" font-family="var(--font-sans)">Ask anything or start with one of these</text>
-          {/* Conversation starters — 2x2 grid */}
-          {[['Open requisitions', 'Find candidates'], ['Hiring pipeline', 'Candidate profile']].map((row, ri) =>
-            row.map((label, ci) => {
-              const cx = 152 + ci * 96;
-              const cy = 152 + ri * 30;
-              return (
-                <g key={`${ri}-${ci}`}>
-                  <rect x={cx} y={cy} width={88} height={22} rx="11" fill="none" stroke={F.border} stroke-width="1" />
-                  <text x={cx + 44} y={cy + 15} text-anchor="middle" fill={F.text} font-size="7" font-family="var(--font-sans)">{label}</text>
-                </g>
-              );
-            })
-          )}
-          <PromptBar y={242} />
-          <BottomBar y={272} />
-        </AppFrame>
+      // Cover: the actual blank slate — generous whitespace, centered content, accurate bars
+      <svg viewBox="0 0 480 360" class="w-full" aria-hidden="true">
+        {/* App frame */}
+        <rect x="20" y="8" width="440" height="344" rx="8" fill="none" stroke={F.border} stroke-width="1.5" />
+
+        {/* === Large empty canvas above === */}
+
+        {/* Centered blank slate content */}
+        <text x="240" y="168" text-anchor="middle" fill={F.text} font-size="15" font-family="var(--font-sans)" font-weight="700">What do you need today?</text>
+        <text x="240" y="190" text-anchor="middle" fill={F.muted} font-size="10" font-family="var(--font-sans)">Ask anything or start with one of these</text>
+
+        {/* Conversation starters — 2x2 grid, wider chips */}
+        {[['Open requisitions', 'Find candidates'], ['Hiring pipeline', 'Candidate profile']].map((row, ri) =>
+          row.map((label, ci) => {
+            const cx = 142 + ci * 116;
+            const cy = 210 + ri * 36;
+            return (
+              <g key={`${ri}-${ci}`}>
+                <rect x={cx} y={cy} width={108} height={28} rx="14" fill="none" stroke={F.border} stroke-width="1.2" />
+                <text x={cx + 54} y={cy + 18} text-anchor="middle" fill={F.text} font-size="9" font-family="var(--font-sans)">{label}</text>
+              </g>
+            );
+          })
+        )}
+
+        {/* === Prompt bar === */}
+        <line x1="20" y1="296" x2="460" y2="296" stroke={F.border} stroke-width="0.5" />
+        {/* List icon */}
+        <rect x="34" y="306" width="18" height="18" rx="3" fill="none" stroke={F.border} stroke-width="1.2" />
+        <line x1="38" y1="312" x2="48" y2="312" stroke={F.border} stroke-width="1" />
+        <line x1="38" y1="317" x2="48" y2="317" stroke={F.border} stroke-width="1" />
+        {/* Input field */}
+        <text x="62" y="320" fill={F.muted} font-size="9" font-family="var(--font-sans)">Ask anything... (/ for commands, ↑↓ for history)</text>
+        {/* Send button */}
+        <circle cx="444" cy="315" r="11" fill={F.accent} />
+        <path d="M441 311 L444 319 M444 311 L444 319 M447 311 L444 319" stroke="white" stroke-width="0" />
+        <path d="M440 315 L448 315 M444 311 L444 319" stroke="white" stroke-width="2" stroke-linecap="round" />
+
+        {/* === Bottom bar === */}
+        <line x1="20" y1="330" x2="460" y2="330" stroke={F.border} stroke-width="0.5" />
+        {/* AI badge */}
+        <circle cx="38" cy="343" r="10" fill={F.accent} />
+        <text x="38" y="347" text-anchor="middle" fill="white" font-size="7" font-family="var(--font-sans)" font-weight="700">AI</text>
+        {/* Module name */}
+        <text x="56" y="347" fill={F.text} font-size="10" font-family="var(--font-sans)" font-weight="600">Recruiting</text>
+        {/* Nav icons */}
+        {[0,1,2,3,4].map(i => (
+          <circle key={i} cx={260 + i * 30} cy={343} r="8" fill="none" stroke={F.border} stroke-width="1.2" />
+        ))}
+        {/* User avatar */}
+        <circle cx="444" cy="343" r="10" fill={F.bg} stroke={F.border} stroke-width="1.2" />
+        <text x="444" y="347" text-anchor="middle" fill={F.muted} font-size="7" font-family="var(--font-sans)" font-weight="600">MP</text>
       </svg>
     ),
     1: () => (
