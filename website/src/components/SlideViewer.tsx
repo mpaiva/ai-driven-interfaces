@@ -152,6 +152,91 @@ function SlideIllustration({ order }: { order: number }) {
       </svg>
     ),
     2: () => (
+      // Supply-Side vs Demand-Side comparison
+      <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
+        {/* === LEFT SIDE: Traditional SaaS === */}
+        <rect x="16" y="28" width="196" height="280" rx="8" fill="none" stroke={F.border} stroke-width="1.5" />
+
+        {/* Banner with logo */}
+        <rect x="16" y="28" width="196" height="32" rx="8" fill={F.bg} stroke={F.border} stroke-width="1" />
+        <rect x="26" y="36" width="36" height="16" rx="3" fill={F.border} opacity="0.5" />
+        <text x="34" y="48" fill={F.muted} font-size="6" font-family="var(--font-sans)">Logo</text>
+        <text x="180" y="48" fill={F.muted} font-size="6" font-family="var(--font-sans)">Sign in</text>
+
+        {/* Nav bar */}
+        <rect x="16" y="62" width="196" height="22" fill={F.bg} stroke={F.border} stroke-width="1" />
+        {['Home', 'Dash', 'Reports', 'Settings'].map((l, i) => (
+          <text key={i} x={42 + i * 46} y={77} text-anchor="middle" fill={F.muted} font-size="6.5" font-family="var(--font-sans)">{l}</text>
+        ))}
+
+        {/* Dashboard with sidebar and widget boxes */}
+        <rect x="16" y="86" width="44" height="178" fill={F.bg} stroke={F.border} stroke-width="0.75" />
+        {[0,1,2,3].map(i => (
+          <rect key={i} x="22" y={96 + i * 42} width="32" height="8" rx="2" fill={F.border} opacity="0.4" />
+        ))}
+
+        {/* Widget boxes in main area */}
+        {[[64, 92, 68, 48], [138, 92, 68, 48], [64, 148, 68, 48], [138, 148, 68, 48]].map(([x,y,w,h], i) => (
+          <g key={i}>
+            <rect x={x} y={y} width={w} height={h} rx="4" fill="none" stroke={F.border} stroke-width="1" />
+            <rect x={x+6} y={y+8} width={w-12} height="6" rx="3" fill={F.border} opacity="0.3" />
+            <rect x={x+6} y={y+20} width={w-20} height="6" rx="3" fill={F.border} opacity="0.2" />
+          </g>
+        ))}
+
+        {/* Footer */}
+        <rect x="16" y="268" width="196" height="40" rx="8" fill={F.bg} stroke={F.border} stroke-width="1" />
+        <text x="114" y="292" text-anchor="middle" fill={F.muted} font-size="6" font-family="var(--font-sans)">Footer - Legal - Privacy - Contact</text>
+
+        {/* Label */}
+        <text x="114" y="326" text-anchor="middle" fill={F.text} font-size="11" font-family="var(--font-sans)" font-weight="700">Supply-side</text>
+        <text x="114" y="342" text-anchor="middle" fill={F.muted} font-size="8" font-family="var(--font-sans)">System decides what you see</text>
+
+        {/* === VS DIVIDER === */}
+        <text x="240" y="178" text-anchor="middle" fill={F.muted} font-size="14" font-family="var(--font-sans)" font-weight="700">vs</text>
+
+        {/* === RIGHT SIDE: New model blank slate === */}
+        <rect x="268" y="28" width="196" height="280" rx="8" fill="none" stroke={F.accent} stroke-width="2" />
+
+        {/* Large empty canvas */}
+        <text x="366" y="130" text-anchor="middle" fill={F.text} font-size="11" font-family="var(--font-sans)" font-weight="700">What do you need?</text>
+        <text x="366" y="148" text-anchor="middle" fill={F.muted} font-size="7" font-family="var(--font-sans)">Ask anything or start with one of these</text>
+
+        {/* Conversation starters */}
+        {['Open requisitions', 'Find candidates', 'Hiring pipeline'].map((label, i) => (
+          <g key={i}>
+            <rect x={306 + (i % 2) * 62} y={160 + Math.floor(i / 2) * 26} width={56} height={20} rx="10" fill="none" stroke={F.border} stroke-width="1" />
+            <text x={334 + (i % 2) * 62} y={174 + Math.floor(i / 2) * 26} text-anchor="middle" fill={F.text} font-size="6" font-family="var(--font-sans)">{label}</text>
+          </g>
+        ))}
+
+        {/* Prompt bar */}
+        <line x1="268" y1="246" x2="464" y2="246" stroke={F.border} stroke-width="1" />
+        <rect x="278" y="252" width="16" height="16" rx="3" fill="none" stroke={F.border} stroke-width="1" />
+        <text x="302" y="264" fill={F.muted} font-size="6" font-family="var(--font-sans)">Ask anything...</text>
+        <circle cx="452" cy="260" r="8" fill={F.accent} />
+        <path d="M452 264 L452 257 M449 260 L452 256 L455 260" stroke="white" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+
+        {/* Bottom bar */}
+        <line x1="268" y1="276" x2="464" y2="276" stroke={F.border} stroke-width="1" />
+        <circle cx="282" cy="290" r="8" fill={F.accent} />
+        <text x="282" y="294" text-anchor="middle" fill="white" font-size="6" font-family="var(--font-sans)" font-weight="700">AI</text>
+        <text x="296" y="294" fill={F.text} font-size="7" font-family="var(--font-sans)" font-weight="600">Recruiting</text>
+        {[0,1,2,3,4].map(i => (
+          <circle key={i} cx={370 + (i - 2) * 18} cy={290} r="6" fill="none" stroke={F.border} stroke-width="1" />
+        ))}
+        <circle cx="452" cy="290" r="8" fill={F.bg} stroke={F.border} stroke-width="1" />
+        <text x="452" y="294" text-anchor="middle" fill={F.muted} font-size="6" font-family="var(--font-sans)" font-weight="600">MP</text>
+
+        {/* Label */}
+        <text x="366" y="326" text-anchor="middle" fill={F.accent} font-size="11" font-family="var(--font-sans)" font-weight="700">Demand-side</text>
+        <text x="366" y="342" text-anchor="middle" fill={F.muted} font-size="8" font-family="var(--font-sans)">You say what you need</text>
+
+        {/* Title */}
+        <text x="240" y="370" text-anchor="middle" fill={F.text} font-size="10" font-family="var(--font-sans)" font-weight="500">Two models of interface design</text>
+      </svg>
+    ),
+    3: () => (
       // Blank slate: empty canvas, same frame as slide 0
       <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
         <rect x="16" y="6" width="448" height="368" rx="10" fill="none" stroke={F.border} stroke-width="1.5" />
@@ -182,7 +267,7 @@ function SlideIllustration({ order }: { order: number }) {
         <text x="448" y="364" text-anchor="middle" fill={F.muted} font-size="8" font-family="var(--font-sans)" font-weight="600">MP</text>
       </svg>
     ),
-    3: () => (
+    4: () => (
       // Prompt as entry point with conversation starters
       <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
         {/* App frame */}
@@ -233,7 +318,7 @@ function SlideIllustration({ order }: { order: number }) {
         <text x="448" y="364" text-anchor="middle" fill={F.muted} font-size="8" font-family="var(--font-sans)" font-weight="600">MP</text>
       </svg>
     ),
-    4: () => (
+    5: () => (
       // Content flows upward from the prompt
       <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
         {/* App frame */}
@@ -277,7 +362,7 @@ function SlideIllustration({ order }: { order: number }) {
         <text x="448" y="364" text-anchor="middle" fill={F.muted} font-size="8" font-family="var(--font-sans)" font-weight="600">MP</text>
       </svg>
     ),
-    5: () => (
+    6: () => (
       // Bottom bar as control center with panel sliding up, icons in nav
       <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
         {/* App frame */}
@@ -352,7 +437,7 @@ function SlideIllustration({ order }: { order: number }) {
         <text x="448" y="364" text-anchor="middle" fill={F.muted} font-size="8" font-family="var(--font-sans)" font-weight="600">MP</text>
       </svg>
     ),
-    6: () => (
+    7: () => (
       // Three-column canvas with side panels visible
       <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
         {/* App frame */}
@@ -412,7 +497,54 @@ function SlideIllustration({ order }: { order: number }) {
         <text x="448" y="364" text-anchor="middle" fill={F.muted} font-size="8" font-family="var(--font-sans)" font-weight="600">MP</text>
       </svg>
     ),
-    7: () => (
+    8: () => (
+      // Transition: What fills the canvas?
+      <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
+        {/* App frame */}
+        <rect x="16" y="6" width="448" height="368" rx="10" fill="none" stroke={F.border} stroke-width="1.5" />
+
+        {/* Left panel — faded/empty */}
+        <rect x="16" y="6" width="100" height="300" rx="0" fill={F.bg} stroke={F.border} stroke-width="1" opacity="0.35" />
+        <text x="66" y="150" text-anchor="middle" fill={F.border} font-size="20" font-family="var(--font-sans)" font-weight="300" opacity="0.4">...</text>
+
+        {/* Center column — question mark state */}
+        <rect x="120" y="6" width="240" height="300" rx="0" fill="none" stroke={F.accent} stroke-width="1.5" opacity="0.6" />
+        <text x="240" y="140" text-anchor="middle" fill={F.accent} font-size="64" font-family="var(--font-sans)" font-weight="200" opacity="0.5">?</text>
+        <text x="240" y="180" text-anchor="middle" fill={F.muted} font-size="11" font-family="var(--font-sans)">What fills the canvas?</text>
+        <text x="240" y="200" text-anchor="middle" fill={F.border} font-size="9" font-family="var(--font-sans)">The AI generates UI on demand</text>
+
+        {/* Three dots suggesting anticipation */}
+        {[0,1,2].map(i => (
+          <circle key={i} cx={224 + i * 16} cy={230} r="3" fill={F.accent} opacity={0.2 + i * 0.15} />
+        ))}
+
+        {/* Right panel — faded/empty */}
+        <rect x="364" y="6" width="100" height="300" rx="0" fill={F.bg} stroke={F.border} stroke-width="1" opacity="0.35" />
+        <text x="414" y="150" text-anchor="middle" fill={F.border} font-size="20" font-family="var(--font-sans)" font-weight="300" opacity="0.4">...</text>
+
+        {/* Prompt bar */}
+        <line x1="16" y1="306" x2="464" y2="306" stroke={F.border} stroke-width="1" />
+        <rect x="32" y="316" width="20" height="20" rx="4" fill="none" stroke={F.border} stroke-width="1.2" />
+        <line x1="37" y1="323" x2="47" y2="323" stroke={F.border} stroke-width="1" />
+        <line x1="37" y1="328" x2="47" y2="328" stroke={F.border} stroke-width="1" />
+        <text x="64" y="330" fill={F.muted} font-size="9" font-family="var(--font-sans)">Ask anything... (/ for commands, ↑↓ for history)</text>
+        <circle cx="448" cy="326" r="12" fill={F.accent} />
+        <path d="M448 331 L448 322 M444 325 L448 321 L452 325" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+
+        {/* Bottom bar */}
+        <line x1="16" y1="346" x2="464" y2="346" stroke={F.border} stroke-width="1" />
+        <circle cx="36" cy="360" r="10" fill={F.accent} />
+        <text x="36" y="364" text-anchor="middle" fill="white" font-size="8" font-family="var(--font-sans)" font-weight="700">AI</text>
+        <text x="54" y="364" fill={F.text} font-size="10" font-family="var(--font-sans)" font-weight="600">Recruiting</text>
+        <text x="114" y="364" fill={F.muted} font-size="8" font-family="var(--font-sans)">&#8964;</text>
+        {[0,1,2,3,4].map(i => (
+          <circle key={i} cx={240 + (i - 2) * 32} cy={360} r="9" fill="none" stroke={F.border} stroke-width="1.2" />
+        ))}
+        <circle cx="448" cy="360" r="10" fill={F.bg} stroke={F.border} stroke-width="1.2" />
+        <text x="448" y="364" text-anchor="middle" fill={F.muted} font-size="8" font-family="var(--font-sans)" font-weight="600">MP</text>
+      </svg>
+    ),
+    9: () => (
       // Generative UI: prompt → MCP tool → rendered card
       <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
         {/* Step 1: Prompt */}
@@ -470,7 +602,7 @@ function SlideIllustration({ order }: { order: number }) {
         <text x="392" y="173" text-anchor="middle" fill="white" font-size="9" font-family="var(--font-sans)">View</text>
       </svg>
     ),
-    8: () => (
+    10: () => (
       // Pin to canvas — card in center, pinned copy in left panel
       <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
         {/* App frame */}
@@ -536,7 +668,7 @@ function SlideIllustration({ order }: { order: number }) {
         <text x="448" y="364" text-anchor="middle" fill={F.muted} font-size="8" font-family="var(--font-sans)" font-weight="600">MP</text>
       </svg>
     ),
-    9: () => (
+    11: () => (
       // Skip links evolved: side-by-side comparison, old vs new
       <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
         {/* Labels */}
@@ -596,7 +728,7 @@ function SlideIllustration({ order }: { order: number }) {
         <text x="240" y="196" text-anchor="middle" fill={F.muted} font-size="12" font-family="var(--font-sans)" font-weight="700">vs</text>
       </svg>
     ),
-    10: () => (
+    12: () => (
       // New landmark vocabulary: accurate 5-region layout
       // Three columns on top, full-width prompt bar, full-width control center
       <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
@@ -642,7 +774,7 @@ function SlideIllustration({ order }: { order: number }) {
         <text x="240" y="366" text-anchor="middle" fill={F.text} font-size="10" font-family="var(--font-sans)">No &lt;header&gt; or &lt;footer&gt; — only &lt;section&gt; and &lt;nav&gt; with aria-label</text>
       </svg>
     ),
-    11: () => (
+    13: () => (
       // Response history as TOC: left panel with numbered anchors
       <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
         {/* Left panel — TOC */}
@@ -680,7 +812,7 @@ function SlideIllustration({ order }: { order: number }) {
         <text x="240" y="364" text-anchor="middle" fill={F.muted} font-size="9" font-family="var(--font-sans)">Click TOC item → focus jumps to that response section</text>
       </svg>
     ),
-    12: () => (
+    14: () => (
       // Coexistence: modal floating over the canvas
       <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
         {/* Canvas behind (dimmed) */}
@@ -719,7 +851,7 @@ function SlideIllustration({ order }: { order: number }) {
         <text x="240" y="357" text-anchor="middle" fill={F.muted} font-size="9" font-family="var(--font-sans)">"Create a new requisition"</text>
       </svg>
     ),
-    13: () => (
+    15: () => (
       // From pages to canvases: transformation arrow
       <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
         {/* Left: old page model */}
