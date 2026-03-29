@@ -1303,7 +1303,7 @@ function SlideIllustration({ order }: { order: number }) {
         <rect x="16" y="34" width="198" height="260" rx="6" fill="none" stroke={F.border} stroke-width="1.2" />
         {/* Record view */}
         <rect x="32" y="50" width="166" height="24" rx="3" fill={F.bg} stroke={F.border} stroke-width="1" />
-        <text x="44" y="66" fill={F.muted} font-size="7" font-family="var(--font-sans)">Jane Doe — Applied</text>
+        <text x="44" y="66" fill={F.muted} font-size="7" font-family="var(--font-sans)">Maria Pereira — Applied</text>
         <rect x="156" y="54" width="32" height="16" rx="3" fill={F.border} opacity="0.4" />
         <text x="172" y="66" text-anchor="middle" fill={F.muted} font-size="6" font-family="var(--font-sans)">Edit</text>
         {/* Arrow down */}
@@ -1322,21 +1322,26 @@ function SlideIllustration({ order }: { order: number }) {
 
         <text x="365" y="24" text-anchor="middle" fill={F.accent} font-size="9" font-family="var(--font-sans)" font-weight="600">New</text>
         <rect x="266" y="34" width="198" height="260" rx="6" fill="none" stroke={F.accent} stroke-width="1.5" />
-        {/* Prompt */}
-        <rect x="276" y="50" width="178" height="22" rx="4" fill="none" stroke={F.accent} stroke-width="1" />
-        <text x="290" y="65" fill={F.accent} font-size="7" font-family="var(--font-sans)">"change status to interviewing"</text>
-        {/* Confirmation card */}
-        <rect x="286" y="90" width="160" height="100" rx="6" fill={F.bg} stroke={F.accent} stroke-width="1.5" />
-        <text x="366" y="110" text-anchor="middle" fill={F.accent} font-size="8" font-family="var(--font-sans)" font-weight="600">Confirm change</text>
-        <text x="300" y="130" fill={F.accent} font-size="7" font-family="var(--font-sans)" opacity="0.7">Jane Doe</text>
-        <text x="300" y="145" fill={F.accent} font-size="7" font-family="var(--font-sans)" opacity="0.7">Applied → Interviewing</text>
-        <rect x="366" y="160" width="52" height="18" rx="4" fill={F.accent} opacity="0.25" stroke={F.accent} stroke-width="0.8" />
-        <text x="392" y="173" text-anchor="middle" fill={F.accent} font-size="7" font-family="var(--font-sans)">Confirm</text>
-        {/* Prompt bar */}
-        <rect x="276" y="264" width="178" height="20" rx="4" fill="none" stroke={F.accent} stroke-width="0.8" opacity="0.5" />
-        <text x="290" y="278" fill={F.accent} font-size="6" font-family="var(--font-sans)" opacity="0.4">Ask anything...</text>
-        <circle cx="448" cy="274" r="6" fill={F.accent} opacity="0.4" />
-        <path d="M448 278 L448 271 M446 273 L448 270 L450 273" stroke="white" stroke-width="1" stroke-linecap="round" fill="none" />
+
+        {/* Confirmation card — in the canvas area */}
+        <rect x="280" y="50" width="170" height="120" rx="6" fill={F.bg} stroke={F.accent} stroke-width="1.5" />
+        <text x="365" y="70" text-anchor="middle" fill={F.accent} font-size="9" font-family="var(--font-sans)" font-weight="700">Confirm change</text>
+        <line x1="292" y1="78" x2="438" y2="78" stroke={F.accent} stroke-width="0.5" opacity="0.3" />
+        <text x="292" y="96" fill={F.text} font-size="7.5" font-family="var(--font-sans)" font-weight="600">Maria Pereira</text>
+        <text x="292" y="112" fill={F.muted} font-size="7" font-family="var(--font-sans)">Status:</text>
+        <text x="324" y="112" fill={F.muted} font-size="7" font-family="var(--font-sans)">Applied</text>
+        <text x="368" y="112" fill={F.accent} font-size="7" font-family="var(--font-sans)" font-weight="600">→ Interviewing</text>
+        {/* Buttons */}
+        <rect x="292" y="130" width="52" height="18" rx="4" fill="none" stroke={F.border} stroke-width="0.8" />
+        <text x="318" y="143" text-anchor="middle" fill={F.muted} font-size="7" font-family="var(--font-sans)">Cancel</text>
+        <rect x="350" y="130" width="60" height="18" rx="4" fill={F.accent} />
+        <text x="380" y="143" text-anchor="middle" fill="white" font-size="7" font-family="var(--font-sans)">Confirm</text>
+
+        {/* Prompt bar at bottom with the command */}
+        <rect x="276" y="260" width="178" height="22" rx="4" fill="none" stroke={F.accent} stroke-width="1" />
+        <text x="290" y="275" fill={F.accent} font-size="7" font-family="var(--font-sans)" opacity="0.6">"change Maria's status to interviewing"</text>
+        <circle cx="448" cy="271" r="7" fill={F.accent} />
+        <path d="M448 275 L448 268 M445 270 L448 267 L451 270" stroke="white" stroke-width="1.2" stroke-linecap="round" fill="none" />
       </svg>
     ),
     29: () => (
