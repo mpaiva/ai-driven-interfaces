@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import ThemeToggle from './ThemeToggle.astro';
 
 interface Props {
   currentSlug: string;
@@ -21,21 +22,20 @@ const toolLinks = [
 ];
 ---
 
-<nav
-  id="sidebar"
-  class="hidden lg:flex flex-col w-72 shrink-0 border-r border-(--color-border) bg-(--color-surface-alt) h-screen sticky top-0 overflow-y-auto"
-  aria-label="Site navigation"
->
-  <div class="p-6">
-    <a href="/" class="block text-lg font-bold text-(--color-primary) hover:text-(--color-accent) transition-colors">
-      AI Interface Thesis
-    </a>
-    <p class="text-xs text-(--color-text-muted) mt-1">by Marcelo Paiva</p>
+<aside class="hidden lg:flex flex-col w-72 shrink-0 border-r border-(--color-border) bg-(--color-surface-alt) h-screen sticky top-0 overflow-y-auto">
+  <div class="p-6 flex items-center justify-between">
+    <div>
+      <a href="/" class="block text-lg font-bold text-(--color-primary) hover:text-(--color-accent) transition-colors">
+        AI Interface Thesis
+      </a>
+      <p class="text-xs text-(--color-text-muted) mt-1">by Marcelo Paiva</p>
+    </div>
+    <ThemeToggle />
   </div>
 
-  <div class="flex-1 px-4 pb-6">
-    <p class="px-2 text-xs font-semibold uppercase tracking-wider text-(--color-text-muted) mb-2">Chapters</p>
-    <ol class="space-y-0.5">
+  <nav aria-label="Site navigation" class="flex-1 px-4 pb-6">
+    <p id="sidebar-chapters-heading" class="px-2 text-xs font-semibold uppercase tracking-wider text-(--color-text-muted) mb-2">Chapters</p>
+    <ol class="space-y-0.5" aria-labelledby="sidebar-chapters-heading">
       {chapters.map((ch) => {
         const href = `/chapters/${ch.data.slug}`;
         const isActive = currentSlug.includes(ch.data.slug);
@@ -61,8 +61,8 @@ const toolLinks = [
 
     <hr class="my-4 border-(--color-border)" />
 
-    <p class="px-2 text-xs font-semibold uppercase tracking-wider text-(--color-text-muted) mb-2">Reference</p>
-    <ul class="space-y-0.5">
+    <p id="sidebar-reference-heading" class="px-2 text-xs font-semibold uppercase tracking-wider text-(--color-text-muted) mb-2">Reference</p>
+    <ul class="space-y-0.5" aria-labelledby="sidebar-reference-heading">
       {referenceLinks.map(({ href, label }) => {
         const isActive = currentSlug === href;
         return (
@@ -86,8 +86,8 @@ const toolLinks = [
 
     <hr class="my-4 border-(--color-border)" />
 
-    <p class="px-2 text-xs font-semibold uppercase tracking-wider text-(--color-text-muted) mb-2">Explore</p>
-    <ul class="space-y-0.5">
+    <p id="sidebar-explore-heading" class="px-2 text-xs font-semibold uppercase tracking-wider text-(--color-text-muted) mb-2">Explore</p>
+    <ul class="space-y-0.5" aria-labelledby="sidebar-explore-heading">
       {toolLinks.map(({ href, label }) => {
         const isActive = currentSlug === href;
         return (
@@ -108,5 +108,5 @@ const toolLinks = [
         );
       })}
     </ul>
-  </div>
-</nav>
+  </nav>
+</aside>

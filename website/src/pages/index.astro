@@ -1,14 +1,18 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
 import { getCollection } from 'astro:content';
 
 const chapters = (await getCollection('chapters')).sort((a, b) => a.data.order - b.data.order);
 ---
 
 <BaseLayout title="AI Interface Thesis" description="Rethinking the Web Interface for the Age of AI — a UX dissertation proposing a bottom-up, prompt-driven interface model.">
-  <div class="min-h-screen flex flex-col">
+  <main id="main-content" class="min-h-screen flex flex-col">
     <!-- Hero -->
-    <header class="flex-1 flex items-center justify-center px-6 py-24">
+    <header class="flex-1 flex items-center justify-center px-6 py-24 relative">
+      <div class="absolute top-4 right-4">
+        <ThemeToggle />
+      </div>
       <div class="max-w-3xl text-center">
         <p class="text-sm font-medium uppercase tracking-widest text-(--color-accent) mb-4">A UX Dissertation</p>
         <h1 class="text-4xl md:text-6xl font-bold tracking-tight text-(--color-primary) leading-tight">
@@ -20,10 +24,10 @@ const chapters = (await getCollection('chapters')).sort((a, b) => a.data.order -
           in response to the user.
         </p>
         <p class="mt-4 text-sm text-(--color-text-muted)">
-          By <strong class="text-(--color-primary)">Marcelo Paiva</strong> &middot; UX Designer &amp; Accessibility Specialist &middot; ClearCompany
+          By <strong class="text-(--color-primary)">Marcelo Paiva</strong> &middot; UX Designer &amp; Accessibility Specialist &middot; ClearCo
         </p>
 
-        <div class="mt-10 flex flex-wrap justify-center gap-4">
+        <div class="mt-10 flex flex-wrap justify-center gap-4" role="group" aria-label="Quick actions">
           <a
             href="/chapters/the-web-has-not-changed"
             class="inline-flex items-center px-6 py-3 rounded-lg bg-(--color-accent) text-white font-medium hover:bg-(--color-accent-hover) transition-colors"
@@ -47,9 +51,9 @@ const chapters = (await getCollection('chapters')).sort((a, b) => a.data.order -
     </header>
 
     <!-- The Arc -->
-    <section class="bg-(--color-surface-alt) py-20 px-6" aria-label="The argument">
+    <section class="bg-(--color-surface-alt) py-20 px-6" aria-labelledby="chapters-heading">
       <div class="max-w-4xl mx-auto">
-        <h2 class="text-2xl font-bold text-(--color-primary) mb-8 text-center">The Argument in 13 Chapters</h2>
+        <h2 id="chapters-heading" class="text-2xl font-bold text-(--color-primary) mb-8 text-center">The Argument in 13 Chapters</h2>
         <ol class="space-y-3">
           {chapters.map((ch) => (
             <li>
@@ -57,12 +61,12 @@ const chapters = (await getCollection('chapters')).sort((a, b) => a.data.order -
                 href={`/chapters/${ch.data.slug}`}
                 class="group flex items-start gap-4 p-4 rounded-lg hover:bg-(--color-surface) transition-colors"
               >
-                <span class="shrink-0 w-8 h-8 rounded-full bg-(--color-accent)/10 text-(--color-accent) text-sm font-bold flex items-center justify-center">
+                <span class="shrink-0 w-8 h-8 rounded-full bg-(--color-accent)/10 text-(--color-accent) text-sm font-bold flex items-center justify-center" aria-hidden="true">
                   {ch.data.order}
                 </span>
                 <div>
                   <p class="font-medium text-(--color-primary) group-hover:text-(--color-accent) transition-colors">
-                    {ch.data.title}
+                    <span class="sr-only">Chapter {ch.data.order}: </span>{ch.data.title}
                   </p>
                   <p class="text-sm text-(--color-text-muted) mt-0.5">{ch.data.description}</p>
                 </div>
@@ -74,9 +78,9 @@ const chapters = (await getCollection('chapters')).sort((a, b) => a.data.order -
     </section>
 
     <!-- Reference & Tools -->
-    <section class="py-20 px-6" aria-label="Reference materials">
+    <section class="py-20 px-6" aria-labelledby="reference-heading">
       <div class="max-w-4xl mx-auto">
-        <h2 class="text-2xl font-bold text-(--color-primary) mb-8 text-center">Reference &amp; Tools</h2>
+        <h2 id="reference-heading" class="text-2xl font-bold text-(--color-primary) mb-8 text-center">Reference &amp; Tools</h2>
         <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           <a href="/patterns" class="group p-6 rounded-xl border border-(--color-border) hover:border-(--color-accent) transition-colors">
             <h3 class="font-semibold text-(--color-primary) group-hover:text-(--color-accent) transition-colors">Pattern Catalog</h3>
@@ -105,10 +109,10 @@ const chapters = (await getCollection('chapters')).sort((a, b) => a.data.order -
         </div>
       </div>
     </section>
+  </main>
 
-    <!-- Footer -->
-    <footer class="border-t border-(--color-border) py-8 px-6 text-center text-sm text-(--color-text-muted)">
-      <p>Marcelo Paiva &middot; ClearCompany &middot; 2025</p>
-    </footer>
-  </div>
+  <!-- Footer -->
+  <footer class="border-t border-(--color-border) py-8 px-6 text-center text-sm text-(--color-text-muted)" role="contentinfo">
+    <p>Marcelo Paiva &middot; ClearCo &middot; 2025</p>
+  </footer>
 </BaseLayout>

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Sidebar from '../components/Sidebar.astro';
+import MobileNav from '../components/MobileNav.astro';
 import { getCollection, render } from 'astro:content';
 
 const refs = await getCollection('references');
@@ -10,9 +11,10 @@ const { Content } = await render(glossary);
 ---
 
 <BaseLayout title="Key Concepts Glossary" description="Definitions of core concepts used throughout the AI Interface dissertation.">
+  <MobileNav currentSlug="/glossary" />
   <div class="flex min-h-screen">
     <Sidebar currentSlug="/glossary" />
-    <main id="main-content" class="flex-1 min-w-0">
+    <main id="main-content" class="flex-1 min-w-0" role="main">
       <div class="max-w-4xl mx-auto px-6 py-12 lg:px-8">
         <header class="mb-10">
           <p class="text-sm font-medium text-(--color-accent) mb-2">Reference</p>

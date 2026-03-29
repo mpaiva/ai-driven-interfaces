@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-AI Interface Prototype — a working proof-of-concept for an AI-driven interface paradigm from a UX dissertation by Marcelo Paiva (ClearCompany). The core thesis: AI enables a bottom-up, intent-driven layout model where the UI builds itself in response to user prompts, replacing traditional header/nav/main/footer with semantic regions.
+AI Interface Prototype — a working proof-of-concept for an AI-driven interface paradigm from a UX dissertation by Marcelo Paiva (ClearCo). The core thesis: AI enables a bottom-up, intent-driven layout model where the UI builds itself in response to user prompts, replacing traditional header/nav/main/footer with semantic regions.
 
 ## Repository Structure
 
@@ -28,13 +28,13 @@ Open `prototype/ai_interface_prototype.html` directly in a browser. No build ste
 
 The interface replaces traditional web layout with 5 semantic regions — NO `<header>` or `<footer>`:
 
-| Region | Element | Behavior |
-|---|---|---|
-| AI output (center) | `<main aria-label="AI output">` | Response stream, grows upward via `flex-direction: column-reverse` |
-| Left panel | `<section aria-label="Left panel">` | Response TOC (`<nav>` + `<ol>`) and pinned cards |
-| Right panel | `<section aria-label="Right panel">` | Filters, auxiliary views |
-| Prompt input | `<section aria-label="Prompt input">` | Bottom-anchored, supports ↑/↓ history navigation |
-| Control center | `<section aria-label="Control center">` | Bottom nav with slide-up panels, inline notifications |
+| Region             | Element                                 | Behavior                                                           |
+| ------------------ | --------------------------------------- | ------------------------------------------------------------------ |
+| AI output (center) | `<main aria-label="AI output">`         | Response stream, grows upward via `flex-direction: column-reverse` |
+| Left panel         | `<section aria-label="Left panel">`     | Response TOC (`<nav>` + `<ol>`) and pinned cards                   |
+| Right panel        | `<section aria-label="Right panel">`    | Filters, auxiliary views                                           |
+| Prompt input       | `<section aria-label="Prompt input">`   | Bottom-anchored, supports ↑/↓ history navigation                   |
+| Control center     | `<section aria-label="Control center">` | Bottom nav with slide-up panels, inline notifications              |
 
 Three-column layout uses CSS grid with animated `grid-template-columns` transitions.
 
@@ -81,10 +81,11 @@ Each AI response section owns its own `<h1>` (chapters in a book). Subsections u
 ## Figma Reference
 
 Design file: https://www.figma.com/design/Ssddg83FlaQUKgF5OxYHEz/AI-drive-interfaces
+
 - Page 1: Dissertation slide deck (13 slides)
 - Prototype page: 6 annotated interaction states
 
 ## Author
 
-Marcelo Paiva — UX Designer & Accessibility Specialist, ClearCompany
+Marcelo Paiva — UX Designer & Accessibility Specialist, ClearCo
 Dissertation: "Rethinking the Web Interface for the Age of AI"

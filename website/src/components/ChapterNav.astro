@@ -19,8 +19,9 @@ const { prev, next } = Astro.props;
       <a
         href={`/chapters/${prev.slug}`}
         class="group flex flex-col items-start text-sm max-w-[45%]"
+        aria-label={`Previous chapter: ${prev.order}. ${prev.title}`}
       >
-        <span class="text-(--color-text-muted) group-hover:text-(--color-accent) transition-colors text-xs uppercase tracking-wider">
+        <span class="text-(--color-text-muted) group-hover:text-(--color-accent) transition-colors text-xs uppercase tracking-wider" aria-hidden="true">
           Previous
         </span>
         <span class="text-(--color-primary) group-hover:text-(--color-accent) transition-colors font-medium mt-1">
@@ -33,8 +34,9 @@ const { prev, next } = Astro.props;
       <a
         href={`/chapters/${next.slug}`}
         class="group flex flex-col items-end text-sm text-right max-w-[45%]"
+        aria-label={`Next chapter: ${next.order}. ${next.title}`}
       >
-        <span class="text-(--color-text-muted) group-hover:text-(--color-accent) transition-colors text-xs uppercase tracking-wider">
+        <span class="text-(--color-text-muted) group-hover:text-(--color-accent) transition-colors text-xs uppercase tracking-wider" aria-hidden="true">
           Next
         </span>
         <span class="text-(--color-primary) group-hover:text-(--color-accent) transition-colors font-medium mt-1">

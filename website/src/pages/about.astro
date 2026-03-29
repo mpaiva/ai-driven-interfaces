@@ -1,12 +1,14 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Sidebar from '../components/Sidebar.astro';
+import MobileNav from '../components/MobileNav.astro';
 ---
 
 <BaseLayout title="About" description="About this dissertation and its author.">
+  <MobileNav currentSlug="/about" />
   <div class="flex min-h-screen">
     <Sidebar currentSlug="/about" />
-    <main id="main-content" class="flex-1 min-w-0">
+    <main id="main-content" class="flex-1 min-w-0" role="main">
       <div class="max-w-3xl mx-auto px-6 py-12 lg:px-8">
         <header class="mb-10">
           <h1 class="text-3xl md:text-4xl font-bold tracking-tight text-(--color-primary)">About This Project</h1>
@@ -28,7 +30,7 @@ import Sidebar from '../components/Sidebar.astro';
 
           <h2>The Author</h2>
           <p>
-            <strong>Marcelo Paiva</strong> is a UX Designer and Accessibility Specialist at ClearCompany. His work
+            <strong>Marcelo Paiva</strong> is a UX Designer and Accessibility Specialist at ClearCo. His work
             focuses on the intersection of AI, accessibility, and enterprise interface design. This dissertation
             represents his contribution toward defining the next generation of web interface conventions.
           </p>
