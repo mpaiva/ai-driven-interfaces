@@ -6,13 +6,23 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 AI Interface Prototype — a working proof-of-concept for an AI-driven interface paradigm from a UX dissertation by Marcelo Paiva (ClearCompany). The core thesis: AI enables a bottom-up, intent-driven layout model where the UI builds itself in response to user prompts, replacing traditional header/nav/main/footer with semantic regions.
 
+## Repository Structure
+
+```
+poc-clearco-mcp/
+├── prototype/           ← Interactive HTML/CSS/JS prototype
+│   └── ai_interface_prototype.html
+├── dissertation/        ← Full dissertation text (9 sections + appendixes)
+└── slides/              ← Slide deck summaries (14 slides)
+```
+
 ## Current State
 
-Single-file HTML/CSS/JS prototype (`ai_interface_prototype.html`) with all interactions implemented: prompt submission, response TOC navigation, pin-to-canvas, bottom panels, filters, notifications, and prompt history. This serves as the interaction reference for a planned React + TypeScript + Tailwind + shadcn/ui implementation.
+Single-file HTML/CSS/JS prototype (`prototype/ai_interface_prototype.html`) with all interactions implemented: prompt submission, response TOC navigation, pin-to-canvas, bottom panels, filters, notifications, and prompt history. This serves as the interaction reference for a planned React + TypeScript + Tailwind + shadcn/ui implementation.
 
 ## Running the Prototype
 
-Open `ai_interface_prototype.html` directly in a browser. No build step or dependencies.
+Open `prototype/ai_interface_prototype.html` directly in a browser. No build step or dependencies.
 
 ## Architecture: The 5-Region Layout Model
 
