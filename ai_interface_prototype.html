@@ -25,7 +25,10 @@
   --color-border-warning: #f5c842;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-body{margin:0;padding:0;height:100vh;overflow:hidden}
+:root{--focus-ring:3px solid #1d4ed8}
+*:focus{outline:none}
+*:focus-visible{outline:var(--focus-ring);outline-offset:2px}
+body{margin:0;padding:0;height:100vh;overflow:hidden;font-family:var(--font-sans,system-ui,sans-serif)}
 .app{display:flex;flex-direction:column;height:100vh;max-width:1200px;margin:0 auto;background:var(--color-background-primary);border-left:1px solid var(--color-border-tertiary);border-right:1px solid var(--color-border-tertiary);overflow:hidden;position:relative;font-family:var(--font-sans,system-ui,sans-serif)}
 .canvas{flex:1;position:relative;overflow:hidden}
 .side-panel{position:absolute;top:0;bottom:0;width:220px;background:var(--color-background-primary);border-right:1px solid var(--color-border-tertiary);display:flex;flex-direction:column;z-index:4;transform:translateX(-100%);transition:transform 0.25s ease,box-shadow 0.25s ease;overflow:hidden}
@@ -48,6 +51,7 @@ body{margin:0;padding:0;height:100vh;overflow:hidden}
 .toc-header{display:flex;justify-content:space-between;align-items:center;padding:0 4px;margin-bottom:8px}
 .toc-count{font-size:10px;color:var(--color-text-tertiary);font-variant-numeric:tabular-nums}
 .toc-search{width:100%;padding:5px 8px;border-radius:6px;border:1px solid var(--color-border-tertiary);background:var(--color-background-primary);font-size:11px;color:var(--color-text-primary);outline:none;font-family:inherit;margin-bottom:8px}
+.toc-search:focus-visible,.filter-select:focus-visible{outline:none;border-color:#1d4ed8;box-shadow:0 0 0 3px rgba(29,78,216,.35)}
 .toc-search::placeholder{color:var(--color-text-tertiary)}
 .toc-item.dimmed{opacity:.3}
 .comparison-table{width:100%;border-collapse:collapse;margin-top:8px;font-size:12px}
@@ -64,6 +68,7 @@ body{margin:0;padding:0;height:100vh;overflow:hidden}
 .mini-form{background:var(--color-background-secondary);border:1px solid var(--color-border-tertiary);border-radius:8px;padding:12px;margin-top:8px;display:flex;flex-direction:column;gap:8px}
 .mini-form label{font-size:11px;color:var(--color-text-secondary);display:flex;flex-direction:column;gap:4px}
 .mini-form input[type="date"],.mini-form input[type="text"]{padding:6px 8px;border-radius:6px;border:1px solid var(--color-border-tertiary);font-size:12px;font-family:inherit;color:var(--color-text-primary)}
+.mini-form input:focus-visible{outline:none;border-color:#1d4ed8;box-shadow:0 0 0 3px rgba(29,78,216,.35)}
 .mini-form-actions{display:flex;gap:6px;justify-content:flex-end}
 .mini-form-btn{padding:5px 14px;border-radius:6px;font-size:11px;cursor:pointer;font-family:inherit;border:none;transition:opacity .15s}
 .mini-form-btn.primary{background:var(--color-text-primary);color:var(--color-background-primary)}
@@ -128,7 +133,7 @@ body{margin:0;padding:0;height:100vh;overflow:hidden}
 .role-chip{padding:3px 10px;border-radius:12px;border:1px solid var(--color-border-tertiary);background:var(--color-background-primary);font-size:10px;color:var(--color-text-tertiary);cursor:pointer;font-family:inherit;transition:all .15s}
 .role-chip.active{background:var(--color-text-primary);color:var(--color-background-primary);border-color:var(--color-text-primary)}
 .prompt-input{width:100%;background:var(--color-background-secondary);border:1px solid var(--color-border-secondary);border-radius:20px;padding:7px 13px;font-size:13px;color:var(--color-text-primary);outline:none;font-family:inherit;transition:border-color .15s}
-.prompt-input:focus{border-color:var(--color-border-primary)}
+.prompt-input:focus-visible{outline:none;border-color:#1d4ed8;box-shadow:0 0 0 3px rgba(29,78,216,.35)}
 .prompt-input::placeholder{color:var(--color-text-tertiary)}
 .send-btn{width:28px;height:28px;border-radius:50%;background:var(--color-text-primary);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:opacity .15s,transform .15s}
 .send-btn:hover{opacity:.8;transform:scale(1.05)}
@@ -143,6 +148,16 @@ body{margin:0;padding:0;height:100vh;overflow:hidden}
 .module-name:hover svg{opacity:.7}
 .module-dropdown{position:absolute;bottom:calc(100% + 6px);left:14px;width:220px;background:var(--color-background-primary);border:1px solid var(--color-border-tertiary);border-radius:10px;padding:6px;z-index:30;box-shadow:0 -4px 16px rgba(0,0,0,.1);display:none}
 .module-dropdown.open{display:block;animation:slideUp .15s ease}
+.more-menu{position:fixed;bottom:56px;width:200px;background:var(--color-background-primary);border:1px solid var(--color-border-tertiary);border-radius:10px;padding:6px;z-index:60;box-shadow:0 -4px 16px rgba(0,0,0,.1);display:none;font-family:var(--font-sans,system-ui,sans-serif)}
+.more-menu.open{display:block;animation:slideUp .15s ease}
+.more-menu-item{padding:8px 10px;border-radius:6px;font-size:12px;color:var(--color-text-secondary);cursor:pointer;border:none;background:none;width:100%;text-align:left;font-family:inherit;display:flex;align-items:center;gap:8px;transition:background .15s}
+.more-menu-item:hover,.more-menu-item.active{background:var(--color-background-secondary);color:var(--color-text-primary)}
+.more-menu-item svg{width:14px;height:14px;flex-shrink:0}
+.more-divider{height:1px;background:var(--color-border-tertiary);margin:4px 0}
+.dark :root,.dark{--color-background-primary:#1a1a2e;--color-background-secondary:#16213e;--color-background-info:#1a2744;--color-background-warning:#2e2412;--color-text-primary:#e8eaed;--color-text-secondary:#9aa0a6;--color-text-tertiary:#5f6368;--color-text-info:#8ab4f8;--color-text-warning:#fdd663;--color-border-primary:#e8eaed;--color-border-secondary:#3c4043;--color-border-tertiary:#2d2d3d;--color-border-warning:#5c4a1e}
+.dark body{background:#0f0f1a}
+.dark .nav-logo{background:var(--color-text-primary)}
+.dark .send-btn{background:var(--color-text-primary)}
 .module-option{padding:8px 10px;border-radius:6px;font-size:12px;color:var(--color-text-secondary);cursor:pointer;border:none;background:none;width:100%;text-align:left;font-family:inherit;display:flex;align-items:center;gap:8px;transition:background .15s}
 .module-option:hover{background:var(--color-background-secondary);color:var(--color-text-primary)}
 .module-option.active{color:var(--color-text-primary);font-weight:500}
@@ -189,7 +204,7 @@ body{margin:0;padding:0;height:100vh;overflow:hidden}
 .resp-hist-dropdown.open{display:block;animation:slideUp .15s ease}
 .resp-hist-dropdown .panel-section-label{margin-top:8px}
 .resp-hist-item{padding:7px 10px;border-radius:6px;font-size:12px;color:var(--color-text-secondary);cursor:pointer;border:none;background:none;width:100%;text-align:left;font-family:inherit;display:flex;align-items:center;gap:8px;transition:background .15s}
-.resp-hist-item:hover{background:var(--color-background-secondary);color:var(--color-text-primary)}
+.resp-hist-item:hover,.resp-hist-item.active{background:var(--color-background-secondary);color:var(--color-text-primary)}
 .resp-hist-item .rh-dot{width:5px;height:5px;border-radius:50%;background:var(--color-text-tertiary);flex-shrink:0}
 .resp-hist-item .rh-title{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hist-toggle{display:flex;align-items:center;gap:3px;background:var(--color-background-secondary);border:1px solid var(--color-border-tertiary);border-radius:6px;padding:4px 8px;cursor:pointer;font-size:10px;color:var(--color-text-secondary);font-family:inherit;transition:all .15s;flex-shrink:0;white-space:nowrap}
@@ -198,6 +213,12 @@ body{margin:0;padding:0;height:100vh;overflow:hidden}
 .hist-option{padding:6px 10px;border-radius:6px;font-size:12px;color:var(--color-text-secondary);cursor:pointer;border:none;background:none;width:100%;text-align:left;font-family:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hist-option:hover,.hist-option[aria-selected="true"]{background:var(--color-background-secondary);color:var(--color-text-primary)}
 .orientation-announce{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.skip-nav{position:fixed;top:0;left:0;right:0;z-index:60;background:var(--color-text-primary);padding:10px 20px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;transform:translateY(-100%);transition:transform .2s ease;box-shadow:0 4px 16px rgba(0,0,0,.2);font-family:var(--font-sans,system-ui,sans-serif)}
+.skip-nav:focus-within{transform:translateY(0)}
+.skip-nav::before{content:'Navigate to:';font-size:11px;color:rgba(255,255,255,.5);margin-right:4px;font-family:inherit}
+.skip-link{font-size:11px;color:var(--color-background-primary);text-decoration:none;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.15);cursor:pointer;font-family:inherit;padding:5px 12px;border-radius:20px;transition:all .15s}
+.skip-link:hover{background:rgba(255,255,255,.22)}
+.skip-link:focus-visible{outline:3px solid #60a5fa;outline-offset:2px;background:rgba(255,255,255,.2)}
 .streaming-chunk{opacity:0;animation:chunkFade .3s ease forwards}
 @keyframes chunkFade{from{opacity:0}to{opacity:1}}
 .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:50;display:flex;align-items:center;justify-content:center;animation:fadeIn .2s ease}
@@ -207,6 +228,7 @@ body{margin:0;padding:0;height:100vh;overflow:hidden}
 .modal-field{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}
 .modal-field label{font-size:11px;color:var(--color-text-secondary)}
 .modal-field input,.modal-field select,.modal-field textarea{padding:7px 10px;border-radius:6px;border:1px solid var(--color-border-tertiary);font-size:12px;font-family:inherit;color:var(--color-text-primary)}
+.modal-field input:focus-visible,.modal-field select:focus-visible,.modal-field textarea:focus-visible{outline:none;border-color:#1d4ed8;box-shadow:0 0 0 3px rgba(29,78,216,.35)}
 .modal-field textarea{resize:vertical;min-height:60px}
 .modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
 .wizard-steps{display:flex;gap:6px;margin-bottom:14px}
@@ -229,6 +251,10 @@ body{margin:0;padding:0;height:100vh;overflow:hidden}
 
 
 <!-- DOM order follows Appendix B: main → left panel → right panel → prompt → control center -->
+<div id="focus-reset" tabindex="-1" style="position:absolute;top:0;left:0;width:1px;height:1px;overflow:hidden"></div>
+<nav class="skip-nav" id="skip-nav" aria-label="Skip to landmark">
+  <!-- Rendered dynamically per module -->
+</nav>
 <div class="app" id="app">
   <div class="canvas" id="canvas">
     <main aria-label="AI output" class="ai-output" id="ai-output" aria-live="polite" aria-relevant="additions">
@@ -305,6 +331,14 @@ body{margin:0;padding:0;height:100vh;overflow:hidden}
           <div class="nbadge" id="nbadge" style="display:none"></div>
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
         </button>
+        <button class="nav-item" id="nav-theme" aria-label="Toggle dark mode" onclick="toggleTheme()">
+          <div class="tip">Light/Dark</div>
+          <svg width="15" height="15" id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        </button>
+        <button class="nav-item" id="nav-more" aria-label="More options" aria-haspopup="true" aria-expanded="false" onclick="toggleMoreMenu()">
+          <div class="tip">More</div>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/></svg>
+        </button>
       </div>
     </nav>
     <section aria-label="Notifications" aria-live="polite" aria-atomic="false" id="notif-zone" class="notif-inline"></section>
@@ -317,6 +351,7 @@ body{margin:0;padding:0;height:100vh;overflow:hidden}
   <div id="modal-container"></div>
   <div id="orientation-announce" class="orientation-announce" aria-live="assertive" role="status"></div>
 </div>
+<div class="more-menu" id="more-menu" role="menu" aria-label="More options"></div>
 
 <script>
 const S = {
@@ -835,43 +870,79 @@ function syncCanvas() {
 }
 
 // Response history dropdown — lives with the prompt bar
+let respHistIdx = -1;
 function toggleRespHistory() {
   const dd = document.getElementById('resp-hist-dropdown');
   const btn = document.getElementById('hist-toggle');
   const isOpen = dd.classList.contains('open');
   if (isOpen) {
-    dd.classList.remove('open');
-    btn.setAttribute('aria-expanded', 'false');
+    closeRespHistory();
   } else {
     renderRespHistory();
     dd.classList.add('open');
     btn.setAttribute('aria-expanded', 'true');
+    dd.addEventListener('keydown', handleRespHistKeys);
+    dd.addEventListener('focusout', handleRespHistBlur);
+    respHistIdx = 0;
+    focusRespHistItem(0);
   }
 }
 
 function renderRespHistory() {
   const dd = document.getElementById('resp-hist-dropdown');
   const responses = [...S.responses].reverse();
-  let html = '';
+  let items = [];
   if (responses.length) {
-    html += responses.map(r =>
-      `<button class="resp-hist-item" onclick="jumpTo('${r.id}');closeRespHistory()"><span class="rh-dot"></span><span class="rh-title">${r.title}</span></button>`
-    ).join('');
-  } else {
-    html += '<div style="padding:10px;font-size:12px;color:var(--color-text-tertiary);text-align:center">No responses yet</div>';
+    items = items.concat(responses.map(r =>
+      ({html:`<span class="rh-dot"></span><span class="rh-title">${r.title}</span>`, action:`jumpTo('${r.id}');closeRespHistory()`})
+    ));
   }
   if (S.pinned.length) {
-    html += '<div class="panel-section-label">Pinned to canvas</div>';
-    html += S.pinned.map(c =>
-      `<button class="resp-hist-item" onclick="closeRespHistory()"><span class="rh-dot" style="background:var(--color-text-warning)"></span><span class="rh-title">${c.name} · ${c.role}</span></button>`
-    ).join('');
+    items = items.concat(S.pinned.map(c =>
+      ({html:`<span class="rh-dot" style="background:var(--color-text-warning)"></span><span class="rh-title">${c.name} · ${c.role}</span>`, action:`closeRespHistory()`})
+    ));
   }
-  dd.innerHTML = html;
+  if (!items.length) {
+    dd.innerHTML = '<div style="padding:10px;font-size:12px;color:var(--color-text-tertiary);text-align:center">No responses yet</div>';
+    return;
+  }
+  dd.innerHTML = items.map((item, i) =>
+    `<button class="resp-hist-item" role="option" id="rh-opt-${i}" aria-selected="false" onclick="${item.action}">${item.html}</button>`
+  ).join('');
+}
+
+function handleRespHistKeys(e) {
+  const opts = document.querySelectorAll('#resp-hist-dropdown .resp-hist-item');
+  if (!opts.length) return;
+  if (e.key === 'ArrowDown') { e.preventDefault(); respHistIdx = Math.min(respHistIdx + 1, opts.length - 1); focusRespHistItem(respHistIdx); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); respHistIdx = Math.max(respHistIdx - 1, 0); focusRespHistItem(respHistIdx); }
+  else if (e.key === 'Escape') { e.preventDefault(); closeRespHistory(); document.getElementById('hist-toggle').focus(); }
+  else if (e.key === 'Enter') { e.preventDefault(); opts[respHistIdx]?.click(); }
+}
+
+function focusRespHistItem(i) {
+  const opts = document.querySelectorAll('#resp-hist-dropdown .resp-hist-item');
+  opts.forEach((o, j) => { o.classList.toggle('active', j === i); o.setAttribute('aria-selected', String(j === i)); });
+  opts[i]?.focus();
+}
+
+function handleRespHistBlur(e) {
+  const dd = document.getElementById('resp-hist-dropdown');
+  const toggle = document.getElementById('hist-toggle');
+  setTimeout(() => {
+    if (!dd.contains(document.activeElement) && document.activeElement !== toggle) {
+      closeRespHistory();
+    }
+  }, 10);
 }
 
 function closeRespHistory() {
-  document.getElementById('resp-hist-dropdown').classList.remove('open');
+  const dd = document.getElementById('resp-hist-dropdown');
+  dd.classList.remove('open');
+  dd.removeEventListener('keydown', handleRespHistKeys);
+  dd.removeEventListener('focusout', handleRespHistBlur);
   document.getElementById('hist-toggle').setAttribute('aria-expanded', 'false');
+  respHistIdx = -1;
 }
 
 function toggleFilters() { S.filtersOpen = !S.filtersOpen; syncCanvas(); }
@@ -881,8 +952,16 @@ function togglePanel(num) {
   const wasOpen = S[key];
   closeLeftPanels();
   S[key] = !wasOpen;
-  if (S[key]) applyPanelPreset(num);
-  syncCanvas();
+  if (S[key]) {
+    applyPanelPreset(num);
+    syncCanvas();
+    setTimeout(() => {
+      const search = document.getElementById('panel-' + num + '-search');
+      if (search) search.focus();
+    }, 300);
+  } else {
+    syncCanvas();
+  }
 }
 
 // Module definitions with nav buttons and panel data
@@ -947,16 +1026,45 @@ function getGenericData(preset) {
   return [1,2,3].map(i => `<div class="req-row"><div class="rdot open"></div><div><div class="rname">Sample item ${i}</div><div style="font-size:10px;color:var(--color-text-tertiary)">${preset}</div></div></div>`);
 }
 
+let moduleIdx = -1;
 function toggleModuleSwitcher() {
   const dd = document.getElementById('module-dropdown');
   const btn = document.querySelector('.module-name');
   const isOpen = dd.classList.contains('open');
-  if (isOpen) { dd.classList.remove('open'); btn.setAttribute('aria-expanded','false'); return; }
-  dd.innerHTML = Object.entries(MODULES).map(([id,m]) =>
-    `<button class="module-option ${id===S.module?'active':''}" role="option" onclick="switchModule('${id}')"><span class="mod-icon">${m.icon}</span>${m.label}</button>`
+  if (isOpen) { closeModuleSwitcher(); return; }
+  const entries = Object.entries(MODULES);
+  moduleIdx = entries.findIndex(([id]) => id === S.module);
+  dd.innerHTML = entries.map(([id,m], i) =>
+    `<button class="module-option ${id===S.module?'active':''}" role="option" id="mod-opt-${i}" aria-selected="${id===S.module}" onclick="switchModule('${id}')"  onmouseenter="focusModuleOption(${i})"><span class="mod-icon">${m.icon}</span>${m.label}</button>`
   ).join('');
   dd.classList.add('open');
   btn.setAttribute('aria-expanded','true');
+  dd.addEventListener('keydown', handleModuleKeys);
+  const active = dd.querySelector('.active');
+  if (active) active.focus();
+}
+
+function closeModuleSwitcher() {
+  const dd = document.getElementById('module-dropdown');
+  dd.classList.remove('open');
+  dd.removeEventListener('keydown', handleModuleKeys);
+  document.querySelector('.module-name').setAttribute('aria-expanded','false');
+}
+
+function handleModuleKeys(e) {
+  const opts = document.querySelectorAll('#module-dropdown .module-option');
+  if (!opts.length) return;
+  if (e.key === 'ArrowDown') { e.preventDefault(); moduleIdx = Math.min(moduleIdx + 1, opts.length - 1); focusModuleOption(moduleIdx); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); moduleIdx = Math.max(moduleIdx - 1, 0); focusModuleOption(moduleIdx); }
+  else if (e.key === 'Escape') { e.preventDefault(); closeModuleSwitcher(); document.querySelector('.module-name').focus(); }
+  else if (e.key === 'Enter') { e.preventDefault(); opts[moduleIdx]?.click(); }
+}
+
+function focusModuleOption(i) {
+  moduleIdx = i;
+  const opts = document.querySelectorAll('#module-dropdown .module-option');
+  opts.forEach((o, j) => { o.classList.toggle('active', j === i); o.setAttribute('aria-selected', String(j === i)); });
+  opts[i]?.focus();
 }
 
 function switchModule(id) {
@@ -970,8 +1078,16 @@ function switchModule(id) {
   renderModuleNav();
   renderPanels();
   renderStarters();
+  renderSkipNav();
   syncCanvas();
-  showNotifMsg(`Switched to ${m.label}`);
+  // Announce module switch via orientation system (Section 7.8)
+  const el = document.getElementById('orientation-announce');
+  el.textContent = '';
+  setTimeout(() => {
+    el.textContent = `Switched to ${m.label}. Available: ${m.panels[0].label}, ${m.panels[1].label}. Ask anything or type / for commands.`;
+  }, 50);
+  // Move focus to top so next Tab reveals skip nav with updated landmarks
+  document.getElementById('focus-reset').focus();
 }
 
 function renderModuleNav() {
@@ -1047,6 +1163,89 @@ function filterPanel(num) {
     status.style.display = 'none';
     status.textContent = '';
   }
+}
+
+// Theme toggle
+function toggleTheme() {
+  document.documentElement.classList.toggle('dark');
+  const isDark = document.documentElement.classList.contains('dark');
+  const icon = document.getElementById('theme-icon');
+  icon.innerHTML = isDark
+    ? '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>'
+    : '<path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>';
+  showNotifMsg(isDark ? 'Dark mode enabled' : 'Light mode enabled');
+}
+
+// More menu
+let moreIdx = -1;
+const MORE_ITEMS = [
+  {label:'Settings', icon:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/>'},
+  {label:'Profile', icon:'<path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/>'},
+  {label:'Keyboard shortcuts', icon:'<rect x="2" y="4" width="20" height="16" rx="2"/><line x1="6" y1="8" x2="6" y2="8"/><line x1="10" y1="8" x2="10" y2="8"/><line x1="14" y1="8" x2="14" y2="8"/><line x1="18" y1="8" x2="18" y2="8"/><line x1="6" y1="12" x2="18" y2="12"/><line x1="8" y1="16" x2="16" y2="16"/>'},
+  {type:'divider'},
+  {label:'Audit log', icon:'<path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>'},
+  {label:'Integrations', icon:'<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>'},
+  {label:'Export data', icon:'<path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>'},
+  {type:'divider'},
+  {label:'Help & feedback', icon:'<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/>'},
+  {label:'Sign out', icon:'<path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>'},
+];
+
+function toggleMoreMenu() {
+  const menu = document.getElementById('more-menu');
+  const btn = document.getElementById('nav-more');
+  if (menu.classList.contains('open')) { closeMoreMenu(); return; }
+  moreIdx = 0;
+  let btnIdx = 0;
+  menu.innerHTML = MORE_ITEMS.map(item => {
+    if (item.type === 'divider') return '<div class="more-divider" role="separator"></div>';
+    const idx = btnIdx++;
+    return `<button class="more-menu-item ${idx===0?'active':''}" role="menuitem" id="more-opt-${idx}" onclick="handleMoreAction('${item.label}')" onmouseenter="focusMoreItem(${idx})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">${item.icon}</svg>${item.label}</button>`;
+  }).join('');
+  const rect = btn.getBoundingClientRect();
+  menu.style.right = (window.innerWidth - rect.right) + 'px';
+  menu.classList.add('open');
+  btn.setAttribute('aria-expanded', 'true');
+  menu.addEventListener('keydown', handleMoreKeys);
+  menu.addEventListener('focusout', handleMoreBlur);
+  menu.querySelector('.active')?.focus();
+}
+
+function closeMoreMenu() {
+  const menu = document.getElementById('more-menu');
+  menu.classList.remove('open');
+  menu.removeEventListener('keydown', handleMoreKeys);
+  menu.removeEventListener('focusout', handleMoreBlur);
+  document.getElementById('nav-more').setAttribute('aria-expanded', 'false');
+  moreIdx = -1;
+}
+
+function handleMoreKeys(e) {
+  const opts = document.querySelectorAll('#more-menu .more-menu-item');
+  if (e.key === 'ArrowDown') { e.preventDefault(); moreIdx = Math.min(moreIdx + 1, opts.length - 1); focusMoreItem(moreIdx); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); moreIdx = Math.max(moreIdx - 1, 0); focusMoreItem(moreIdx); }
+  else if (e.key === 'Escape') { e.preventDefault(); closeMoreMenu(); document.getElementById('nav-more').focus(); }
+  else if (e.key === 'Enter') { e.preventDefault(); opts[moreIdx]?.click(); }
+}
+
+function focusMoreItem(i) {
+  moreIdx = i;
+  const opts = document.querySelectorAll('#more-menu .more-menu-item');
+  opts.forEach((o, j) => o.classList.toggle('active', j === i));
+  opts[i]?.focus();
+}
+
+function handleMoreBlur(e) {
+  const menu = document.getElementById('more-menu');
+  setTimeout(() => {
+    if (!menu.contains(document.activeElement)) closeMoreMenu();
+  }, 10);
+}
+
+function handleMoreAction(label) {
+  closeMoreMenu();
+  if (label === 'Audit log') { toggleAuditLog(); return; }
+  showNotifMsg(`${label} — coming soon`);
 }
 
 function closePanel() {
@@ -1318,6 +1517,31 @@ function finishEdit(el, input, field, recordName) {
   showNotifMsg(`${field} updated to "${val}"`);
 }
 
+// Skip nav — module-aware landmark navigation (Section 7.2, 9)
+function renderSkipNav() {
+  const m = MODULES[S.module];
+  const links = [
+    {label:'Prompt input', action:"document.getElementById('prompt-input').focus()"},
+    {label:m.panels[0].label + ' panel', action:"skipToPanel(1)"},
+    {label:m.panels[1].label + ' panel', action:"skipToPanel(2)"},
+    {label:'Control center', action:"document.getElementById('nav-mod-1').focus()"},
+  ];
+  document.getElementById('skip-nav').innerHTML = links.map(l =>
+    `<button class="skip-link" onclick="${l.action}">Skip to ${l.label}</button>`
+  ).join('') + `<button class="skip-link" onclick="announceOrientation()">Announce workspace state (?)</button>`;
+}
+
+function skipToPanel(num) {
+  closeLeftPanels();
+  S['panel' + num + 'Open'] = true;
+  applyPanelPreset(num);
+  syncCanvas();
+  setTimeout(() => {
+    const search = document.getElementById('panel-' + num + '-search');
+    if (search) search.focus();
+  }, 300);
+}
+
 // Spatial orientation tool (Section 7.8)
 function announceOrientation() {
   const responses = document.querySelectorAll('.response-section').length;
@@ -1419,7 +1643,8 @@ document.addEventListener('keydown', function(e) {
     if (S.panelOpen) closePanel();
     dismissNotif();
     closeHistDropdown();
-    document.getElementById('module-dropdown').classList.remove('open');
+    closeModuleSwitcher();
+    closeMoreMenu();
   }
   // Landmark navigation shortcuts (Section 7.2)
   if (e.altKey && !e.ctrlKey && !e.metaKey) {
@@ -1433,9 +1658,9 @@ document.addEventListener('keydown', function(e) {
 window.addEventListener('load', function() {
   renderModuleNav();
   renderPanels();
+  renderSkipNav();
   renderStarters();
   updateHistControls();
-  document.getElementById('prompt-input').focus();
   // Jump-to-latest visibility on scroll (Appendix E, Pattern 10)
   document.getElementById('ai-output').addEventListener('scroll', function() {
     const el = this;
