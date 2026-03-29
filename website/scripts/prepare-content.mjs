@@ -1,0 +1,164 @@
+#!/usr/bin/env node
+/**
+ * Preprocesses dissertation markdown files for Astro content collections.
+ * - Adds frontmatter (title, order, description, type)
+ * - Normalizes single-line files by inserting line breaks before headings
+ * - Copies into website/src/content/chapters/ and website/src/content/references/
+ */
+
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from 'fs';
+import { join, dirname } from 'path';
+import { fileURLToPath } from 'url';
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+const DISS_DIR = join(__dirname, '../../dissertation');
+const SLIDES_DIR = join(__dirname, '../../slides');
+const CONTENT_DIR = join(__dirname, '../src/content');
+const CHAPTERS_DIR = join(CONTENT_DIR, 'chapters');
+const REFERENCES_DIR = join(CONTENT_DIR, 'references');
+const SLIDES_CONTENT_DIR = join(CONTENT_DIR, 'slides');
+
+// Chapter definitions: order matters
+const chapters = [
+  { file: 'section-01-the-web-has-not-changed.md', slug: 'the-web-has-not-changed', title: 'The Web Has Not Changed', order: 1, description: 'Why the web interface model inherited from desktop computing in the 1990s has not fundamentally changed.' },
+  { file: 'section-02-the-prompt-as-new-entry-point.md', slug: 'the-prompt-as-new-entry-point', title: 'The Prompt as New Entry Point', order: 2, description: 'How the prompt replaces navigation as the primary interaction surface.' },
+  { file: 'section-03-bottom-up-spatial-model.md', slug: 'bottom-up-spatial-model', title: 'Bottom-Up Spatial Model', order: 3, description: 'Content flows upward from the prompt, inverting the traditional spatial hierarchy.' },
+  { file: 'section-04-the-bottom-bar-as-control-center.md', slug: 'the-bottom-bar-as-control-center', title: 'The Bottom Bar as Control Center', order: 4, description: 'Navigation moves to the bottom bar with slide-up contextual panels.' },
+  { file: 'section-05-the-ai-output-canvas.md', slug: 'the-ai-output-canvas', title: 'The AI Output Canvas', order: 5, description: 'A three-column workspace for AI responses, memory, and operational context.' },
+  { file: 'section-06-coexistence-with-established-patterns.md', slug: 'coexistence-with-established-patterns', title: 'Coexistence with Established Patterns', order: 6, description: 'How modals, forms, and other established patterns work within the new model.' },
+  { file: 'appendix-d-established-patterns-in-ai-interfaces.md', slug: 'established-patterns-in-practice', title: 'Established Patterns in Practice', order: 7, description: 'Ten established UI patterns adapted to the bottom-up AI interface model.' },
+  { file: 'section-07-accessibility-in-a-bottom-up-world.md', slug: 'accessibility-in-a-bottom-up-world', title: 'Accessibility in a Bottom-Up World', order: 8, description: 'Rethinking landmarks, focus management, and live regions for inverted interfaces.' },
+  { file: 'section-08-implementation-considerations.md', slug: 'implementation-considerations', title: 'Implementation Considerations', order: 9, description: 'What UX practitioners must do differently: systems over screens, machine-readable vocabularies, new testing methods.' },
+  { file: 'appendix-f-emerging-patterns-part1-J-K.md', slug: 'emerging-ai-native-patterns-trust', title: 'Emerging Patterns: AI-Native & Trust', order: 10, description: 'Ten AI-native patterns and trust/safety patterns that only exist in demand-side interfaces.' },
+  { file: 'appendix-f-emerging-patterns-part2-L-M.md', slug: 'emerging-ai-native-patterns-multimodal', title: 'Emerging Patterns: Multimodal & Mobile', order: 11, description: 'Eleven multimodal input and mobile-specific patterns including live voice conversation.' },
+  { file: 'section-09-from-pages-to-canvases.md', slug: 'from-pages-to-canvases', title: 'From Pages to Canvases', order: 12, description: 'The conclusion: the web was built for documents, AI delivers responses, and the interface must change.' },
+  { file: 'section-10-toward-invisible-interfaces.md', slug: 'toward-invisible-interfaces', title: 'Toward Invisible Interfaces', order: 13, description: 'Epilogue: the reduction arc continues toward voice-primary, ambient, and screenless interaction.' },
+];
+
+// Reference pages (not chapters)
+const references = [
+  { file: 'appendix-b-landmark-vocabulary.md', slug: 'landmark-vocabulary', title: 'Landmark Vocabulary', description: 'Semantic HTML landmark mappings for the 5-region layout model.' },
+  { file: 'appendix-c-key-concepts-glossary.md', slug: 'glossary', title: 'Key Concepts Glossary', description: 'Definitions of core concepts used throughout the dissertation.' },
+  { file: 'appendix-e-50-patterns-part1-categories-A-C.md', slug: 'patterns-a-c', title: 'Pattern Catalog: Categories A–C', description: 'Output actions, navigation, and data interaction patterns.' },
+  { file: 'appendix-e-50-patterns-part2-categories-D-I.md', slug: 'patterns-d-i', title: 'Pattern Catalog: Categories D–I', description: 'Workspace, collaboration, forms, feedback, accessibility, and settings patterns.' },
+];
+
+// Slide definitions
+const slides = [
+  { file: '00-cover.md', slug: 'cover', title: 'Cover', order: 0 },
+  { file: '01-the-web-has-not-changed.md', slug: 'the-web-has-not-changed', title: 'The Web Has Not Changed', order: 1 },
+  { file: '02-the-hypothesis.md', slug: 'the-hypothesis', title: 'The Hypothesis', order: 2 },
+  { file: '03-the-prompt-as-entry-point.md', slug: 'the-prompt-as-entry-point', title: 'The Prompt as Entry Point', order: 3 },
+  { file: '04-bottom-up-mental-model.md', slug: 'bottom-up-mental-model', title: 'Bottom-Up Mental Model', order: 4 },
+  { file: '05-the-bottom-bar-as-control-center.md', slug: 'the-bottom-bar-as-control-center', title: 'The Bottom Bar as Control Center', order: 5 },
+  { file: '06-the-ai-output-canvas.md', slug: 'the-ai-output-canvas', title: 'The AI Output Canvas', order: 6 },
+  { file: '07-generative-ui-components.md', slug: 'generative-ui-components', title: 'Generative UI Components', order: 7 },
+  { file: '08-persistent-canvas-and-pinned-objects.md', slug: 'persistent-canvas-and-pinned-objects', title: 'Persistent Canvas & Pinned Objects', order: 8 },
+  { file: '09-skip-links-evolved.md', slug: 'skip-links-evolved', title: 'Skip Links Evolved', order: 9 },
+  { file: '10-a-new-landmark-vocabulary.md', slug: 'a-new-landmark-vocabulary', title: 'A New Landmark Vocabulary', order: 10 },
+  { file: '11-response-history-as-table-of-contents.md', slug: 'response-history-as-toc', title: 'Response History as TOC', order: 11 },
+  { file: '12-coexistence-with-existing-patterns.md', slug: 'coexistence-with-existing-patterns', title: 'Coexistence with Existing Patterns', order: 12 },
+  { file: '13-from-pages-to-canvases.md', slug: 'from-pages-to-canvases', title: 'From Pages to Canvases', order: 13 },
+];
+
+/**
+ * Normalize single-line markdown by inserting line breaks before headings and paragraphs.
+ */
+function normalizeMarkdown(content) {
+  // If the file has reasonable line structure already (more than 5 lines), skip normalization
+  if (content.split('\n').length > 5) return content;
+
+  let normalized = content;
+
+  // Insert double newline before markdown headings (##, ###, etc.)
+  // Match a space followed by 2-6 # chars, then a space — this is a heading boundary
+  normalized = normalized.replace(/ (#{2,6} )/g, '\n\n$1');
+
+  // Insert double newline before "---" separators
+  normalized = normalized.replace(/ (---)/g, '\n\n$1');
+
+  // Insert double newline after "---" separators
+  normalized = normalized.replace(/(---) /g, '$1\n\n');
+
+  // Insert paragraph breaks at sentence boundaries that look like paragraph starts
+  // Only match after a period+space where the next sentence starts with common paragraph openers
+  // Avoid matching inside headings by requiring the period to NOT be preceded by a digit (e.g., "## 1.")
+  normalized = normalized.replace(/([a-z)"])\. ((?:The |This |That |In |A |An |If |It |When |Each |For |From |What |No |First|Second|Third|Consider|Take|Not |Every |Neither|Pattern \d))/g, '$1.\n\n$2');
+
+  // Also break before list items
+  normalized = normalized.replace(/ (- )/g, '\n$1');
+
+  // Clean up any triple+ newlines
+  normalized = normalized.replace(/\n{3,}/g, '\n\n');
+
+  return normalized.trim();
+}
+
+/**
+ * Strip the first H1/H2 heading from content (it becomes the frontmatter title).
+ */
+function stripLeadingHeading(content) {
+  return content.replace(/^#{1,2}\s+[^\n]+\n*/, '').trim();
+}
+
+/**
+ * Add frontmatter to content.
+ */
+function addFrontmatter(content, meta) {
+  const fm = [
+    '---',
+    `title: "${meta.title}"`,
+    meta.order !== undefined ? `order: ${meta.order}` : null,
+    `slug: "${meta.slug}"`,
+    meta.description ? `description: "${meta.description}"` : null,
+    meta.type ? `type: "${meta.type}"` : null,
+    '---',
+    '',
+  ].filter(Boolean).join('\n');
+
+  return fm + '\n' + content;
+}
+
+// Create output directories
+[CHAPTERS_DIR, REFERENCES_DIR, SLIDES_CONTENT_DIR].forEach(dir => mkdirSync(dir, { recursive: true }));
+
+// Process chapters
+console.log('Processing chapters...');
+for (const ch of chapters) {
+  const raw = readFileSync(join(DISS_DIR, ch.file), 'utf-8');
+  let content = normalizeMarkdown(raw);
+
+  // For the main title heading that matches the dissertation structure (e.g., "# Rethinking..." or "## 1. The Web...")
+  // Strip it since frontmatter carries the title
+  content = stripLeadingHeading(content);
+
+  const output = addFrontmatter(content, { ...ch, type: 'chapter' });
+  const outPath = join(CHAPTERS_DIR, `${ch.slug}.md`);
+  writeFileSync(outPath, output);
+  console.log(`  ${ch.order}. ${ch.title} -> ${ch.slug}.md`);
+}
+
+// Process references
+console.log('\nProcessing references...');
+for (const ref of references) {
+  const raw = readFileSync(join(DISS_DIR, ref.file), 'utf-8');
+  let content = normalizeMarkdown(raw);
+  content = stripLeadingHeading(content);
+
+  const output = addFrontmatter(content, { ...ref, type: 'reference' });
+  const outPath = join(REFERENCES_DIR, `${ref.slug}.md`);
+  writeFileSync(outPath, output);
+  console.log(`  ${ref.title} -> ${ref.slug}.md`);
+}
+
+// Process slides
+console.log('\nProcessing slides...');
+for (const slide of slides) {
+  const raw = readFileSync(join(SLIDES_DIR, slide.file), 'utf-8');
+  const output = addFrontmatter(raw, { ...slide, type: 'slide' });
+  const outPath = join(SLIDES_CONTENT_DIR, `${slide.slug}.md`);
+  writeFileSync(outPath, output);
+  console.log(`  ${slide.order}. ${slide.title} -> ${slide.slug}.md`);
+}
+
+console.log('\nDone! Content collections ready.');

@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Sidebar from '../components/Sidebar.astro';
+---
+
+<BaseLayout title="About" description="About this dissertation and its author.">
+  <div class="flex min-h-screen">
+    <Sidebar currentSlug="/about" />
+    <main id="main-content" class="flex-1 min-w-0">
+      <div class="max-w-3xl mx-auto px-6 py-12 lg:px-8">
+        <header class="mb-10">
+          <h1 class="text-3xl md:text-4xl font-bold tracking-tight text-(--color-primary)">About This Project</h1>
+        </header>
+
+        <article class="prose prose-lg max-w-none prose-headings:text-(--color-primary) prose-a:text-(--color-accent)">
+          <h2>The Dissertation</h2>
+          <p>
+            <strong>"Rethinking the Web Interface for the Age of AI"</strong> argues that the web interface model
+            inherited from desktop computing — banner, navigation, main, footer — is structurally misaligned with
+            AI-driven interaction. It proposes a bottom-up, prompt-driven, 5-region layout model where the interface
+            builds itself in response to expressed user intent.
+          </p>
+          <p>
+            The work spans 13 chapters covering spatial reasoning, accessibility, implementation practice, 71 interaction
+            patterns, and an epilogue tracing the arc toward invisible interfaces. It is accompanied by an
+            <a href="/prototype">interactive HTML prototype</a> and a <a href="/slides">14-slide deck</a>.
+          </p>
+
+          <h2>The Author</h2>
+          <p>
+            <strong>Marcelo Paiva</strong> is a UX Designer and Accessibility Specialist at ClearCompany. His work
+            focuses on the intersection of AI, accessibility, and enterprise interface design. This dissertation
+            represents his contribution toward defining the next generation of web interface conventions.
+          </p>
+
+          <h2>Engage With This Work</h2>
+          <p>
+            This dissertation is presented not as a specification to implement but as an argument to engage with.
+            The proposals are design hypotheses backed by reasoning — not prescriptions backed by longitudinal evidence.
+            The evidence will come from building, testing, and iterating.
+          </p>
+          <p>
+            The source content lives in a
+            <a href="https://github.com" target="_blank" rel="noopener">public repository</a>
+            alongside the prototype and slide deck. Contributions, critiques, and implementations are welcome.
+          </p>
+
+          <h2>Figma Reference</h2>
+          <p>
+            The design file contains the full slide deck and 6 annotated interaction states for the prototype:
+            <a href="https://www.figma.com/design/Ssddg83FlaQUKgF5OxYHEz/AI-drive-interfaces" target="_blank" rel="noopener">
+              View in Figma
+            </a>
+          </p>
+        </article>
+      </div>
+    </main>
+  </div>
+</BaseLayout>

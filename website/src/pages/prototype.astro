@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Sidebar from '../components/Sidebar.astro';
+---
+
+<BaseLayout title="Interactive Prototype" description="Working HTML/CSS/JS prototype of the 5-region AI interface layout.">
+  <div class="flex min-h-screen">
+    <Sidebar currentSlug="/prototype" />
+    <main id="main-content" class="flex-1 min-w-0 flex flex-col">
+      <div class="px-6 py-6 lg:px-8 border-b border-(--color-border)">
+        <p class="text-sm font-medium text-(--color-accent) mb-1">Explore</p>
+        <h1 class="text-2xl font-bold text-(--color-primary)">Interactive Prototype</h1>
+        <p class="text-sm text-(--color-text-muted) mt-1">
+          Working demonstration of the 5-region layout model. Try submitting prompts, pinning cards, and using the bottom nav.
+        </p>
+      </div>
+      <div class="flex-1 relative">
+        <iframe
+          src="/demo/index.html"
+          title="AI Interface Prototype"
+          class="absolute inset-0 w-full h-full border-0"
+          loading="lazy"
+        />
+      </div>
+    </main>
+  </div>
+</BaseLayout>

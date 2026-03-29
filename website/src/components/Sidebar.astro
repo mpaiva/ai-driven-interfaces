@@ -1,0 +1,112 @@
+---
+import { getCollection } from 'astro:content';
+
+interface Props {
+  currentSlug: string;
+}
+
+const { currentSlug } = Astro.props;
+
+const chapters = (await getCollection('chapters')).sort((a, b) => a.data.order - b.data.order);
+
+const referenceLinks = [
+  { href: '/patterns', label: 'Pattern Catalog' },
+  { href: '/glossary', label: 'Glossary' },
+  { href: '/landmarks', label: 'Landmarks' },
+];
+
+const toolLinks = [
+  { href: '/slides', label: 'Slide Deck' },
+  { href: '/prototype', label: 'Interactive Prototype' },
+];
+---
+
+<nav
+  id="sidebar"
+  class="hidden lg:flex flex-col w-72 shrink-0 border-r border-(--color-border) bg-(--color-surface-alt) h-screen sticky top-0 overflow-y-auto"
+  aria-label="Site navigation"
+>
+  <div class="p-6">
+    <a href="/" class="block text-lg font-bold text-(--color-primary) hover:text-(--color-accent) transition-colors">
+      AI Interface Thesis
+    </a>
+    <p class="text-xs text-(--color-text-muted) mt-1">by Marcelo Paiva</p>
+  </div>
+
+  <div class="flex-1 px-4 pb-6">
+    <p class="px-2 text-xs font-semibold uppercase tracking-wider text-(--color-text-muted) mb-2">Chapters</p>
+    <ol class="space-y-0.5">
+      {chapters.map((ch) => {
+        const href = `/chapters/${ch.data.slug}`;
+        const isActive = currentSlug.includes(ch.data.slug);
+        return (
+          <li>
+            <a
+              href={href}
+              class:list={[
+                'flex items-start gap-2 px-2 py-1.5 rounded-md text-sm transition-colors',
+                isActive
+                  ? 'bg-(--color-accent)/10 text-(--color-accent) font-medium'
+                  : 'text-(--color-text-muted) hover:text-(--color-text) hover:bg-(--color-surface)',
+              ]}
+              aria-current={isActive ? 'page' : undefined}
+            >
+              <span class="shrink-0 w-5 text-right text-xs mt-0.5 opacity-60">{ch.data.order}.</span>
+              <span>{ch.data.title}</span>
+            </a>
+          </li>
+        );
+      })}
+    </ol>
+
+    <hr class="my-4 border-(--color-border)" />
+
+    <p class="px-2 text-xs font-semibold uppercase tracking-wider text-(--color-text-muted) mb-2">Reference</p>
+    <ul class="space-y-0.5">
+      {referenceLinks.map(({ href, label }) => {
+        const isActive = currentSlug === href;
+        return (
+          <li>
+            <a
+              href={href}
+              class:list={[
+                'block px-2 py-1.5 rounded-md text-sm transition-colors',
+                isActive
+                  ? 'bg-(--color-accent)/10 text-(--color-accent) font-medium'
+                  : 'text-(--color-text-muted) hover:text-(--color-text) hover:bg-(--color-surface)',
+              ]}
+              aria-current={isActive ? 'page' : undefined}
+            >
+              {label}
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+
+    <hr class="my-4 border-(--color-border)" />
+
+    <p class="px-2 text-xs font-semibold uppercase tracking-wider text-(--color-text-muted) mb-2">Explore</p>
+    <ul class="space-y-0.5">
+      {toolLinks.map(({ href, label }) => {
+        const isActive = currentSlug === href;
+        return (
+          <li>
+            <a
+              href={href}
+              class:list={[
+                'block px-2 py-1.5 rounded-md text-sm transition-colors',
+                isActive
+                  ? 'bg-(--color-accent)/10 text-(--color-accent) font-medium'
+                  : 'text-(--color-text-muted) hover:text-(--color-text) hover:bg-(--color-surface)',
+              ]}
+              aria-current={isActive ? 'page' : undefined}
+            >
+              {label}
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</nav>

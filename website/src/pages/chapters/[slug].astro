@@ -1,0 +1,36 @@
+---
+import { getCollection, render } from 'astro:content';
+import ChapterLayout from '../../layouts/ChapterLayout.astro';
+
+export async function getStaticPaths() {
+  const chapters = (await getCollection('chapters')).sort((a, b) => a.data.order - b.data.order);
+
+  return chapters.map((chapter, index) => {
+    const prev = index > 0 ? chapters[index - 1] : null;
+    const next = index < chapters.length - 1 ? chapters[index + 1] : null;
+
+    return {
+      params: { slug: chapter.data.slug },
+      props: {
+        chapter,
+        prevChapter: prev ? { slug: prev.data.slug, title: prev.data.title, order: prev.data.order } : null,
+        nextChapter: next ? { slug: next.data.slug, title: next.data.title, order: next.data.order } : null,
+      },
+    };
+  });
+}
+
+const { chapter, prevChapter, nextChapter } = Astro.props;
+const { Content, headings } = await render(chapter);
+---
+
+<ChapterLayout
+  title={chapter.data.title}
+  description={chapter.data.description}
+  order={chapter.data.order}
+  headings={headings}
+  prevChapter={prevChapter}
+  nextChapter={nextChapter}
+>
+  <Content />
+</ChapterLayout>

@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Sidebar from '../components/Sidebar.astro';
+import { getCollection, render } from 'astro:content';
+
+const refs = await getCollection('references');
+const landmarks = refs.find((r) => r.data.slug === 'landmark-vocabulary');
+if (!landmarks) throw new Error('Landmark vocabulary reference not found');
+const { Content } = await render(landmarks);
+---
+
+<BaseLayout title="Landmark Vocabulary" description="Semantic HTML landmark mappings for the 5-region layout model.">
+  <div class="flex min-h-screen">
+    <Sidebar currentSlug="/landmarks" />
+    <main id="main-content" class="flex-1 min-w-0">
+      <div class="max-w-4xl mx-auto px-6 py-12 lg:px-8">
+        <header class="mb-10">
+          <p class="text-sm font-medium text-(--color-accent) mb-2">Reference</p>
+          <h1 class="text-3xl md:text-4xl font-bold tracking-tight text-(--color-primary)">Landmark Vocabulary</h1>
+          <p class="mt-3 text-lg text-(--color-text-muted)">Semantic HTML landmark mappings for the 5-region layout model.</p>
+        </header>
+        <article class="prose prose-lg max-w-none prose-headings:text-(--color-primary) prose-a:text-(--color-accent) prose-strong:text-(--color-primary) prose-table:text-sm">
+          <Content />
+        </article>
+      </div>
+    </main>
+  </div>
+</BaseLayout>

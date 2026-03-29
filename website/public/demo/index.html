@@ -1,0 +1,2053 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Interface Prototype</title>
+<style>
+:root{
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --border-radius-lg: 12px;
+  --color-background-primary: #ffffff;
+  --color-background-secondary: #f4f5f7;
+  --color-background-info: #e8f0fe;
+  --color-background-warning: #fef3e2;
+  --color-background-danger: #e74c3c;
+  --color-background-success: #2ecc71;
+  --color-text-primary: #1a1a2e;
+  --color-text-secondary: #5f6368;
+  --color-text-tertiary: #9aa0a6;
+  --color-text-info: #1a73e8;
+  --color-text-warning: #e8a817;
+  --color-border-primary: #1a1a2e;
+  --color-border-secondary: #dadce0;
+  --color-border-tertiary: #e8eaed;
+  --color-border-warning: #f5c842;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--focus-ring:3px solid #1d4ed8}
+*:focus{outline:none}
+*:focus-visible{outline:var(--focus-ring);outline-offset:2px}
+body{margin:0;padding:0;height:100vh;overflow:hidden;font-family:var(--font-sans,system-ui,sans-serif)}
+.app{display:flex;flex-direction:column;height:100vh;max-width:1200px;margin:0 auto;background:var(--color-background-primary);border-left:1px solid var(--color-border-tertiary);border-right:1px solid var(--color-border-tertiary);overflow:hidden;position:relative;font-family:var(--font-sans,system-ui,sans-serif)}
+.canvas{flex:1;position:relative;overflow:hidden}
+.side-panel{position:absolute;top:0;bottom:0;width:220px;background:var(--color-background-primary);border-right:1px solid var(--color-border-tertiary);display:flex;flex-direction:column;z-index:4;transform:translateX(-100%);transition:transform 0.25s ease,box-shadow 0.25s ease;overflow:hidden;visibility:hidden}
+.side-panel.left.open{visibility:visible}
+.side-panel.right{width:200px;left:auto;right:0;border-right:none;border-left:1px solid var(--color-border-tertiary);transform:translateX(100%)}
+.right-open .side-panel.right{visibility:visible}
+.side-panel.left{left:0}
+.side-panel.left.open{transform:translateX(0);box-shadow:2px 0 8px rgba(0,0,0,.06)}
+.right-open .side-panel.right,.both-open .side-panel.right{transform:translateX(0);box-shadow:-2px 0 8px rgba(0,0,0,.06)}
+.side-panel-inner{padding:12px;opacity:0;transition:opacity 0.15s ease 0.1s;min-width:220px}
+.side-panel.left.open .side-panel-inner,
+.right-open .side-panel.right .side-panel-inner{opacity:1}
+.panel-section-label{font-size:10px;color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px;padding:0 4px}
+.toc-item{padding:6px 8px;border-radius:6px;font-size:12px;color:var(--color-text-secondary);cursor:pointer;border:none;background:none;width:100%;text-align:left;line-height:1.4;transition:background .15s}
+.toc-item:hover{background:var(--color-background-primary);color:var(--color-text-primary)}
+.toc-item.active{background:var(--color-background-primary);color:var(--color-text-primary);font-weight:500}
+.pinned-card{background:var(--color-background-primary);border:1px solid var(--color-border-tertiary);border-radius:8px;padding:8px 10px;margin-bottom:6px;display:flex;align-items:flex-start;justify-content:space-between;gap:6px}
+.pinned-card .pname{font-size:12px;font-weight:500;color:var(--color-text-primary)}
+.pinned-card .prole{font-size:11px;color:var(--color-text-secondary);margin-top:1px}
+.unpin-btn{background:none;border:none;cursor:pointer;color:var(--color-text-tertiary);font-size:11px;padding:0;flex-shrink:0;transition:color .15s}
+.unpin-btn:hover{color:var(--color-text-primary)}
+.toc-header{display:flex;justify-content:space-between;align-items:center;padding:0 4px;margin-bottom:8px}
+.toc-count{font-size:10px;color:var(--color-text-tertiary);font-variant-numeric:tabular-nums}
+.toc-search{width:100%;padding:5px 8px;border-radius:6px;border:1px solid var(--color-border-tertiary);background:var(--color-background-primary);font-size:11px;color:var(--color-text-primary);outline:none;font-family:inherit;margin-bottom:8px}
+.toc-search:focus-visible,.filter-select:focus-visible{outline:none;border-color:#1d4ed8;box-shadow:0 0 0 3px rgba(29,78,216,.35)}
+.toc-search::placeholder{color:var(--color-text-tertiary)}
+.toc-item.dimmed{opacity:.3}
+.comparison-table{width:100%;border-collapse:collapse;margin-top:8px;font-size:12px}
+.comparison-table th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--color-border-tertiary);color:var(--color-text-tertiary);font-weight:400;font-size:10px;text-transform:uppercase;letter-spacing:.05em}
+.comparison-table td{padding:6px 8px;border-bottom:1px solid var(--color-border-tertiary);color:var(--color-text-secondary)}
+.comparison-table td:first-child{font-weight:500;color:var(--color-text-primary)}
+.followup-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px;padding-top:10px;border-top:1px solid var(--color-border-tertiary)}
+.followup-chip{padding:4px 10px;border-radius:14px;border:1px solid var(--color-border-secondary);background:var(--color-background-secondary);font-size:11px;color:var(--color-text-secondary);cursor:pointer;font-family:inherit;transition:all .15s}
+.followup-chip:hover{background:var(--color-background-primary);color:var(--color-text-primary);border-color:var(--color-border-primary)}
+.response-actions{display:flex;gap:2px;margin-top:10px;padding-top:8px;border-top:1px solid var(--color-border-tertiary)}
+.resp-action{padding:3px 8px;border-radius:4px;border:none;background:none;font-size:10px;color:var(--color-text-tertiary);cursor:pointer;font-family:inherit;transition:all .15s;display:flex;align-items:center;gap:3px}
+.resp-action:hover{color:var(--color-text-primary);background:var(--color-background-secondary)}
+.resp-action.bookmarked{color:var(--color-text-info)}
+.mini-form{background:var(--color-background-secondary);border:1px solid var(--color-border-tertiary);border-radius:8px;padding:12px;margin-top:8px;display:flex;flex-direction:column;gap:8px}
+.mini-form label{font-size:11px;color:var(--color-text-secondary);display:flex;flex-direction:column;gap:4px}
+.mini-form input[type="date"],.mini-form input[type="text"]{padding:6px 8px;border-radius:6px;border:1px solid var(--color-border-tertiary);font-size:12px;font-family:inherit;color:var(--color-text-primary)}
+.mini-form input:focus-visible{outline:none;border-color:#1d4ed8;box-shadow:0 0 0 3px rgba(29,78,216,.35)}
+.mini-form-actions{display:flex;gap:6px;justify-content:flex-end}
+.mini-form-btn{padding:5px 14px;border-radius:6px;font-size:11px;cursor:pointer;font-family:inherit;border:none;transition:opacity .15s}
+.mini-form-btn.primary{background:var(--color-text-primary);color:var(--color-background-primary)}
+.mini-form-btn.secondary{background:var(--color-background-primary);color:var(--color-text-secondary);border:1px solid var(--color-border-tertiary)}
+.confidence-badge{display:inline-flex;align-items:center;gap:4px;font-size:10px;padding:2px 8px;border-radius:10px;margin-left:8px;font-weight:400;vertical-align:middle}
+.confidence-badge.verified{background:#e6f4ea;color:#1e7e34}
+.confidence-badge.reasoning{background:var(--color-background-warning);color:#b8860b}
+.confidence-badge.caution{background:#fde8e8;color:#c62828}
+.source-panel{margin-top:8px}
+.source-panel summary{font-size:11px;color:var(--color-text-info);cursor:pointer;padding:4px 0}
+.source-panel .source-list{padding:6px 0 0 0;list-style:none}
+.source-panel .source-item{font-size:11px;color:var(--color-text-tertiary);padding:3px 0;display:flex;gap:6px}
+.source-item .src-num{color:var(--color-text-info);font-weight:500;flex-shrink:0}
+.cite{color:var(--color-text-info);font-size:9px;vertical-align:super;cursor:help;font-weight:500}
+.confirm-card{background:var(--color-background-warning);border:1px solid var(--color-border-warning);border-radius:8px;padding:12px;margin-top:8px}
+.confirm-card p{font-size:12px;color:var(--color-text-secondary);margin-bottom:6px;line-height:1.5}
+.confirm-card .affected{font-size:11px;color:var(--color-text-tertiary);background:var(--color-background-primary);border-radius:6px;padding:6px 8px;margin:6px 0}
+.confirm-actions{display:flex;gap:6px;margin-top:8px}
+.hallucination-warning{background:#fde8e8;border:1px solid #f5c6cb;border-radius:8px;padding:10px 12px;margin-top:8px;font-size:12px;color:#721c24;display:flex;align-items:flex-start;gap:8px}
+.hallucination-warning .warn-icon{flex-shrink:0;font-size:14px}
+.audit-table{width:100%;border-collapse:collapse;font-size:11px}
+.audit-table th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--color-border-tertiary);color:var(--color-text-tertiary);font-weight:400;font-size:10px;text-transform:uppercase}
+.audit-table td{padding:6px 8px;border-bottom:1px solid var(--color-border-tertiary);color:var(--color-text-secondary)}
+.audit-table td:first-child{color:var(--color-text-primary);font-weight:500}
+.ai-output{position:absolute;inset:0;overflow-y:auto;display:flex;flex-direction:column-reverse;padding:16px 20px;gap:16px;scroll-behavior:smooth;align-items:center;background:var(--color-background-secondary)}
+.ai-output>*{width:100%;max-width:600px}
+.response-section{background:var(--color-background-primary);border:1px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px 16px;animation:slideUp .3s ease}
+@keyframes slideUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.response-section h1{font-size:14px;font-weight:500;color:var(--color-text-primary);margin-bottom:8px}
+.response-text{font-size:13px;color:var(--color-text-secondary);line-height:1.6}
+.candidate-card{background:var(--color-background-secondary);border:1px solid var(--color-border-tertiary);border-radius:8px;padding:10px 12px;margin-top:8px;display:flex;align-items:flex-start;gap:10px;position:relative}
+.avatar{width:34px;height:34px;border-radius:50%;background:var(--color-background-info);color:var(--color-text-info);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;flex-shrink:0}
+.cname{font-size:12px;font-weight:500;color:var(--color-text-primary)}
+.crole{font-size:11px;color:var(--color-text-secondary);margin-top:1px}
+.ctags{display:flex;gap:4px;margin-top:5px;flex-wrap:wrap}
+.tag{font-size:10px;padding:2px 6px;border-radius:20px;background:var(--color-background-secondary);border:1px solid var(--color-border-tertiary);color:var(--color-text-secondary)}
+.pin-btn{position:absolute;top:8px;right:8px;width:24px;height:24px;border-radius:50%;background:var(--color-background-primary);border:1px solid var(--color-border-tertiary);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:12px;transition:background .15s,transform .15s;color:var(--color-text-secondary)}
+.pin-btn:hover{transform:scale(1.1)}
+.pin-btn.pinned{background:var(--color-background-warning);border-color:var(--color-border-warning);color:var(--color-text-warning)}
+.empty-state{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:14px;padding:20px}
+.empty-title{font-size:16px;font-weight:500;color:var(--color-text-primary)}
+.empty-sub{font-size:12px;color:var(--color-text-secondary);text-align:center;max-width:240px;line-height:1.5}
+.starters{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;max-width:360px}
+.starter-chip{padding:6px 13px;border-radius:20px;border:1px solid var(--color-border-secondary);background:var(--color-background-secondary);font-size:12px;color:var(--color-text-secondary);cursor:pointer;transition:background .15s,color .15s;font-family:inherit}
+.starter-chip:hover{background:var(--color-background-primary);color:var(--color-text-primary);border-color:var(--color-border-primary)}
+.prompt-bar{border-top:1px solid var(--color-border-tertiary);padding:8px 14px;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--color-background-primary)}
+.prompt-center{display:flex;align-items:center;gap:8px;width:100%}
+.history-controls{display:flex;align-items:center;gap:1px;flex-shrink:0;background:var(--color-background-secondary);border-radius:6px;padding:2px}
+.hist-chevron{width:26px;height:26px;border-radius:4px;border:none;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--color-text-tertiary);transition:color .15s,background .15s}
+.hist-chevron:hover{color:var(--color-text-primary);background:var(--color-background-primary)}
+.hist-chevron:disabled{opacity:.2;cursor:default;background:none}
+.hist-counter{font-size:9px;color:var(--color-text-tertiary);min-width:20px;text-align:center;font-variant-numeric:tabular-nums;padding:0 2px}
+.slash-dropdown{position:absolute;bottom:100%;left:40px;right:40px;background:var(--color-background-primary);border:1px solid var(--color-border-tertiary);border-radius:8px;padding:4px;z-index:25;box-shadow:0 -4px 12px rgba(0,0,0,.08);display:none}
+.slash-dropdown.open{display:block;animation:slideUp .15s ease}
+.slash-option{padding:7px 10px;border-radius:6px;font-size:12px;color:var(--color-text-secondary);cursor:pointer;display:flex;align-items:center;gap:8px;border:none;background:none;width:100%;text-align:left;font-family:inherit}
+.slash-option:hover,.slash-option.active{background:var(--color-background-secondary);color:var(--color-text-primary)}
+.slash-option .slash-cmd{font-weight:500;color:var(--color-text-primary)}
+.slash-option .slash-desc{color:var(--color-text-tertiary);font-size:11px}
+.suggest-match{font-weight:500;color:var(--color-text-primary)}
+.suggest-rest{color:var(--color-text-secondary)}
+.role-switcher{display:flex;gap:4px;margin-bottom:8px}
+.role-chip{padding:3px 10px;border-radius:12px;border:1px solid var(--color-border-tertiary);background:var(--color-background-primary);font-size:10px;color:var(--color-text-tertiary);cursor:pointer;font-family:inherit;transition:all .15s}
+.role-chip.active{background:var(--color-text-primary);color:var(--color-background-primary);border-color:var(--color-text-primary)}
+.prompt-input{width:100%;background:var(--color-background-secondary);border:1px solid var(--color-border-secondary);border-radius:20px;padding:7px 13px;font-size:13px;color:var(--color-text-primary);outline:none;font-family:inherit;transition:border-color .15s}
+.prompt-input:focus-visible{outline:none;border-color:#1d4ed8;box-shadow:0 0 0 3px rgba(29,78,216,.35)}
+.prompt-input::placeholder{color:var(--color-text-tertiary)}
+.send-btn{width:28px;height:28px;border-radius:50%;background:var(--color-text-primary);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:opacity .15s,transform .15s}
+.send-btn:hover{opacity:.8;transform:scale(1.05)}
+.bottom-nav{border-top:1px solid var(--color-border-tertiary);padding:8px 14px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;background:var(--color-background-primary);position:relative}
+.bottom-nav>:last-child{justify-self:end}
+.nav-logo{width:30px;height:30px;border-radius:7px;background:var(--color-text-primary);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.nav-logo span{font-size:10px;color:var(--color-background-primary);font-weight:500}
+.module-switcher{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.module-name{font-size:13px;font-weight:600;color:var(--color-text-primary);cursor:pointer;display:flex;align-items:center;gap:4px;padding:4px 8px;border-radius:6px;border:none;background:none;font-family:inherit;transition:background .15s}
+.module-name:hover{background:var(--color-background-secondary)}
+.module-name svg{opacity:.4;transition:opacity .15s}
+.module-name:hover svg{opacity:.7}
+.module-dropdown{position:absolute;bottom:calc(100% + 6px);left:14px;width:220px;background:var(--color-background-primary);border:1px solid var(--color-border-tertiary);border-radius:10px;padding:6px;z-index:30;box-shadow:0 -4px 16px rgba(0,0,0,.1);display:none}
+.module-dropdown.open{display:block;animation:slideUp .15s ease}
+.more-menu{position:fixed;bottom:56px;width:200px;background:var(--color-background-primary);border:1px solid var(--color-border-tertiary);border-radius:10px;padding:6px;z-index:60;box-shadow:0 -4px 16px rgba(0,0,0,.1);display:none;font-family:var(--font-sans,system-ui,sans-serif)}
+.more-menu.open{display:block;animation:slideUp .15s ease}
+.more-menu-item{padding:8px 10px;border-radius:6px;font-size:12px;color:var(--color-text-secondary);cursor:pointer;border:none;background:none;width:100%;text-align:left;font-family:inherit;display:flex;align-items:center;gap:8px;transition:background .15s}
+.more-menu-item:hover,.more-menu-item.active{background:var(--color-background-secondary);color:var(--color-text-primary)}
+.more-menu-item svg{width:14px;height:14px;flex-shrink:0}
+.more-divider{height:1px;background:var(--color-border-tertiary);margin:4px 0}
+.user-menu{position:fixed;bottom:56px;width:220px;background:var(--color-background-primary);border:1px solid var(--color-border-tertiary);border-radius:10px;padding:6px;z-index:60;box-shadow:0 -4px 16px rgba(0,0,0,.1);display:none;font-family:var(--font-sans,system-ui,sans-serif)}
+.user-menu.open{display:block;animation:slideUp .15s ease}
+.user-menu-header{display:flex;align-items:center;gap:10px;padding:10px;margin-bottom:4px}
+.user-menu-avatar{width:36px;height:36px;border-radius:50%;background:var(--color-background-secondary);border:1px solid var(--color-border-tertiary);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:var(--color-text-secondary);flex-shrink:0}
+.user-menu-info{flex:1;min-width:0}
+.user-menu-name{font-size:13px;font-weight:500;color:var(--color-text-primary)}
+.user-menu-email{font-size:11px;color:var(--color-text-tertiary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prefs-modal{width:94%;max-width:1040px;padding:0;overflow:hidden;min-height:520px;max-height:80vh;display:flex;flex-direction:column}
+.prefs-header{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--color-border-tertiary)}
+.prefs-header h2{margin:0;font-size:15px;font-weight:500;color:var(--color-text-primary)}
+.prefs-layout{display:grid;grid-template-columns:170px 1fr;flex:1;min-height:0}
+.prefs-sidebar{background:var(--color-background-secondary);border-right:1px solid var(--color-border-tertiary);padding:10px 8px;overflow-y:auto;display:flex;flex-direction:column;gap:2px}
+.prefs-nav-item{padding:7px 10px;border-radius:6px;font-size:12px;color:var(--color-text-secondary);cursor:pointer;border:none;background:none;width:100%;text-align:left;font-family:inherit;transition:background .1s;display:flex;align-items:center;gap:8px}
+.prefs-nav-item:hover{background:var(--color-background-primary)}
+.prefs-nav-item.active{background:var(--color-text-info);color:white}
+.prefs-nav-item svg{width:14px;height:14px;flex-shrink:0}
+.prefs-content{padding:16px 20px;overflow-y:auto}
+.prefs-content h3{font-size:14px;font-weight:500;color:var(--color-text-primary);margin-bottom:4px}
+.prefs-content .prefs-desc{font-size:12px;color:var(--color-text-tertiary);margin-bottom:16px}
+.pref-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--color-border-tertiary);gap:16px}
+.pref-row:last-child{border-bottom:none}
+.pref-label{font-size:12px;color:var(--color-text-primary)}
+.pref-sub{font-size:10px;color:var(--color-text-tertiary);margin-top:2px}
+.pref-toggle{position:relative;width:36px;height:20px;flex-shrink:0}
+.pref-toggle input{opacity:0;width:0;height:0}
+.pref-toggle .slider{position:absolute;inset:0;background:var(--color-border-secondary);border-radius:10px;cursor:pointer;transition:background .2s}
+.pref-toggle .slider::before{content:'';position:absolute;width:16px;height:16px;left:2px;top:2px;background:white;border-radius:50%;transition:transform .2s}
+.pref-toggle input:checked+.slider{background:var(--color-text-info)}
+.pref-toggle input:checked+.slider::before{transform:translateX(16px)}
+.pref-radio-group{display:flex;gap:0;border:1px solid var(--color-border-tertiary);border-radius:6px;overflow:hidden;flex-shrink:0}
+.pref-radio{padding:4px 10px;font-size:11px;border:none;background:none;cursor:pointer;font-family:inherit;color:var(--color-text-secondary);border-right:1px solid var(--color-border-tertiary);transition:all .1s}
+.pref-radio:last-child{border-right:none}
+.pref-radio.active{background:var(--color-text-info);color:white}
+.dark :root,.dark{--color-background-primary:#1a1a2e;--color-background-secondary:#16213e;--color-background-info:#1a2744;--color-background-warning:#2e2412;--color-text-primary:#e8eaed;--color-text-secondary:#9aa0a6;--color-text-tertiary:#5f6368;--color-text-info:#8ab4f8;--color-text-warning:#fdd663;--color-border-primary:#e8eaed;--color-border-secondary:#3c4043;--color-border-tertiary:#2d2d3d;--color-border-warning:#5c4a1e}
+.dark body{background:#0f0f1a}
+.dark .nav-logo{background:var(--color-text-primary)}
+.dark .send-btn{background:#e8eaed}
+.dark .send-btn svg{stroke:#1a1a2e}
+.dark *:focus-visible{outline-color:#facc15}
+.dark .prompt-input:focus-visible{border-color:#facc15;box-shadow:0 0 0 3px rgba(250,204,21,.3)}
+.module-option{padding:8px 10px;border-radius:6px;font-size:12px;color:var(--color-text-secondary);cursor:pointer;border:none;background:none;width:100%;text-align:left;font-family:inherit;display:flex;align-items:center;gap:8px;transition:background .15s}
+.module-option:hover{background:var(--color-background-secondary);color:var(--color-text-primary)}
+.module-option.active{color:var(--color-text-primary);font-weight:500}
+.module-option .mod-icon{width:24px;height:24px;border-radius:6px;background:var(--color-background-secondary);display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0}
+.nav-items{display:flex;gap:6px}
+.nav-item{width:40px;height:40px;border-radius:8px;border:none;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s;position:relative;color:var(--color-text-secondary)}
+.nav-item svg{width:18px;height:18px}
+.nav-item:hover{background:var(--color-background-secondary)}
+.nav-item.active{background:var(--color-background-secondary);color:var(--color-text-primary)}
+.nav-item .tip{position:absolute;bottom:44px;left:50%;transform:translateX(-50%);background:var(--color-text-primary);color:var(--color-background-primary);font-size:10px;padding:3px 7px;border-radius:4px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s;z-index:20}
+.nav-item:hover .tip{opacity:1}
+.nbadge{position:absolute;top:3px;right:3px;width:6px;height:6px;border-radius:50%;background:var(--color-background-danger)}
+.notif-inline{position:absolute;right:58px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--color-text-secondary);display:flex;align-items:center;gap:8px;animation:slideUp .2s ease;white-space:nowrap;background:var(--color-background-secondary);padding:4px 10px;border-radius:16px;cursor:pointer}
+.notif-inline:empty{display:none;cursor:default}
+.notif-inline.has-detail:hover{background:var(--color-border-tertiary)}
+.ndot{width:6px;height:6px;border-radius:50%;background:var(--color-background-success);flex-shrink:0}
+.nclose{margin-left:auto;cursor:pointer;color:var(--color-text-tertiary);background:none;border:none;font-size:13px;padding:0 0 0 4px}
+.notif-card{position:absolute;bottom:64px;right:14px;width:320px;max-height:240px;overflow-y:auto;background:var(--color-background-primary);border:1px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px 16px;z-index:15;box-shadow:0 4px 16px rgba(0,0,0,.1);animation:slideUp .2s ease;display:none}
+.notif-card.open{display:block}
+.notif-card-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px}
+.notif-card-title{font-size:13px;font-weight:500;color:var(--color-text-primary);line-height:1.4}
+.notif-card-body{font-size:12px;color:var(--color-text-secondary);line-height:1.6}
+.bottom-panel{position:absolute;bottom:88px;left:0;right:0;background:var(--color-background-primary);border-top:1px solid var(--color-border-tertiary);border-radius:12px 12px 0 0;padding:14px 16px;z-index:10;max-height:210px;overflow-y:auto;animation:slideUp .25s ease}
+.panel-handle{width:36px;height:4px;border-radius:2px;background:var(--color-border-tertiary);margin:0 auto 12px}
+.panel-title{font-size:12px;font-weight:500;color:var(--color-text-primary);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.pclose{cursor:pointer;color:var(--color-text-tertiary);font-size:13px;background:none;border:none}
+.req-row{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--color-border-tertiary);font-size:12px;color:var(--color-text-secondary)}
+.req-row:last-child{border-bottom:none}
+.rdot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.rdot.open{background:var(--color-background-success)}
+.rdot.review{background:var(--color-background-warning)}
+.rname{font-size:12px;font-weight:500;color:var(--color-text-primary)}
+.user-circle{width:30px;height:30px;border-radius:50%;background:var(--color-background-secondary);border:1px solid var(--color-border-tertiary);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:500;color:var(--color-text-secondary);cursor:pointer;flex-shrink:0}
+.filter-group{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}
+.filter-label{font-size:10px;color:var(--color-text-tertiary)}
+.filter-select{font-size:11px;padding:5px 7px;border-radius:6px;border:1px solid var(--color-border-tertiary);background:var(--color-background-primary);color:var(--color-text-primary);width:100%;font-family:inherit}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.stat-card{background:var(--color-background-secondary);border-radius:6px;padding:8px 10px}
+.stat-label{font-size:10px;color:var(--color-text-tertiary)}
+.stat-val{font-size:18px;font-weight:500;color:var(--color-text-primary);margin-top:1px}
+.hist-dropdown{position:absolute;bottom:100%;left:0;right:0;background:var(--color-background-primary);border:1px solid var(--color-border-tertiary);border-radius:8px;padding:4px;z-index:25;box-shadow:0 -4px 12px rgba(0,0,0,.08);display:none;max-height:160px;overflow-y:auto}
+.hist-dropdown.open{display:block;animation:slideUp .15s ease}
+.resp-hist-dropdown{position:absolute;bottom:calc(100% + 6px);left:0;width:280px;background:var(--color-background-primary);border:1px solid var(--color-border-tertiary);border-radius:10px;padding:6px;z-index:30;box-shadow:0 -4px 16px rgba(0,0,0,.1);display:none;max-height:320px;overflow-y:auto}
+.resp-hist-dropdown.open{display:block;animation:slideUp .15s ease}
+.resp-hist-dropdown .panel-section-label{margin-top:8px}
+.resp-hist-item{padding:7px 10px;border-radius:6px;font-size:12px;color:var(--color-text-secondary);cursor:pointer;border:none;background:none;width:100%;text-align:left;font-family:inherit;display:flex;align-items:center;gap:8px;transition:background .15s}
+.resp-hist-item:hover,.resp-hist-item.active{background:var(--color-background-secondary);color:var(--color-text-primary)}
+.resp-hist-item .rh-dot{width:5px;height:5px;border-radius:50%;background:var(--color-text-tertiary);flex-shrink:0}
+.resp-hist-item .rh-title{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hist-toggle{display:flex;align-items:center;gap:3px;background:var(--color-background-secondary);border:1px solid var(--color-border-tertiary);border-radius:6px;padding:4px 8px;cursor:pointer;font-size:10px;color:var(--color-text-secondary);font-family:inherit;transition:all .15s;flex-shrink:0;white-space:nowrap}
+.hist-toggle:hover{background:var(--color-background-primary);color:var(--color-text-primary);border-color:var(--color-border-secondary)}
+.hist-toggle svg{flex-shrink:0}
+.hist-option{padding:6px 10px;border-radius:6px;font-size:12px;color:var(--color-text-secondary);cursor:pointer;border:none;background:none;width:100%;text-align:left;font-family:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hist-option:hover,.hist-option[aria-selected="true"]{background:var(--color-background-secondary);color:var(--color-text-primary)}
+.orientation-announce{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.shortcut-panel{position:fixed;top:12px;left:12px;width:320px;max-height:calc(100vh - 24px);overflow-y:auto;background:var(--color-background-primary);border:1px solid var(--color-border-tertiary);border-radius:12px;padding:16px;z-index:60;box-shadow:0 4px 24px rgba(0,0,0,.12);display:none;font-family:var(--font-sans,system-ui,sans-serif)}
+.shortcut-panel.open{display:block;animation:fadeIn .15s ease}
+.sc-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.sc-title{font-size:14px;font-weight:600;color:var(--color-text-primary)}
+.sc-close{background:none;border:none;cursor:pointer;color:var(--color-text-tertiary);font-size:14px;padding:2px;border-radius:4px}
+.sc-close:hover{color:var(--color-text-primary)}
+.sc-section{font-size:10px;font-weight:600;color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:.08em;margin:12px 0 6px;padding:0 4px}
+.sc-section:first-of-type{margin-top:0}
+.sc-row{display:flex;align-items:center;justify-content:space-between;padding:6px 8px;border-radius:6px;transition:background .1s;gap:12px}
+.sc-row:hover,.sc-row.active{background:var(--color-background-secondary)}
+.sc-link{font-size:12px;color:var(--color-text-info);cursor:pointer;background:none;border:none;font-family:inherit;text-align:left;padding:0}
+.sc-link:hover{text-decoration:underline}
+.sc-label{font-size:12px;color:var(--color-text-secondary)}
+.sc-keys{display:flex;align-items:center;gap:3px;flex-shrink:0}
+kbd{display:inline-block;font-size:10px;font-family:var(--font-sans,system-ui,sans-serif);color:var(--color-text-secondary);background:var(--color-background-secondary);border:1px solid var(--color-border-secondary);border-radius:4px;padding:2px 6px;min-width:20px;text-align:center;box-shadow:0 1px 0 var(--color-border-secondary);line-height:1.4}
+.sc-plus{font-size:9px;color:var(--color-text-tertiary)}
+.sc-divider{height:1px;background:var(--color-border-tertiary);margin:8px 0}
+.sc-info{display:flex;align-items:flex-start;gap:8px;padding:8px 10px;background:var(--color-background-secondary);border-radius:8px;margin-top:12px;font-size:11px;color:var(--color-text-tertiary);line-height:1.5}
+.sc-info-icon{flex-shrink:0;width:16px;height:16px;border-radius:50%;background:var(--color-text-info);color:white;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700}
+.streaming-chunk{opacity:0;animation:chunkFade .3s ease forwards}
+@keyframes chunkFade{from{opacity:0}to{opacity:1}}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:50;display:flex;align-items:center;justify-content:center;animation:fadeIn .2s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal-dialog{background:var(--color-background-primary);border-radius:var(--border-radius-lg);padding:20px;width:90%;max-width:440px;box-shadow:0 8px 30px rgba(0,0,0,.15);animation:slideUp .25s ease}
+.modal-dialog.prefs-modal{max-width:720px;width:90%}
+.modal-dialog h2{font-size:15px;font-weight:500;color:var(--color-text-primary);margin-bottom:12px}
+.modal-field{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}
+.modal-field label{font-size:11px;color:var(--color-text-secondary)}
+.modal-field input,.modal-field select,.modal-field textarea{padding:7px 10px;border-radius:6px;border:1px solid var(--color-border-tertiary);font-size:12px;font-family:inherit;color:var(--color-text-primary)}
+.modal-field input:focus-visible,.modal-field select:focus-visible,.modal-field textarea:focus-visible{outline:none;border-color:#1d4ed8;box-shadow:0 0 0 3px rgba(29,78,216,.35)}
+.modal-field textarea{resize:vertical;min-height:60px}
+.modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
+.wizard-steps{display:flex;gap:6px;margin-bottom:14px}
+.wizard-step{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--color-border-tertiary);display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--color-text-tertiary);font-weight:500}
+.wizard-step.active{border-color:var(--color-text-primary);color:var(--color-text-primary);background:var(--color-background-secondary)}
+.wizard-step.done{border-color:var(--color-background-success);color:var(--color-background-success)}
+.wizard-minimized{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:14px;background:var(--color-background-info);color:var(--color-text-info);font-size:10px;cursor:pointer;border:none;font-family:inherit;animation:slideUp .2s ease}
+.resp-tabs{display:flex;gap:0;border-bottom:1px solid var(--color-border-tertiary);margin:10px 0 0}
+.resp-tab{padding:6px 12px;border:none;background:none;font-size:11px;color:var(--color-text-tertiary);cursor:pointer;font-family:inherit;border-bottom:2px solid transparent;transition:all .15s}
+.resp-tab[aria-selected="true"]{color:var(--color-text-primary);border-bottom-color:var(--color-text-primary)}
+.resp-tabpanel{padding:10px 0}
+.resp-tabpanel[hidden]{display:none}
+.jump-latest{position:absolute;top:12px;left:50%;transform:translateX(-50%);padding:5px 14px;border-radius:16px;background:var(--color-text-primary);color:var(--color-background-primary);font-size:11px;border:none;cursor:pointer;font-family:inherit;z-index:5;box-shadow:0 2px 8px rgba(0,0,0,.15);display:none;animation:slideUp .2s ease}
+.bulk-bar{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--color-background-info);border-radius:8px;margin-top:8px;font-size:12px;color:var(--color-text-info)}
+.bulk-bar button{font-size:11px}
+.inline-edit-field{border:none;border-bottom:1.5px solid var(--color-text-info);background:none;font-size:12px;color:var(--color-text-primary);font-family:inherit;outline:none;padding:1px 2px;width:auto}
+</style>
+</head>
+<body>
+
+
+<!-- DOM order follows Appendix B: main → left panel → right panel → prompt → control center -->
+<div class="shortcut-panel" id="shortcut-panel" role="region" aria-label="Keyboard shortcuts">
+  <!-- Rendered dynamically per module -->
+</div>
+<div class="app" id="app">
+  <div class="canvas" id="canvas">
+    <main aria-label="AI output" class="ai-output" id="ai-output" aria-live="polite" aria-relevant="additions">
+      <div class="empty-state" id="empty-state">
+        <div class="empty-title">What do you need today?</div>
+        <div class="empty-sub">Ask anything or start with one of these</div>
+        <div class="starters" id="starters-container"></div>
+      </div>
+    </main>
+
+    <section aria-label="Panel 1" class="side-panel left" id="panel-1"></section>
+    <section aria-label="Panel 2" class="side-panel left" id="panel-2"></section>
+
+    <section aria-label="Right panel" class="side-panel right" id="right-panel">
+      <div class="side-panel-inner" style="min-width:200px">
+        <div class="panel-section-label">Filters</div>
+        <div class="filter-group">
+          <label class="filter-label" for="filter-dept">Department</label>
+          <select class="filter-select" id="filter-dept"><option>All departments</option><option>Engineering</option><option>Product</option><option>Design</option></select>
+        </div>
+        <div class="filter-group">
+          <label class="filter-label" for="filter-status">Status</label>
+          <select class="filter-select" id="filter-status"><option>All statuses</option><option>Open</option><option>In review</option><option>Closed</option></select>
+        </div>
+        <div class="filter-group">
+          <label class="filter-label" for="filter-date">Date range</label>
+          <select class="filter-select" id="filter-date"><option>Last 30 days</option><option>Last 90 days</option><option>This year</option></select>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section aria-label="Prompt input" class="prompt-bar">
+    <div class="prompt-center">
+      <div style="position:relative">
+        <button class="hist-toggle" id="hist-toggle" aria-label="Response history" aria-haspopup="true" aria-expanded="false" onclick="toggleRespHistory()">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="3" cy="6" r="1"/><circle cx="3" cy="12" r="1"/><circle cx="3" cy="18" r="1"/></svg>
+          <span id="hist-counter" aria-live="polite"></span>
+        </button>
+        <div class="resp-hist-dropdown" id="resp-hist-dropdown" role="region" aria-label="Response history"></div>
+      </div>
+      <div style="flex:1;position:relative">
+        <input class="prompt-input" id="prompt-input" placeholder="Ask anything... (/ for commands, ↑↓ for history)"
+          role="combobox" aria-label="Ask anything" aria-expanded="false" aria-autocomplete="list"
+          aria-controls="slash-dropdown"
+          onkeydown="handlePromptKey(event)" oninput="handlePromptInput(event)" onblur="setTimeout(closeSlash,100)" />
+        <div class="slash-dropdown" id="slash-dropdown" role="listbox" aria-label="Commands"></div>
+        <div class="hist-dropdown" id="hist-dropdown" role="listbox" aria-label="Prompt history"></div>
+      </div>
+      <button class="send-btn" aria-label="Send prompt" onclick="submitPrompt()">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <section aria-label="Control center" class="bottom-nav">
+    <div class="module-switcher">
+      <div class="nav-logo"><span>AI</span></div>
+      <button class="module-name" aria-label="Switch module" aria-haspopup="true" aria-expanded="false" onclick="toggleModuleSwitcher()">
+        Recruiting
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="module-dropdown" id="module-dropdown" role="listbox" aria-label="Modules"></div>
+    </div>
+    <nav aria-label="Primary navigation">
+      <div class="nav-items" id="nav-items">
+        <!-- Module buttons rendered dynamically -->
+        <button class="nav-item" id="nav-filter" aria-label="Filters" aria-haspopup="true" aria-expanded="false" onclick="toggleFilters()">
+          <div class="tip">Filters</div>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+        </button>
+        <button class="nav-item" id="nav-notif" aria-label="Notifications" onclick="toggleNotif()">
+          <div class="tip">Notifications</div>
+          <div class="nbadge" id="nbadge" style="display:none"></div>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+        </button>
+        <button class="nav-item" id="nav-theme" aria-label="Toggle dark mode" onclick="toggleTheme()">
+          <div class="tip">Light/Dark</div>
+          <svg width="15" height="15" id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        </button>
+        <button class="nav-item" id="nav-more" aria-label="More options" aria-haspopup="true" aria-expanded="false" onclick="toggleMoreMenu()">
+          <div class="tip">More</div>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/></svg>
+        </button>
+      </div>
+    </nav>
+    <section aria-label="Notifications" aria-live="polite" aria-atomic="false" id="notif-zone" class="notif-inline"></section>
+    <div class="user-circle" role="button" aria-label="User menu" aria-haspopup="true" aria-expanded="false" onclick="toggleUserMenu()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleUserMenu()}" tabindex="0">MP</div>
+  </section>
+
+  <div id="bottom-panel-zone"></div>
+  <div class="notif-card" id="notif-card" role="region" aria-label="Notification detail"></div>
+  <button class="jump-latest" id="jump-latest" aria-label="Jump to latest response" onclick="jumpToLatest()">&#8595; Jump to latest</button>
+  <div id="modal-container"></div>
+  <div id="orientation-announce" class="orientation-announce" aria-live="assertive" role="status"></div>
+</div>
+<div class="more-menu" id="more-menu" role="menu" aria-label="More options"></div>
+<div class="user-menu" id="user-menu" role="menu" aria-label="User menu"></div>
+
+<script>
+const S = {
+  responses:[],
+  pinned:[],
+  histOpen:false,
+  filtersOpen:false,
+  panelOpen:false,
+  panelTrigger:null,
+  history:[],
+  histIdx:-1,
+  module:'recruiting',
+  slashActive:false,
+  slashIdx:-1,
+  panel1Open:false,
+  panel2Open:false,
+  auditLog:[],
+  firstTab:true
+};
+
+// Role-aware conversation starters (Section 2.2, 8.4)
+const STARTERS = {
+  'recruiting': [
+    {label:'Open requisitions', prompt:'Show open requisitions'},
+    {label:'Find candidates', prompt:'Find candidates for senior engineer'},
+    {label:'Hiring pipeline', prompt:'Summarize hiring pipeline'},
+    {label:'Candidate profile', prompt:'Show candidate profile: Maria Silva'},
+  ],
+  'performance': [
+    {label:'My reviews', prompt:'Show my pending performance reviews'},
+    {label:'Team goals', prompt:'Show team goal progress'},
+    {label:'Review cycle', prompt:'When is the next review cycle?'},
+    {label:'Feedback requests', prompt:'Show pending feedback requests'},
+  ],
+  'onboarding': [
+    {label:'New hires', prompt:'Show new hires starting this month'},
+    {label:'Onboarding tasks', prompt:'Show my pending onboarding tasks'},
+    {label:'Checklist status', prompt:'Show onboarding checklist for recent hires'},
+    {label:'IT provisioning', prompt:'Show pending IT setup requests'},
+  ],
+  'time': [
+    {label:'My timesheet', prompt:'Show my timesheet for this week'},
+    {label:'Time off balance', prompt:'Show my time off balance'},
+    {label:'Team schedule', prompt:'Show team schedule for this week'},
+    {label:'Pending approvals', prompt:'Show pending time off approvals'},
+  ],
+  'compensation': [
+    {label:'Salary bands', prompt:'Show salary bands for engineering'},
+    {label:'Comp review', prompt:'When is the next compensation review?'},
+    {label:'Market data', prompt:'Compare our ranges to market data'},
+    {label:'Equity grants', prompt:'Show pending equity grants'},
+  ],
+};
+
+// Slash commands (Appendix E, Pattern 11)
+const SLASH_COMMANDS = [
+  {cmd:'/requisitions', desc:'View open requisitions', prompt:'Show open requisitions'},
+  {cmd:'/candidates', desc:'Search candidates', prompt:'Find candidates for senior engineer'},
+  {cmd:'/pipeline', desc:'Hiring pipeline summary', prompt:'Summarize hiring pipeline'},
+  {cmd:'/help', desc:'What can I do?', prompt:'What can you help me with?'},
+];
+
+// Follow-up suggestions per response type (Appendix F, Pattern 52)
+const FOLLOWUPS = {
+  'open requisitions': ['Filter by department', 'Show applications for Senior Engineer', 'Which are past target fill date?'],
+  'find candidates': ['Compare top two', 'Filter by experience', 'Show interview availability'],
+  'hiring pipeline': ['Show by department', 'List candidates in final stage', 'Export as report'],
+  'maria silva': ['Schedule interview', 'Compare with other candidates', 'Show similar profiles'],
+  'compare': ['Show detailed skills breakdown', 'Check interview availability', 'Create shortlist'],
+  'update': ['Show full profile', 'View edit history'],
+  'archive': ['Show archived requisitions', 'View audit log'],
+  'salary': ['Show compensation bands by level', 'Compare with market data'],
+  'compensation': ['Show compensation bands by level', 'Compare with market data'],
+  'creat': ['Show open requisitions', 'Find candidates for this role'],
+  'onboard': ['Show onboarding checklist', 'View pending onboardings'],
+  'pipeline detail': ['Export pipeline report', 'Show bottlenecks'],
+};
+
+// Auto-suggest prompts (Appendix F, Pattern 51)
+const SUGGESTIONS = [
+  'Show open requisitions',
+  'Show open requisitions in Engineering',
+  'Find candidates for senior engineer',
+  'Find candidates who applied this week',
+  'Summarize hiring pipeline',
+  'Show pipeline details',
+  'Show candidate profile: Maria Silva',
+  'Compare these two candidates',
+  'Update Maria Silva\'s start date',
+  'Create a new requisition',
+  'Onboard a new employee',
+  'Archive the senior engineer requisition',
+  'What\'s the salary for senior engineer?',
+  'Filter by department',
+  'Show upcoming interviews this week',
+  'Show pending offers',
+  'Export as report',
+];
+
+const CANDIDATES = [
+  {id:1,initials:'MS',name:'Maria Silva',role:'Senior Engineer',tags:['React','Node.js','5yr'],shortlisted:true,interviewing:false},
+  {id:2,initials:'JC',name:'James Chen',role:'Frontend Engineer',tags:['Vue','TypeScript','3yr'],shortlisted:true,interviewing:true},
+  {id:3,initials:'AR',name:'Ana Ribeiro',role:'Full Stack',tags:['React','Python','4yr'],shortlisted:false,interviewing:true},
+];
+
+const REQS = [
+  {title:'Senior Engineer',dept:'Engineering',status:'open',mine:true,recent:true,pinned:false},
+  {title:'Product Designer',dept:'Product',status:'open',mine:false,recent:true,pinned:true},
+  {title:'Data Analyst',dept:'Analytics',status:'review',mine:true,recent:false,pinned:false},
+  {title:'DevOps Engineer',dept:'Engineering',status:'open',mine:false,recent:false,pinned:true},
+];
+
+function candidateHTML(c) {
+  const pinned = S.pinned.some(p=>p.id===c.id);
+  return `<div class="candidate-card" data-cid="${c.id}">
+    <div class="avatar">${c.initials}</div>
+    <div style="flex:1">
+      <div class="cname">${c.name}</div>
+      <div class="crole">${c.role}</div>
+      <div class="ctags">${c.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+    </div>
+    <button class="pin-btn ${pinned?'pinned':''}" onclick="togglePin(${c.id})" aria-label="${pinned?'Unpin '+c.name:'Pin '+c.name+' to canvas'}" aria-pressed="${pinned}">${pinned?'★':'☆'}</button>
+  </div>`;
+}
+
+const RESPONSES = {
+  'open requisitions': () => ({
+    title:'Open Requisitions',
+    confidence:'verified',
+    sources:[{tool:'requisitions.list',record:'All open',time:'just now'}],
+    html:`<p class="response-text">Found <strong>4 open positions</strong><sup class="cite" title="Source: requisitions.list tool">1</sup> across 3 departments.</p>
+    <div style="display:flex;flex-direction:column;gap:5px;margin-top:8px">
+    ${REQS.map(r=>`<div class="req-row"><div class="rdot ${r.status}"></div><div><div class="rname">${r.title}</div><div style="font-size:10px;color:var(--color-text-tertiary)">${r.dept} · ${r.status}</div></div></div>`).join('')}
+    </div>`
+  }),
+  'find candidates': () => ({
+    title:'Candidates — Senior Engineer',
+    confidence:'verified',
+    sources:[{tool:'candidates.search',record:'role=Senior Engineer',time:'just now'}],
+    html:`<p class="response-text">Found <strong>3 matching candidates</strong><sup class="cite" title="Source: candidates.search tool">1</sup>.</p>${CANDIDATES.map(c=>candidateHTML(c)).join('')}`
+  }),
+  'hiring pipeline': () => ({
+    title:'Hiring Pipeline Summary',
+    confidence:'reasoning',
+    sources:[{tool:'pipeline.summary',record:'All stages',time:'just now'},{tool:'candidates.count',record:'By stage',time:'just now'}],
+    html:`<p class="response-text"><strong>12 active candidates</strong><sup class="cite" title="Source: pipeline.summary tool">1</sup> across 4 open roles. 3 in final interviews<sup class="cite" title="Source: candidates.count tool">2</sup>, 2 offers pending.</p>
+    <div class="stat-grid">
+    ${[['Sourced','24'],['Screening','8'],['Interviewing','3'],['Offer','2']].map(([l,v])=>`<div class="stat-card"><div class="stat-label">${l}</div><div class="stat-val">${v}</div></div>`).join('')}
+    </div>`
+  }),
+  'maria silva': () => ({
+    title:'Candidate Profile: Maria Silva',
+    confidence:'verified',
+    sources:[{tool:'candidates.get',record:'ID:1 Maria Silva',time:'just now'}],
+    html:`${candidateHTML(CANDIDATES[0])}
+    <p class="response-text" style="margin-top:8px">Available April 2026<sup class="cite" title="Source: candidates.get tool">1</sup> · Open to remote · 5 years experience · Strong React and Node.js background.</p>`
+  }),
+};
+
+function getResponse(text) {
+  const k = text.toLowerCase();
+  // Modal dialog — "create a new requisition" (Appendix D, Pattern 1)
+  if (k.includes('create') && k.includes('requisition')) {
+    openReqModal();
+    return { title:'Creating New Requisition', confidence:'verified', sources:[], html:`<p class="response-text">Opening the requisition creation form...</p>` };
+  }
+  // Multi-step wizard — "onboard a new employee" (Appendix D, Pattern 2)
+  if (k.includes('onboard') && k.includes('employee')) {
+    openOnboardWizard();
+    return { title:'Onboarding Wizard', confidence:'verified', sources:[], html:`<p class="response-text">Starting the employee onboarding wizard...</p>` };
+  }
+  // Tabbed response — "show pipeline details" (Appendix D, Pattern 9)
+  if (k.includes('pipeline') && k.includes('detail')) {
+    const tabId = 'tabs-' + Date.now();
+    return {
+      title:'Pipeline Details',
+      confidence:'verified',
+      sources:[{tool:'pipeline.detailed',record:'All stages',time:'just now'}],
+      html:`<div class="resp-tabs" role="tablist">
+        <button class="resp-tab" role="tab" id="${tabId}-t1" aria-selected="true" aria-controls="${tabId}-p1" onclick="switchTab('${tabId}',1)">Summary</button>
+        <button class="resp-tab" role="tab" id="${tabId}-t2" aria-selected="false" aria-controls="${tabId}-p2" onclick="switchTab('${tabId}',2)">By Stage</button>
+        <button class="resp-tab" role="tab" id="${tabId}-t3" aria-selected="false" aria-controls="${tabId}-p3" onclick="switchTab('${tabId}',3)">By Role</button>
+      </div>
+      <div class="resp-tabpanel" role="tabpanel" id="${tabId}-p1" aria-labelledby="${tabId}-t1">
+        <p class="response-text"><strong>12 active candidates</strong> across 4 open roles. Conversion rate: 33%.</p>
+        <div class="stat-grid">${[['Active','12'],['Conversion','33%'],['Avg days','18'],['Offers','2']].map(([l,v])=>`<div class="stat-card"><div class="stat-label">${l}</div><div class="stat-val">${v}</div></div>`).join('')}</div>
+      </div>
+      <div class="resp-tabpanel" role="tabpanel" id="${tabId}-p2" aria-labelledby="${tabId}-t2" hidden>
+        <div style="display:flex;flex-direction:column;gap:5px">${[['Sourced','24','open'],['Screening','8','open'],['Interviewing','3','review'],['Offer','2','review']].map(([t,c,s])=>`<div class="req-row"><div class="rdot ${s}"></div><div><div class="rname">${t}</div><div style="font-size:10px;color:var(--color-text-tertiary)">${c} candidates</div></div></div>`).join('')}</div>
+      </div>
+      <div class="resp-tabpanel" role="tabpanel" id="${tabId}-p3" aria-labelledby="${tabId}-t3" hidden>
+        <div style="display:flex;flex-direction:column;gap:5px">${REQS.map(r=>`<div class="req-row"><div class="rdot ${r.status}"></div><div><div class="rname">${r.title}</div><div style="font-size:10px;color:var(--color-text-tertiary)">${r.dept} · 3 candidates</div></div></div>`).join('')}</div>
+      </div>`
+    };
+  }
+  // Sensitive action confirmation (Appendix F, Pattern 56)
+  if (k.includes('archive') && k.includes('requisition')) {
+    return {
+      title: 'Confirm: Archive Requisition',
+      confidence: 'verified',
+      sources: [{tool:'requisitions.get',record:'Senior Engineer',time:'just now'}],
+      html: `<div class="confirm-card" role="alert">
+        <p><strong>You asked to archive a requisition.</strong> This action will remove it from active listings.</p>
+        <div class="affected"><strong>Affected record:</strong> Senior Engineer — Engineering dept, 12 applicants</div>
+        <p>This action can be undone from the audit log within 30 days.</p>
+        <div class="confirm-actions">
+          <button class="mini-form-btn secondary" onclick="showNotifMsg('Archive cancelled')">Cancel</button>
+          <button class="mini-form-btn secondary" onclick="showNotifMsg('Scope modified — select requisitions to archive')">Modify scope</button>
+          <button class="mini-form-btn primary" onclick="confirmArchive()">Archive Senior Engineer requisition</button>
+        </div>
+      </div>`
+    };
+  }
+  // Hallucination warning demo (Appendix F, Pattern 59)
+  if (k.includes('salary') || k.includes('compensation')) {
+    return {
+      title: 'Compensation Estimate',
+      confidence: 'caution',
+      sources: [],
+      html: `<p class="response-text">Based on the role level and location, the estimated salary range for the Senior Engineer position is <strong>$145,000 — $185,000</strong>.</p>
+      <div class="hallucination-warning" role="alert">
+        <span class="warn-icon">&#9888;</span>
+        <div>
+          <strong>Unverified content.</strong> This estimate was generated without access to your compensation data tool. Treat it as a hypothesis, not a fact.
+          <br><button class="mini-form-btn secondary" style="margin-top:6px;font-size:10px" onclick="sendStarter('Verify salary range for Senior Engineer')">Verify this</button>
+        </div>
+      </div>`
+    };
+  }
+  // MiniForm component (Section 5.3 — inline form for simple edits)
+  if (k.includes('update') && k.includes('start date')) {
+    return {
+      title: 'Update Start Date: Maria Silva',
+      type: 'form',
+      html: `<p class="response-text">Update the start date for <strong>Maria Silva</strong>.</p>
+      <div class="mini-form">
+        <label>Start date <input type="date" id="edit-start-date" value="2026-04-15" aria-required="true" /></label>
+        <div class="mini-form-actions">
+          <button class="mini-form-btn secondary" onclick="showNotifMsg('Edit cancelled')">Cancel</button>
+          <button class="mini-form-btn primary" onclick="showNotifMsg('Start date updated to ' + document.getElementById('edit-start-date').value)">Save</button>
+        </div>
+      </div>`
+    };
+  }
+  // AI references pinned objects (Section 5.4)
+  if (k.includes('compare') && S.pinned.length >= 2) {
+    const a = S.pinned[0], b = S.pinned[1];
+    return {
+      title: `Comparison: ${a.name} vs ${b.name}`,
+      html: `<p class="response-text">Comparing <strong>${a.name}</strong> and <strong>${b.name}</strong> based on their pinned profiles.</p>
+      <table class="comparison-table">
+        <thead><tr><th></th><th>${a.name}</th><th>${b.name}</th></tr></thead>
+        <tbody>
+          <tr><td>Role</td><td>${a.role}</td><td>${b.role}</td></tr>
+          <tr><td>Skills</td><td>${a.tags.join(', ')}</td><td>${b.tags.join(', ')}</td></tr>
+          <tr><td>Experience</td><td>${a.tags.find(t=>t.includes('yr'))||'—'}</td><td>${b.tags.find(t=>t.includes('yr'))||'—'}</td></tr>
+        </tbody>
+      </table>`
+    };
+  }
+  for (const key in RESPONSES) { if (k.includes(key)) return RESPONSES[key](); }
+  return { title: text, html:`<p class="response-text">I've checked the available tools for "<em>${text}</em>". I can help with candidates, requisitions, pipeline data, and more — try being more specific.</p>` };
+}
+
+function handlePromptKey(event) {
+  if (S.slashActive) {
+    if (event.key === 'ArrowDown') { event.preventDefault(); slashNav(1); return; }
+    if (event.key === 'ArrowUp') { event.preventDefault(); slashNav(-1); return; }
+    if (event.key === 'Enter' && S.slashIdx >= 0) { event.preventDefault(); slashSelect(); return; }
+    if (event.key === 'Escape') { event.preventDefault(); closeSlash(); return; }
+  }
+  if (event.key === 'Enter') submitPrompt();
+  else if (event.key === 'ArrowUp') { event.preventDefault(); historyUp(); }
+  else if (event.key === 'ArrowDown') { event.preventDefault(); historyDown(); }
+  else if (event.key === 'Escape') { closePanel(); dismissNotif(); closeHistDropdown(); closeRespHistory(); }
+}
+
+function handlePromptInput() {
+  const val = document.getElementById('prompt-input').value;
+  if (val.startsWith('/')) {
+    const query = val.slice(1).toLowerCase();
+    const matches = SLASH_COMMANDS.filter(c => c.cmd.slice(1).startsWith(query));
+    if (matches.length) { openSlash(matches); return; }
+  }
+  // Auto-suggest for natural language (Appendix F, Pattern 51)
+  if (val.length >= 2 && !val.startsWith('/')) {
+    const query = val.toLowerCase();
+    const matches = SUGGESTIONS.filter(s => s.toLowerCase().includes(query)).slice(0, 5);
+    if (matches.length) { openSuggest(matches, query); return; }
+  }
+  closeSlash();
+}
+
+function openSuggest(matches, query) {
+  S.slashActive = true;
+  S.slashIdx = 0;
+  const dd = document.getElementById('slash-dropdown');
+  dd.innerHTML = matches.map((s, i) => {
+    const lower = s.toLowerCase();
+    const idx = lower.indexOf(query);
+    const before = s.slice(0, idx);
+    const match = s.slice(idx, idx + query.length);
+    const after = s.slice(idx + query.length);
+    return `<button class="slash-option ${i===0?'active':''}" role="option" id="slash-opt-${i}" onclick="pickSuggest(${i})" aria-selected="${i===0}"><span>${before}<span class="suggest-match">${match}</span>${after}</span></button>`;
+  }).join('');
+  dd.classList.add('open');
+  dd.dataset.suggests = JSON.stringify(matches);
+  dd.dataset.matches = '[]';
+  document.getElementById('prompt-input').setAttribute('aria-expanded', 'true');
+}
+
+function pickSuggest(i) {
+  const dd = document.getElementById('slash-dropdown');
+  const suggests = JSON.parse(dd.dataset.suggests || '[]');
+  if (suggests[i]) {
+    document.getElementById('prompt-input').value = suggests[i];
+    closeSlash();
+    submitPrompt();
+  }
+}
+
+function openSlash(matches) {
+  S.slashActive = true;
+  S.slashIdx = 0;
+  const dd = document.getElementById('slash-dropdown');
+  dd.innerHTML = matches.map((c,i) =>
+    `<button class="slash-option ${i===0?'active':''}" role="option" id="slash-opt-${i}" onclick="slashPick(${i})" aria-selected="${i===0}"><span class="slash-cmd">${c.cmd}</span><span class="slash-desc">${c.desc}</span></button>`
+  ).join('');
+  dd.classList.add('open');
+  dd.dataset.matches = JSON.stringify(matches);
+  document.getElementById('prompt-input').setAttribute('aria-expanded', 'true');
+}
+
+function closeSlash() {
+  S.slashActive = false;
+  S.slashIdx = -1;
+  const dd = document.getElementById('slash-dropdown');
+  dd.classList.remove('open');
+  dd.innerHTML = '';
+  document.getElementById('prompt-input').setAttribute('aria-expanded', 'false');
+}
+
+function slashNav(dir) {
+  const dd = document.getElementById('slash-dropdown');
+  const opts = dd.querySelectorAll('.slash-option');
+  if (!opts.length) return;
+  opts[S.slashIdx]?.classList.remove('active');
+  opts[S.slashIdx]?.setAttribute('aria-selected', 'false');
+  S.slashIdx = Math.max(0, Math.min(opts.length - 1, S.slashIdx + dir));
+  opts[S.slashIdx].classList.add('active');
+  opts[S.slashIdx].setAttribute('aria-selected', 'true');
+  document.getElementById('prompt-input').setAttribute('aria-activedescendant', 'slash-opt-' + S.slashIdx);
+}
+
+function slashSelect() {
+  const dd = document.getElementById('slash-dropdown');
+  const matches = JSON.parse(dd.dataset.matches || '[]');
+  const suggests = JSON.parse(dd.dataset.suggests || '[]');
+  if (matches[S.slashIdx]) {
+    document.getElementById('prompt-input').value = matches[S.slashIdx].prompt;
+    closeSlash();
+    submitPrompt();
+  } else if (suggests[S.slashIdx]) {
+    document.getElementById('prompt-input').value = suggests[S.slashIdx];
+    closeSlash();
+    submitPrompt();
+  }
+}
+
+function slashPick(i) {
+  S.slashIdx = i;
+  slashSelect();
+}
+
+function submitPrompt() {
+  closeSlash();
+  closeHistDropdown();
+  closeRespHistory();
+  const el = document.getElementById('prompt-input');
+  const text = el.value.trim();
+  if (!text) return;
+  S.history.unshift(text);
+  S.histIdx = -1;
+  el.value = '';
+  addResponseStreaming(text);
+  updateHistControls();
+  document.getElementById('nbadge').style.display = 'block';
+}
+
+function sendStarter(text) {
+  document.getElementById('prompt-input').value = text;
+  submitPrompt();
+}
+
+function addResponse(text) {
+  const empty = document.getElementById('empty-state');
+  if (empty) empty.remove();
+  // Remove previous follow-up chips
+  document.querySelectorAll('.followup-chips').forEach(el => el.remove());
+  const resp = getResponse(text);
+  const id = 'r' + Date.now();
+  const prompt = text.toLowerCase();
+  S.responses.push({id, title: resp.title, prompt: text});
+  const sec = document.createElement('section');
+  sec.className = 'response-section';
+  sec.id = id;
+  sec.setAttribute('tabindex', '-1');
+  sec.setAttribute('aria-label', resp.title);
+  // Response actions (Appendix E, Patterns 1-6)
+  const actionsHTML = `<div class="response-actions">
+    <button class="resp-action" onclick="copyResponse('${id}')" aria-label="Copy ${resp.title}">&#128203; Copy</button>
+    <button class="resp-action" onclick="bookmarkResponse(this)" aria-label="Bookmark ${resp.title}" aria-pressed="false">&#9734; Bookmark</button>
+    <button class="resp-action" onclick="regenerateResponse('${id}','${text.replace(/'/g,"\\'")}')" aria-label="Regenerate ${resp.title}">&#8635; Regenerate</button>
+  </div>`;
+  // Follow-up chips (Appendix F, Pattern 52)
+  const followupKey = Object.keys(FOLLOWUPS).find(k => prompt.includes(k));
+  const chips = followupKey ? FOLLOWUPS[followupKey] : [];
+  const followupHTML = chips.length ? `<nav aria-label="Follow-up suggestions" class="followup-chips">${chips.map(c =>
+    `<button class="followup-chip" onclick="sendStarter('${c}')">${c}</button>`
+  ).join('')}</nav>` : '';
+  // Confidence badge (Appendix F, Pattern 53)
+  const conf = resp.confidence || 'verified';
+  const confLabels = {verified:'Based on verified data', reasoning:'Based on reasoning', caution:'Verify before acting'};
+  const confBadge = `<span class="confidence-badge ${conf}" aria-label="${confLabels[conf]}">${conf==='verified'?'&#10003;':conf==='reasoning'?'&#9679;':'&#9888;'} ${confLabels[conf]}</span>`;
+  // Source attribution (Appendix F, Pattern 54)
+  const sources = resp.sources || [];
+  const sourceHTML = sources.length ? `<details class="source-panel"><summary>Sources (${sources.length})</summary><ul class="source-list">${sources.map((s,i) => `<li class="source-item"><span class="src-num">${i+1}.</span> <span>${s.tool} — ${s.record} — ${s.time}</span></li>`).join('')}</ul></details>` : '';
+  sec.innerHTML = `<h1>${resp.title} ${confBadge}</h1>${resp.html}${sourceHTML}${actionsHTML}${followupHTML}`;
+  const out = document.getElementById('ai-output');
+  out.insertBefore(sec, out.firstChild);
+  refreshTOC();
+  syncCanvas();
+  // Auto-open right panel for data-heavy responses (Section 5.2)
+  if (prompt.includes('requisition') || prompt.includes('candidate')) {
+    if (!S.filtersOpen) { S.filtersOpen = true; syncCanvas(); }
+  }
+}
+
+// Response action: Copy (format-aware)
+function copyResponse(id) {
+  const sec = document.getElementById(id);
+  if (!sec) return;
+  const text = sec.innerText;
+  navigator.clipboard.writeText(text).then(() => showNotifMsg('Copied to clipboard'));
+}
+
+// Response action: Bookmark toggle
+function bookmarkResponse(btn) {
+  const isBookmarked = btn.getAttribute('aria-pressed') === 'true';
+  btn.setAttribute('aria-pressed', String(!isBookmarked));
+  btn.classList.toggle('bookmarked', !isBookmarked);
+  btn.innerHTML = isBookmarked ? '&#9734; Bookmark' : '&#9733; Bookmarked';
+  showNotifMsg(isBookmarked ? 'Bookmark removed' : 'Response bookmarked');
+}
+
+// Response action: Regenerate (non-destructive — appends new response)
+function regenerateResponse(existingId, prompt) {
+  addResponse(prompt);
+}
+
+function refreshTOC() {
+  document.getElementById('hist-counter').textContent = S.responses.length ? S.responses.length : '';
+  setupScrollTracking();
+}
+
+function jumpTo(id, btn) {
+  const el = document.getElementById(id);
+  if (el) { el.scrollIntoView({behavior:'smooth',block:'center'}); el.focus(); }
+  document.querySelectorAll('.toc-item').forEach(b=>b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+}
+
+function togglePin(id) {
+  const c = CANDIDATES.find(c=>c.id===id);
+  const idx = S.pinned.findIndex(p=>p.id===id);
+  if (idx===-1) { S.pinned.push(c); } else { S.pinned.splice(idx,1); }
+  document.querySelectorAll(`[data-cid="${id}"] .pin-btn`).forEach(btn=>{
+    btn.className = 'pin-btn ' + (idx===-1?'pinned':'');
+    btn.textContent = idx===-1?'★':'☆';
+    btn.setAttribute('aria-label', idx===-1 ? 'Unpin '+c.name : 'Pin '+c.name+' to canvas');
+    btn.setAttribute('aria-pressed', String(idx===-1));
+  });
+  refreshPinned();
+  syncAllPanels();
+  showNotifMsg(idx===-1 ? c.name + ' pinned' : c.name + ' unpinned');
+}
+
+function refreshPinned() {
+  const sec = document.getElementById('pinned-section');
+  const list = document.getElementById('pinned-list');
+  sec.style.display = S.pinned.length ? 'block' : 'none';
+  list.innerHTML = S.pinned.map(c=>`<li><div class="pinned-card"><div><div class="pname">${c.name}</div><div class="prole">${c.role}</div></div><button class="unpin-btn" onclick="togglePin(${c.id})" aria-label="Unpin ${c.name}">&#10005;</button></div></li>`).join('');
+}
+
+function closeLeftPanels() { S.panel1Open = false; S.panel2Open = false; }
+
+function syncCanvas() {
+  const el = document.getElementById('canvas');
+  if (S.filtersOpen) el.className = 'canvas right-open';
+  else el.className = 'canvas';
+  const filterBtn = document.getElementById('nav-filter');
+  filterBtn.className = 'nav-item' + (S.filtersOpen?' active':'');
+  filterBtn.setAttribute('aria-expanded', String(S.filtersOpen));
+  // Module nav buttons
+  const btn1 = document.getElementById('nav-mod-1');
+  const btn2 = document.getElementById('nav-mod-2');
+  if (btn1) { btn1.className = 'nav-item nav-mod-btn' + (S.panel1Open?' active':''); btn1.setAttribute('aria-expanded', String(S.panel1Open)); }
+  if (btn2) { btn2.className = 'nav-item nav-mod-btn' + (S.panel2Open?' active':''); btn2.setAttribute('aria-expanded', String(S.panel2Open)); }
+  document.getElementById('panel-1').classList.toggle('open', S.panel1Open);
+  document.getElementById('panel-2').classList.toggle('open', S.panel2Open);
+}
+
+// Response history dropdown — lives with the prompt bar
+let respHistIdx = -1;
+function toggleRespHistory() {
+  const dd = document.getElementById('resp-hist-dropdown');
+  const btn = document.getElementById('hist-toggle');
+  const isOpen = dd.classList.contains('open');
+  if (isOpen) {
+    closeRespHistory();
+  } else {
+    renderRespHistory();
+    dd.classList.add('open');
+    btn.setAttribute('aria-expanded', 'true');
+    dd.addEventListener('keydown', handleRespHistKeys);
+    btn.parentElement.addEventListener('focusout', handleRespHistBlur);
+    respHistIdx = 0;
+    focusRespHistItem(0);
+  }
+}
+
+function renderRespHistory() {
+  const dd = document.getElementById('resp-hist-dropdown');
+  const responses = [...S.responses].reverse();
+  let items = [];
+  if (responses.length) {
+    items = items.concat(responses.map(r =>
+      ({html:`<span class="rh-dot"></span><span class="rh-title">${r.title}</span>`, action:`jumpTo('${r.id}');closeRespHistory()`})
+    ));
+  }
+  if (S.pinned.length) {
+    items = items.concat(S.pinned.map(c =>
+      ({html:`<span class="rh-dot" style="background:var(--color-text-warning)"></span><span class="rh-title">${c.name} · ${c.role}</span>`, action:`closeRespHistory()`})
+    ));
+  }
+  if (!items.length) {
+    dd.innerHTML = '<div style="padding:10px;font-size:12px;color:var(--color-text-tertiary);text-align:center">No responses yet</div>';
+    return;
+  }
+  dd.innerHTML = items.map((item, i) =>
+    `<button class="resp-hist-item" role="option" id="rh-opt-${i}" aria-selected="false" onclick="${item.action}">${item.html}</button>`
+  ).join('');
+}
+
+function handleRespHistKeys(e) {
+  const opts = document.querySelectorAll('#resp-hist-dropdown .resp-hist-item');
+  if (!opts.length) return;
+  if (e.key === 'ArrowDown') { e.preventDefault(); respHistIdx = Math.min(respHistIdx + 1, opts.length - 1); focusRespHistItem(respHistIdx); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); respHistIdx = Math.max(respHistIdx - 1, 0); focusRespHistItem(respHistIdx); }
+  else if (e.key === 'Escape') { e.preventDefault(); closeRespHistory(); document.getElementById('hist-toggle').focus(); }
+  else if (e.key === 'Enter') { e.preventDefault(); opts[respHistIdx]?.click(); }
+}
+
+function focusRespHistItem(i) {
+  const opts = document.querySelectorAll('#resp-hist-dropdown .resp-hist-item');
+  opts.forEach((o, j) => { o.classList.toggle('active', j === i); o.setAttribute('aria-selected', String(j === i)); });
+  opts[i]?.focus();
+}
+
+function handleRespHistBlur(e) {
+  const dd = document.getElementById('resp-hist-dropdown');
+  const toggle = document.getElementById('hist-toggle');
+  const wrapper = toggle.parentElement;
+  setTimeout(() => {
+    if (!wrapper.contains(document.activeElement)) {
+      closeRespHistory();
+    }
+  }, 10);
+}
+
+function closeRespHistory() {
+  const dd = document.getElementById('resp-hist-dropdown');
+  const btn = document.getElementById('hist-toggle');
+  dd.classList.remove('open');
+  dd.removeEventListener('keydown', handleRespHistKeys);
+  btn.parentElement.removeEventListener('focusout', handleRespHistBlur);
+  btn.setAttribute('aria-expanded', 'false');
+  respHistIdx = -1;
+}
+
+function toggleFilters() { S.filtersOpen = !S.filtersOpen; syncCanvas(); }
+
+function togglePanel(num) {
+  const key = 'panel' + num + 'Open';
+  const wasOpen = S[key];
+  closeLeftPanels();
+  S[key] = !wasOpen;
+  if (S[key]) {
+    applyPanelPreset(num);
+    syncCanvas();
+    setTimeout(() => {
+      const search = document.getElementById('panel-' + num + '-search');
+      if (search) search.focus();
+    }, 300);
+  } else {
+    syncCanvas();
+  }
+}
+
+// Module definitions with nav buttons and panel data
+const MODULES = {
+  recruiting: {label:'Recruiting', icon:'R', nav:[
+    {id:'nav-mod-1', label:'Requisitions', icon:'<rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="9" x2="15" y2="9"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="12" y2="17"/>'},
+    {id:'nav-mod-2', label:'Candidates', icon:'<path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/>'},
+  ], panels:[
+    {label:'Requisitions', presets:['All Requisitions','My Requisitions','Recent','Pinned'], dataFn:'getReqData'},
+    {label:'Candidates', presets:['All Candidates','Shortlisted','Interviewing','Pinned'], dataFn:'getCandData'},
+  ]},
+  performance: {label:'Performance', icon:'P', nav:[
+    {id:'nav-mod-1', label:'Reviews', icon:'<path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/>'},
+    {id:'nav-mod-2', label:'Goals', icon:'<circle cx="12" cy="12" r="10"/><path d="M12 8v8"/><path d="M8 12h8"/>'},
+  ], panels:[
+    {label:'Reviews', presets:['All Reviews','My Reviews','Pending','Completed'], dataFn:'getGenericData'},
+    {label:'Goals', presets:['All Goals','My Goals','Team Goals','Overdue'], dataFn:'getGenericData'},
+  ]},
+  onboarding: {label:'Onboarding', icon:'O', nav:[
+    {id:'nav-mod-1', label:'Tasks', icon:'<polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/>'},
+    {id:'nav-mod-2', label:'New Hires', icon:'<path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/>'},
+  ], panels:[
+    {label:'Tasks', presets:['All Tasks','My Tasks','Overdue','Completed'], dataFn:'getGenericData'},
+    {label:'New Hires', presets:['All New Hires','Starting This Week','Starting This Month','Pending IT'], dataFn:'getGenericData'},
+  ]},
+  time: {label:'Time & Attendance', icon:'T', nav:[
+    {id:'nav-mod-1', label:'Timesheets', icon:'<rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>'},
+    {id:'nav-mod-2', label:'Requests', icon:'<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>'},
+  ], panels:[
+    {label:'Timesheets', presets:['This Week','Last Week','This Month','Pending Approval'], dataFn:'getGenericData'},
+    {label:'Requests', presets:['All Requests','My Requests','Pending','Approved'], dataFn:'getGenericData'},
+  ]},
+  compensation: {label:'Compensation', icon:'C', nav:[
+    {id:'nav-mod-1', label:'Salary Bands', icon:'<line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/>'},
+    {id:'nav-mod-2', label:'Equity', icon:'<polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>'},
+  ], panels:[
+    {label:'Salary Bands', presets:['All Bands','Engineering','Product','Design'], dataFn:'getGenericData'},
+    {label:'Equity', presets:['All Grants','Pending','Vesting This Year','Fully Vested'], dataFn:'getGenericData'},
+  ]},
+};
+
+// Generic panel data providers
+function getReqData(preset) {
+  return REQS.filter(r => {
+    if (preset === 'My Requisitions') return r.mine;
+    if (preset === 'Recent') return r.recent;
+    if (preset === 'Pinned') return r.pinned;
+    return true;
+  }).map(r => `<div class="req-row"><div class="rdot ${r.status}"></div><div><div class="rname">${r.title}</div><div style="font-size:10px;color:var(--color-text-tertiary)">${r.dept} · ${r.status}</div></div></div>`);
+}
+
+function syncAllPanels() {
+  var p1 = document.getElementById('panel-1-preset');
+  var p2 = document.getElementById('panel-2-preset');
+  if (p1) { var m=MODULES[S.module],fn=window[m.panels[0].dataFn]; if(fn){var r=fn(p1.value);document.getElementById('panel-1-list').innerHTML=r.join('');document.getElementById('panel-1-count').textContent=r.length;} }
+  if (p2) { var m=MODULES[S.module],fn=window[m.panels[1].dataFn]; if(fn){var r=fn(p2.value);document.getElementById('panel-2-list').innerHTML=r.join('');document.getElementById('panel-2-count').textContent=r.length;} }
+}
+
+function unpinAndRefresh(id) {
+  const c = CANDIDATES.find(c => c.id === id);
+  const idx = S.pinned.findIndex(p => p.id === id);
+  if (idx !== -1) S.pinned.splice(idx, 1);
+  // Sync stars in response cards
+  document.querySelectorAll(`[data-cid="${id}"] .pin-btn`).forEach(btn => {
+    btn.className = 'pin-btn';
+    btn.textContent = '☆';
+    btn.setAttribute('aria-label', 'Pin ' + c.name + ' to canvas');
+    btn.setAttribute('aria-pressed', 'false');
+  });
+  showNotifMsg(`${c.name} unpinned`);
+  syncAllPanels();
+}
+
+function getCandData(preset) {
+  const isPinned = preset === 'Pinned';
+  return CANDIDATES.filter(c => {
+    if (preset === 'Shortlisted') return c.shortlisted;
+    if (preset === 'Interviewing') return c.interviewing;
+    if (isPinned) return S.pinned.some(p => p.id === c.id);
+    return true;
+  }).map(c => {
+    const pinned = S.pinned.some(p => p.id === c.id);
+    const unpinBtn = pinned ? `<button class="unpin-btn" onclick="unpinAndRefresh(${c.id})" aria-label="Unpin ${c.name}" style="margin-left:auto">&#10005;</button>` : '';
+    return `<div class="req-row"><div class="avatar" style="width:24px;height:24px;font-size:9px">${c.initials}</div><div style="flex:1"><div class="rname">${c.name}</div><div style="font-size:10px;color:var(--color-text-tertiary)">${c.role}</div></div>${unpinBtn}</div>`;
+  });
+}
+
+function getGenericData(preset) {
+  return [1,2,3].map(i => `<div class="req-row"><div class="rdot open"></div><div><div class="rname">Sample item ${i}</div><div style="font-size:10px;color:var(--color-text-tertiary)">${preset}</div></div></div>`);
+}
+
+let moduleIdx = -1;
+function toggleModuleSwitcher() {
+  const dd = document.getElementById('module-dropdown');
+  const btn = document.querySelector('.module-name');
+  const isOpen = dd.classList.contains('open');
+  if (isOpen) { closeModuleSwitcher(); return; }
+  const entries = Object.entries(MODULES);
+  moduleIdx = entries.findIndex(([id]) => id === S.module);
+  dd.innerHTML = entries.map(([id,m], i) =>
+    `<button class="module-option ${id===S.module?'active':''}" role="option" id="mod-opt-${i}" aria-selected="${id===S.module}" onclick="switchModule('${id}')"  onmouseenter="focusModuleOption(${i})"><span class="mod-icon">${m.icon}</span>${m.label}</button>`
+  ).join('');
+  dd.classList.add('open');
+  btn.setAttribute('aria-expanded','true');
+  dd.addEventListener('keydown', handleModuleKeys);
+  const active = dd.querySelector('.active');
+  if (active) active.focus();
+}
+
+function closeModuleSwitcher() {
+  const dd = document.getElementById('module-dropdown');
+  dd.classList.remove('open');
+  dd.removeEventListener('keydown', handleModuleKeys);
+  document.querySelector('.module-name').setAttribute('aria-expanded','false');
+}
+
+function handleModuleKeys(e) {
+  const opts = document.querySelectorAll('#module-dropdown .module-option');
+  if (!opts.length) return;
+  if (e.key === 'ArrowDown') { e.preventDefault(); moduleIdx = Math.min(moduleIdx + 1, opts.length - 1); focusModuleOption(moduleIdx); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); moduleIdx = Math.max(moduleIdx - 1, 0); focusModuleOption(moduleIdx); }
+  else if (e.key === 'Escape') { e.preventDefault(); closeModuleSwitcher(); document.querySelector('.module-name').focus(); }
+  else if (e.key === 'Enter') { e.preventDefault(); opts[moduleIdx]?.click(); }
+}
+
+function focusModuleOption(i) {
+  moduleIdx = i;
+  const opts = document.querySelectorAll('#module-dropdown .module-option');
+  opts.forEach((o, j) => { o.classList.toggle('active', j === i); o.setAttribute('aria-selected', String(j === i)); });
+  opts[i]?.focus();
+}
+
+function switchModule(id) {
+  S.module = id;
+  closeLeftPanels();
+  const m = MODULES[id];
+  const btn = document.querySelector('.module-name');
+  btn.innerHTML = `${m.label} <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>`;
+  document.getElementById('module-dropdown').classList.remove('open');
+  btn.setAttribute('aria-expanded','false');
+  renderModuleNav();
+  renderPanels();
+  renderStarters();
+  renderShortcutPanel();
+  syncCanvas();
+  // Announce module switch via orientation system (Section 7.8)
+  const el = document.getElementById('orientation-announce');
+  el.textContent = '';
+  setTimeout(() => {
+    el.textContent = `Switched to ${m.label}. Available: ${m.panels[0].label}, ${m.panels[1].label}. Ask anything or type / for commands.`;
+  }, 50);
+  // Return focus to prompt (stable home base)
+  document.getElementById('prompt-input').focus();
+}
+
+function renderModuleNav() {
+  const m = MODULES[S.module];
+  const container = document.getElementById('nav-items');
+  // Remove old module buttons
+  container.querySelectorAll('.nav-mod-btn').forEach(b => b.remove());
+  // Insert new ones before filter button
+  const filterBtn = document.getElementById('nav-filter');
+  m.nav.forEach((n, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'nav-item nav-mod-btn';
+    btn.id = n.id;
+    btn.setAttribute('aria-label', n.label);
+    btn.setAttribute('aria-haspopup', 'true');
+    btn.setAttribute('aria-expanded', 'false');
+    btn.onclick = () => togglePanel(i + 1);
+    btn.innerHTML = `<div class="tip">${n.label}</div><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">${n.icon}</svg>`;
+    container.insertBefore(btn, filterBtn);
+  });
+}
+
+function renderPanels() {
+  const m = MODULES[S.module];
+  [1,2].forEach((num, i) => {
+    const panel = document.getElementById('panel-' + num);
+    const p = m.panels[i];
+    panel.setAttribute('aria-label', p.label);
+    panel.innerHTML = `<div class="side-panel-inner">
+      <div class="toc-header">
+        <span class="panel-section-label" style="margin-bottom:0">${p.label}</span>
+        <span class="toc-count" id="panel-${num}-count"></span>
+      </div>
+      <select class="filter-select" id="panel-${num}-preset" aria-label="${p.label} view" onchange="applyPanelPreset(${num})" style="margin-bottom:8px">
+        ${p.presets.map((pr,j) => `<option value="${pr}">${pr}</option>`).join('')}
+      </select>
+      <input class="toc-search" id="panel-${num}-search" placeholder="Search ${p.label.toLowerCase()}..." aria-label="Search ${p.label.toLowerCase()}" oninput="filterPanel(${num})" />
+      <div id="panel-${num}-search-status" aria-live="polite" style="display:none"></div>
+      <div id="panel-${num}-list"></div>
+    </div>`;
+  });
+}
+
+function applyPanelPreset(num) {
+  const m = MODULES[S.module];
+  const p = m.panels[num - 1];
+  const preset = document.getElementById('panel-' + num + '-preset').value;
+  const dataFn = window[p.dataFn];
+  const rows = dataFn(preset);
+  document.getElementById('panel-' + num + '-list').innerHTML = rows.join('');
+  document.getElementById('panel-' + num + '-count').textContent = rows.length;
+  document.getElementById('panel-' + num + '-search').value = '';
+  const status = document.getElementById('panel-' + num + '-search-status');
+  if (status) { status.style.display = 'none'; status.textContent = ''; }
+}
+
+function filterPanel(num) {
+  const query = document.getElementById('panel-' + num + '-search').value.toLowerCase().trim();
+  const rows = document.querySelectorAll('#panel-' + num + '-list .req-row');
+  let matchCount = 0;
+  rows.forEach(row => {
+    const matches = !query || row.textContent.toLowerCase().includes(query);
+    row.style.display = matches ? '' : 'none';
+    if (matches) matchCount++;
+  });
+  const m = MODULES[S.module];
+  const label = m.panels[num - 1].label.toLowerCase();
+  const status = document.getElementById('panel-' + num + '-search-status');
+  if (query) {
+    status.style.display = 'block';
+    status.textContent = `${matchCount} ${label} match`;
+  } else {
+    status.style.display = 'none';
+    status.textContent = '';
+  }
+}
+
+// Theme toggle
+function toggleTheme() {
+  document.documentElement.classList.toggle('dark');
+  const isDark = document.documentElement.classList.contains('dark');
+  const icon = document.getElementById('theme-icon');
+  icon.innerHTML = isDark
+    ? '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>'
+    : '<path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>';
+  showNotifMsg(isDark ? 'Dark mode enabled' : 'Light mode enabled');
+}
+
+// More menu
+let moreIdx = -1;
+const MORE_ITEMS = [
+  {label:'Settings', icon:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/>'},
+  {label:'Profile', icon:'<path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/>'},
+  {label:'Keyboard shortcuts', icon:'<rect x="2" y="4" width="20" height="16" rx="2"/><line x1="6" y1="8" x2="6" y2="8"/><line x1="10" y1="8" x2="10" y2="8"/><line x1="14" y1="8" x2="14" y2="8"/><line x1="18" y1="8" x2="18" y2="8"/><line x1="6" y1="12" x2="18" y2="12"/><line x1="8" y1="16" x2="16" y2="16"/>'},
+  {type:'divider'},
+  {label:'Audit log', icon:'<path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>'},
+  {label:'Integrations', icon:'<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>'},
+  {label:'Export data', icon:'<path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>'},
+  {type:'divider'},
+  {label:'Help & feedback', icon:'<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/>'},
+  {label:'Sign out', icon:'<path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>'},
+];
+
+function toggleMoreMenu() {
+  const menu = document.getElementById('more-menu');
+  const btn = document.getElementById('nav-more');
+  if (menu.classList.contains('open')) { closeMoreMenu(); return; }
+  moreIdx = 0;
+  let btnIdx = 0;
+  menu.innerHTML = MORE_ITEMS.map(item => {
+    if (item.type === 'divider') return '<div class="more-divider" role="separator"></div>';
+    const idx = btnIdx++;
+    return `<button class="more-menu-item ${idx===0?'active':''}" role="menuitem" id="more-opt-${idx}" onclick="handleMoreAction('${item.label}')" onmouseenter="focusMoreItem(${idx})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">${item.icon}</svg>${item.label}</button>`;
+  }).join('');
+  const rect = btn.getBoundingClientRect();
+  menu.style.right = (window.innerWidth - rect.right) + 'px';
+  menu.classList.add('open');
+  btn.setAttribute('aria-expanded', 'true');
+  menu.addEventListener('keydown', handleMoreKeys);
+  menu.addEventListener('focusout', handleMoreBlur);
+  menu.querySelector('.active')?.focus();
+}
+
+function closeMoreMenu() {
+  const menu = document.getElementById('more-menu');
+  menu.classList.remove('open');
+  menu.removeEventListener('keydown', handleMoreKeys);
+  menu.removeEventListener('focusout', handleMoreBlur);
+  document.getElementById('nav-more').setAttribute('aria-expanded', 'false');
+  moreIdx = -1;
+}
+
+function handleMoreKeys(e) {
+  const opts = document.querySelectorAll('#more-menu .more-menu-item');
+  if (e.key === 'ArrowDown') { e.preventDefault(); moreIdx = Math.min(moreIdx + 1, opts.length - 1); focusMoreItem(moreIdx); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); moreIdx = Math.max(moreIdx - 1, 0); focusMoreItem(moreIdx); }
+  else if (e.key === 'Escape') { e.preventDefault(); closeMoreMenu(); document.getElementById('nav-more').focus(); }
+  else if (e.key === 'Enter') { e.preventDefault(); opts[moreIdx]?.click(); }
+}
+
+function focusMoreItem(i) {
+  moreIdx = i;
+  const opts = document.querySelectorAll('#more-menu .more-menu-item');
+  opts.forEach((o, j) => o.classList.toggle('active', j === i));
+  opts[i]?.focus();
+}
+
+function handleMoreBlur(e) {
+  const menu = document.getElementById('more-menu');
+  setTimeout(() => {
+    if (!menu.contains(document.activeElement)) closeMoreMenu();
+  }, 10);
+}
+
+function handleMoreAction(label) {
+  closeMoreMenu();
+  if (label === 'Audit log') { toggleAuditLog(); return; }
+  showNotifMsg(`${label} — coming soon`);
+}
+
+// User menu
+const USER_MENU_ITEMS = [
+  {label:'My Profile', icon:'<path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/>'},
+  {label:'Preferences', icon:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/>'},
+  {label:'My Organization', icon:'<path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>'},
+  {type:'divider'},
+  {label:'Audit Log', icon:'<path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>'},
+  {label:'My Activity', icon:'<polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>'},
+  {type:'divider'},
+  {label:'Sign Out', icon:'<path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>'},
+];
+
+let userMenuIdx = -1;
+function toggleUserMenu() {
+  const menu = document.getElementById('user-menu');
+  const btn = document.querySelector('.user-circle');
+  if (menu.classList.contains('open')) { closeUserMenu(); return; }
+  userMenuIdx = 0;
+  let btnIdx = 0;
+  const itemsHTML = USER_MENU_ITEMS.map(item => {
+    if (item.type === 'divider') return '<div class="more-divider" role="separator"></div>';
+    const idx = btnIdx++;
+    return `<button class="more-menu-item ${idx===0?'active':''}" role="menuitem" id="um-opt-${idx}" onclick="handleUserMenuAction('${item.label}')" onmouseenter="focusUserMenuItem(${idx})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">${item.icon}</svg>${item.label}</button>`;
+  }).join('');
+  menu.innerHTML = `<div class="user-menu-header"><div class="user-menu-avatar">MP</div><div class="user-menu-info"><div class="user-menu-name">Marcelo Paiva</div><div class="user-menu-email">marcelo@clearco.com</div></div></div><div class="more-divider"></div>${itemsHTML}`;
+  const rect = btn.getBoundingClientRect();
+  menu.style.right = (window.innerWidth - rect.right) + 'px';
+  menu.classList.add('open');
+  btn.setAttribute('aria-expanded', 'true');
+  menu.addEventListener('keydown', handleUserMenuKeys);
+  menu.addEventListener('focusout', handleUserMenuBlur);
+  menu.querySelector('.active')?.focus();
+}
+
+function closeUserMenu() {
+  const menu = document.getElementById('user-menu');
+  menu.classList.remove('open');
+  menu.removeEventListener('keydown', handleUserMenuKeys);
+  menu.removeEventListener('focusout', handleUserMenuBlur);
+  document.querySelector('.user-circle').setAttribute('aria-expanded', 'false');
+  userMenuIdx = -1;
+}
+
+function handleUserMenuKeys(e) {
+  const opts = document.querySelectorAll('#user-menu .more-menu-item');
+  if (e.key === 'ArrowDown') { e.preventDefault(); userMenuIdx = Math.min(userMenuIdx + 1, opts.length - 1); focusUserMenuItem(userMenuIdx); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); userMenuIdx = Math.max(userMenuIdx - 1, 0); focusUserMenuItem(userMenuIdx); }
+  else if (e.key === 'Escape') { e.preventDefault(); closeUserMenu(); document.querySelector('.user-circle').focus(); }
+  else if (e.key === 'Enter') { e.preventDefault(); opts[userMenuIdx]?.click(); }
+}
+
+function focusUserMenuItem(i) {
+  userMenuIdx = i;
+  const opts = document.querySelectorAll('#user-menu .more-menu-item');
+  opts.forEach((o, j) => o.classList.toggle('active', j === i));
+  opts[i]?.focus();
+}
+
+function handleUserMenuBlur(e) {
+  const menu = document.getElementById('user-menu');
+  setTimeout(() => { if (!menu.contains(document.activeElement)) closeUserMenu(); }, 10);
+}
+
+function handleUserMenuAction(label) {
+  closeUserMenu();
+  if (label === 'Audit Log') { toggleAuditLog(); return; }
+  if (label === 'Preferences') { openPreferences(); return; }
+  if (label === 'My Profile') { showAsResponse('My Profile', `<div class="candidate-card"><div class="avatar">MP</div><div style="flex:1"><div class="cname">Marcelo Paiva</div><div class="crole">UX Designer & Accessibility Specialist</div><div class="ctags"><span class="tag">ClearCompany</span><span class="tag">Design</span><span class="tag">A11y</span></div></div></div><div class="stat-grid" style="margin-top:12px"><div class="stat-card"><div class="stat-label">Role</div><div class="stat-val" style="font-size:14px">UX Lead</div></div><div class="stat-card"><div class="stat-label">Department</div><div class="stat-val" style="font-size:14px">Product</div></div><div class="stat-card"><div class="stat-label">Location</div><div class="stat-val" style="font-size:14px">Remote</div></div><div class="stat-card"><div class="stat-label">Joined</div><div class="stat-val" style="font-size:14px">2021</div></div></div>`); return; }
+  if (label === 'My Organization') { showAsResponse('My Organization', `<p class="response-text"><strong>ClearCompany</strong> — Talent Management Platform</p><div style="display:flex;flex-direction:column;gap:5px;margin-top:8px"><div class="req-row"><div class="rdot open"></div><div><div class="rname">Engineering</div><div style="font-size:10px;color:var(--color-text-tertiary)">42 employees · 4 open roles</div></div></div><div class="req-row"><div class="rdot open"></div><div><div class="rname">Product & Design</div><div style="font-size:10px;color:var(--color-text-tertiary)">18 employees · 2 open roles</div></div></div><div class="req-row"><div class="rdot review"></div><div><div class="rname">Analytics</div><div style="font-size:10px;color:var(--color-text-tertiary)">12 employees · 1 open role</div></div></div><div class="req-row"><div class="rdot open"></div><div><div class="rname">Operations</div><div style="font-size:10px;color:var(--color-text-tertiary)">24 employees · 0 open roles</div></div></div></div>`); return; }
+  if (label === 'My Activity') { showAsResponse('My Activity', `<p class="response-text">Your recent activity across all modules.</p><div style="display:flex;flex-direction:column;gap:5px;margin-top:8px"><div class="req-row"><div class="rdot open"></div><div><div class="rname">Reviewed 3 candidates</div><div style="font-size:10px;color:var(--color-text-tertiary)">Recruiting · 2 hours ago</div></div></div><div class="req-row"><div class="rdot review"></div><div><div class="rname">Created requisition: Senior Engineer</div><div style="font-size:10px;color:var(--color-text-tertiary)">Recruiting · Yesterday</div></div></div><div class="req-row"><div class="rdot open"></div><div><div class="rname">Approved time off request</div><div style="font-size:10px;color:var(--color-text-tertiary)">Time & Attendance · 2 days ago</div></div></div><div class="req-row"><div class="rdot review"></div><div><div class="rname">Submitted performance review</div><div style="font-size:10px;color:var(--color-text-tertiary)">Performance · Last week</div></div></div></div>`); return; }
+  showNotifMsg(`${label} — coming soon`);
+}
+
+function showAsResponse(title, html) {
+  const empty = document.getElementById('empty-state');
+  if (empty) empty.remove();
+  const id = 'r' + Date.now();
+  S.responses.push({id, title, prompt: title.toLowerCase()});
+  const sec = document.createElement('section');
+  sec.className = 'response-section';
+  sec.id = id;
+  sec.setAttribute('tabindex', '-1');
+  sec.setAttribute('aria-label', title);
+  sec.innerHTML = `<h1>${title}</h1>${html}`;
+  document.getElementById('ai-output').insertBefore(sec, document.getElementById('ai-output').firstChild);
+  sec.focus();
+  refreshTOC();
+}
+
+// Preferences modal (macOS-style)
+const PREFS_SECTIONS = [
+  {id:'general', label:'General', icon:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/>'},
+  {id:'appearance', label:'Appearance', icon:'<circle cx="12" cy="12" r="10"/><path d="M12 2a7 7 0 000 20 4 4 0 004-4 3 3 0 00-3-3H9a2 2 0 010-4h.5"/>'},
+  {id:'notifications', label:'Notifications', icon:'<path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/>'},
+  {id:'ai', label:'AI Behavior', icon:'<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>'},
+  {id:'a11y', label:'Accessibility', icon:'<circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/>'},
+  {id:'privacy', label:'Data & Privacy', icon:'<rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/>'},
+  {id:'integrations', label:'Integrations', icon:'<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>'},
+];
+
+function toggle(id) { return `<label class="pref-toggle"><input type="checkbox" id="${id}" checked><span class="slider"></span></label>`; }
+function toggleOff(id) { return `<label class="pref-toggle"><input type="checkbox" id="${id}"><span class="slider"></span></label>`; }
+function sel(id, opts) { return `<select class="filter-select" id="${id}" style="width:auto;min-width:120px">${opts.map(o => `<option>${o}</option>`).join('')}</select>`; }
+
+const PREFS_CONTENT = {
+  general: () => `<h3>General</h3><p class="prefs-desc">Core application settings.</p>
+    <div class="pref-row"><div><div class="pref-label">Theme</div><div class="pref-sub">Choose your preferred appearance</div></div><div class="pref-radio-group"><button class="pref-radio" onclick="setRadio(this)">Light</button><button class="pref-radio active" onclick="setRadio(this)">System</button><button class="pref-radio" onclick="setRadio(this)">Dark</button></div></div>
+    <div class="pref-row"><div><div class="pref-label">Language</div></div>${sel('pref-lang',['English','Spanish','Portuguese','French'])}</div>
+    <div class="pref-row"><div><div class="pref-label">Date format</div></div>${sel('pref-date',['MM/DD/YYYY','DD/MM/YYYY','YYYY-MM-DD'])}</div>
+    <div class="pref-row"><div><div class="pref-label">Default module</div><div class="pref-sub">Module shown on startup</div></div>${sel('pref-mod',['Recruiting','Performance','Onboarding','Time & Attendance','Compensation'])}</div>`,
+  appearance: () => `<h3>Appearance</h3><p class="prefs-desc">Customize how the interface looks.</p>
+    <div class="pref-row"><div><div class="pref-label">Font size</div></div>${sel('pref-font',['Small','Medium','Large'])}</div>
+    <div class="pref-row"><div><div class="pref-label">Compact mode</div><div class="pref-sub">Reduce spacing between elements</div></div>${toggleOff('pref-compact')}</div>
+    <div class="pref-row"><div><div class="pref-label">Side panel width</div></div>${sel('pref-pw',['Narrow (180px)','Default (220px)','Wide (280px)'])}</div>`,
+  notifications: () => `<h3>Notifications</h3><p class="prefs-desc">Control how you receive updates.</p>
+    <div class="pref-row"><div><div class="pref-label">Email notifications</div><div class="pref-sub">Receive email for important updates</div></div>${toggle('pref-email')}</div>
+    <div class="pref-row"><div><div class="pref-label">Sound</div><div class="pref-sub">Play a sound for new notifications</div></div>${toggleOff('pref-sound')}</div>
+    <div class="pref-row"><div><div class="pref-label">Desktop alerts</div><div class="pref-sub">Show browser notifications</div></div>${toggle('pref-desktop')}</div>`,
+  ai: () => `<h3>AI Behavior</h3><p class="prefs-desc">Configure how the AI assistant responds.</p>
+    <div class="pref-row"><div><div class="pref-label">Auto-suggest</div><div class="pref-sub">Show suggestions as you type</div></div>${toggle('pref-suggest')}</div>
+    <div class="pref-row"><div><div class="pref-label">Confidence indicators</div><div class="pref-sub">Show data source confidence on responses</div></div>${toggle('pref-confidence')}</div>
+    <div class="pref-row"><div><div class="pref-label">Follow-up chips</div><div class="pref-sub">Show suggested follow-up questions</div></div>${toggle('pref-followup')}</div>
+    <div class="pref-row"><div><div class="pref-label">Streaming responses</div><div class="pref-sub">Animate response content as it loads</div></div>${toggle('pref-stream')}</div>`,
+  a11y: () => `<h3>Accessibility</h3><p class="prefs-desc">Adapt the interface to your needs.</p>
+    <div class="pref-row"><div><div class="pref-label">Reduce motion</div><div class="pref-sub">Minimize animations and transitions</div></div>${toggleOff('pref-motion')}</div>
+    <div class="pref-row"><div><div class="pref-label">High contrast</div><div class="pref-sub">Increase color contrast for readability</div></div>${toggleOff('pref-contrast')}</div>
+    <div class="pref-row"><div><div class="pref-label">Screen reader hints</div><div class="pref-sub">Add extra descriptive text for assistive technology</div></div>${toggle('pref-sr')}</div>
+    <div class="pref-row"><div><div class="pref-label">Show shortcuts on load</div><div class="pref-sub">Display keyboard shortcut panel on first visit</div></div>${toggle('pref-shortcuts')}</div>`,
+  privacy: () => `<h3>Data & Privacy</h3><p class="prefs-desc">Manage your data and privacy settings.</p>
+    <div class="pref-row"><div><div class="pref-label">Audit log retention</div><div class="pref-sub">How long to keep action history</div></div>${sel('pref-retention',['30 days','90 days','1 year','Forever'])}</div>
+    <div class="pref-row"><div><div class="pref-label">Export my data</div><div class="pref-sub">Download all your data as JSON</div></div><button class="mini-form-btn secondary" onclick="showNotifMsg('Data export started')">Export</button></div>
+    <div class="pref-row"><div><div class="pref-label">Clear conversation history</div><div class="pref-sub">Remove all AI responses from this session</div></div><button class="mini-form-btn secondary" onclick="showNotifMsg('History cleared')">Clear</button></div>`,
+  integrations: () => `<h3>Integrations</h3><p class="prefs-desc">Connected services and tools.</p>
+    <div class="pref-row"><div><div class="pref-label">Slack</div><div class="pref-sub">Send notifications to Slack channels</div></div><button class="mini-form-btn secondary">Connect</button></div>
+    <div class="pref-row"><div><div class="pref-label">Google Calendar</div><div class="pref-sub">Sync interview schedules</div></div><button class="mini-form-btn secondary" style="opacity:.5" disabled>Connected</button></div>
+    <div class="pref-row"><div><div class="pref-label">Jira</div><div class="pref-sub">Link requisitions to Jira tickets</div></div><button class="mini-form-btn secondary">Connect</button></div>
+    <div class="pref-row"><div><div class="pref-label">GitHub</div><div class="pref-sub">Import candidate profiles from repos</div></div><button class="mini-form-btn secondary">Connect</button></div>`,
+};
+
+function openPreferences() {
+  const mc = document.getElementById('modal-container');
+  const sidebar = PREFS_SECTIONS.map(s =>
+    `<button class="prefs-nav-item ${s.id==='general'?'active':''}" data-section="${s.id}" onclick="switchPrefsSection('${s.id}')" onkeydown="handlePrefsSidebarKey(event,'${s.id}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">${s.icon}</svg>${s.label}</button>`
+  ).join('');
+  mc.innerHTML = `<div class="modal-overlay" onclick="if(event.target===this)closeModal()">
+    <div class="modal-dialog prefs-modal" role="dialog" aria-modal="true" aria-label="Preferences" tabindex="-1">
+      <div class="prefs-header"><h2>Preferences</h2><button class="sc-close" aria-label="Close preferences" onclick="closeModal()">&#10005;</button></div>
+      <div class="prefs-layout">
+        <div class="prefs-sidebar">
+          <input class="toc-search" placeholder="Search settings..." aria-label="Search settings" oninput="filterPrefsNav(this.value)" style="margin-bottom:6px" />
+          ${sidebar}
+        </div>
+        <div class="prefs-content" id="prefs-content">${PREFS_CONTENT.general()}</div>
+      </div>
+    </div>
+  </div>`;
+  mc.querySelector('.prefs-modal').focus();
+  document.addEventListener('keydown', modalEscHandler);
+}
+
+function switchPrefsSection(id) {
+  document.querySelectorAll('.prefs-nav-item').forEach(b => b.classList.toggle('active', b.dataset.section === id));
+  document.getElementById('prefs-content').innerHTML = PREFS_CONTENT[id]();
+}
+
+function handlePrefsSidebarKey(e, id) {
+  const items = Array.from(document.querySelectorAll('.prefs-nav-item'));
+  const idx = items.findIndex(b => b.dataset.section === id);
+  if (e.key === 'ArrowDown') { e.preventDefault(); const next = items[Math.min(idx+1, items.length-1)]; next.focus(); next.click(); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); const prev = items[Math.max(idx-1, 0)]; prev.focus(); prev.click(); }
+}
+
+function filterPrefsNav(query) {
+  const q = query.toLowerCase();
+  document.querySelectorAll('.prefs-nav-item').forEach(b => {
+    b.style.display = !q || b.textContent.toLowerCase().includes(q) ? '' : 'none';
+  });
+}
+
+function setRadio(btn) {
+  btn.parentElement.querySelectorAll('.pref-radio').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function closePanel() {
+  S.panelOpen = false;
+  S.panelTrigger = null;
+  document.getElementById('bottom-panel-zone').innerHTML = '';
+}
+
+function renderStarters() {
+  const container = document.getElementById('starters-container');
+  if (!container) return;
+  const starters = STARTERS[S.module] || STARTERS['recruiting'];
+  container.innerHTML = starters.map(s =>
+    `<button class="starter-chip" onclick="sendStarter('${s.prompt}')">${s.label}</button>`
+  ).join('');
+}
+
+function toggleNotif() {
+  document.getElementById('nbadge').style.display = 'none';
+  showNotif({heading:'All caught up', message:'No new notifications. You\'ll see updates here when candidates move stages, requisitions change status, or actions complete.'});
+}
+
+// Notification system: supports simple string or {heading, message} object
+function showNotifMsg(msg) {
+  if (typeof msg === 'string') showNotif({message: msg});
+  else showNotif(msg);
+}
+
+function showNotif(opts) {
+  const zone = document.getElementById('notif-zone');
+  const card = document.getElementById('notif-card');
+  const hasDetail = opts.heading && opts.message && opts.message.length > 60;
+  const summary = opts.heading || opts.message;
+  const truncated = summary.length > 40 ? summary.slice(0, 40) + '...' : summary;
+  // Store full notification data for expand
+  zone.dataset.heading = opts.heading || '';
+  zone.dataset.message = opts.message || '';
+  if (hasDetail) {
+    zone.className = 'notif-inline has-detail';
+    zone.setAttribute('onclick', 'toggleNotifCard()');
+    zone.innerHTML = `<div class="ndot"></div><span>${truncated}</span><button class="nclose" aria-label="Dismiss notification" onclick="event.stopPropagation();dismissNotif()">&#10005;</button>`;
+  } else {
+    zone.className = 'notif-inline';
+    zone.removeAttribute('onclick');
+    zone.innerHTML = `<div class="ndot"></div><span>${opts.message}</span><button class="nclose" aria-label="Dismiss notification" onclick="dismissNotif()">&#10005;</button>`;
+  }
+  // Close any open card
+  card.classList.remove('open');
+}
+
+function toggleNotifCard() {
+  const card = document.getElementById('notif-card');
+  const zone = document.getElementById('notif-zone');
+  if (card.classList.contains('open')) {
+    card.classList.remove('open');
+    return;
+  }
+  const heading = zone.dataset.heading || '';
+  const message = zone.dataset.message || '';
+  card.innerHTML = `<div class="notif-card-header">
+    <div class="notif-card-title">${heading}</div>
+    <button class="pclose" aria-label="Close notification" onclick="document.getElementById('notif-card').classList.remove('open')">&#10005;</button>
+  </div>
+  <div class="notif-card-body">${message}</div>`;
+  card.classList.add('open');
+}
+
+function dismissNotif() {
+  document.getElementById('notif-zone').innerHTML = '';
+  document.getElementById('notif-zone').className = 'notif-inline';
+  document.getElementById('notif-card').classList.remove('open');
+}
+
+function historyUp() {
+  if (!S.history.length) return;
+  S.histIdx = Math.min(S.histIdx+1, S.history.length-1);
+  document.getElementById('prompt-input').value = S.history[S.histIdx];
+  updateHistControls();
+  showHistDropdown();
+}
+function historyDown() {
+  S.histIdx = Math.max(S.histIdx-1, -1);
+  document.getElementById('prompt-input').value = S.histIdx===-1 ? '' : S.history[S.histIdx];
+  updateHistControls();
+  if (S.histIdx === -1) closeHistDropdown();
+  else showHistDropdown();
+}
+function updateHistControls() {
+  const counter = document.getElementById('hist-counter');
+  counter.textContent = S.responses.length ? S.responses.length : '';
+}
+
+// Sensitive action: Archive confirmation (Appendix F, Pattern 56)
+function confirmArchive() {
+  S.auditLog.push({action:'Archive requisition',target:'Senior Engineer — Engineering',trigger:'User prompt: archive requisition',time:new Date().toLocaleTimeString(),confirmed:true});
+  showNotifMsg('Senior Engineer requisition archived');
+}
+
+// Audit log panel (Appendix F, Pattern 57)
+function toggleAuditLog() {
+  const rows = S.auditLog.length ? S.auditLog.map(e =>
+    `<tr><td>${e.action}</td><td>${e.target}</td><td>${e.confirmed?'Confirmed':'Auto'}</td><td>${e.time}</td></tr>`
+  ).join('') : '<tr><td colspan="4" style="text-align:center;color:var(--color-text-tertiary)">No actions recorded yet</td></tr>';
+  const empty = document.getElementById('empty-state');
+  if (empty) empty.remove();
+  const id = 'r' + Date.now();
+  S.responses.push({id, title:'AI Action Audit Log', prompt:'audit log'});
+  const sec = document.createElement('section');
+  sec.className = 'response-section';
+  sec.id = id;
+  sec.setAttribute('tabindex', '-1');
+  sec.setAttribute('aria-label', 'AI Action Audit Log');
+  sec.innerHTML = `<h1>AI Action Audit Log</h1>
+    <table class="audit-table" role="table" aria-label="Audit log of AI actions">
+      <thead><tr><th>Action</th><th>Target</th><th>Status</th><th>Time</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>`;
+  const out = document.getElementById('ai-output');
+  out.insertBefore(sec, out.firstChild);
+  sec.focus();
+  refreshTOC();
+}
+
+// IntersectionObserver for TOC scroll tracking (Section 5.5)
+let tocObserver = null;
+function setupScrollTracking() {
+  if (tocObserver) tocObserver.disconnect();
+  const output = document.getElementById('ai-output');
+  tocObserver = new IntersectionObserver(entries => {
+    let mostVisible = null;
+    let maxRatio = 0;
+    entries.forEach(e => {
+      if (e.isIntersecting && e.intersectionRatio > maxRatio) {
+        maxRatio = e.intersectionRatio;
+        mostVisible = e.target;
+      }
+    });
+    if (mostVisible) {
+      document.querySelectorAll('.toc-item').forEach(b => {
+        const isMatch = b.dataset.id === mostVisible.id;
+        b.classList.toggle('active', isMatch);
+      });
+    }
+  }, { root: output, threshold: [0.1, 0.5, 1.0] });
+  output.querySelectorAll('.response-section').forEach(sec => tocObserver.observe(sec));
+}
+
+
+
+// Modal dialog (Appendix D, Pattern 1)
+function openReqModal() {
+  const mc = document.getElementById('modal-container');
+  mc.innerHTML = `<div class="modal-overlay" onclick="if(event.target===this)closeModal()">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-label="Create new requisition" tabindex="-1">
+      <h2>Create New Requisition</h2>
+      <div class="modal-field"><label for="req-title">Job title</label><input id="req-title" type="text" value=""></div>
+      <div class="modal-field"><label for="req-dept">Department</label><select id="req-dept"><option>Engineering</option><option>Product</option><option>Design</option><option>Analytics</option></select></div>
+      <div class="modal-field"><label for="req-desc">Description</label><textarea id="req-desc" placeholder="Role requirements..."></textarea></div>
+      <div class="modal-actions">
+        <button class="mini-form-btn secondary" onclick="closeModal()">Cancel</button>
+        <button class="mini-form-btn primary" onclick="submitReqModal()">Create Requisition</button>
+      </div>
+    </div>
+  </div>`;
+  mc.querySelector('.modal-dialog').focus();
+  document.addEventListener('keydown', modalEscHandler);
+}
+
+function closeModal() {
+  document.getElementById('modal-container').innerHTML = '';
+  document.removeEventListener('keydown', modalEscHandler);
+  document.getElementById('prompt-input').focus();
+}
+
+function modalEscHandler(e) { if (e.key === 'Escape') closeModal(); }
+
+function submitReqModal() {
+  const title = document.getElementById('req-title').value || 'Untitled';
+  const dept = document.getElementById('req-dept').value;
+  S.auditLog.push({action:'Create requisition',target:`${title} — ${dept}`,trigger:'User prompt',time:new Date().toLocaleTimeString(),confirmed:true});
+  closeModal();
+  showNotifMsg(`Requisition "${title}" created`);
+}
+
+// Multi-step wizard (Appendix D, Pattern 2)
+let wizardState = {step:1,data:{}};
+function openOnboardWizard() {
+  wizardState = {step:1,data:{}};
+  renderWizard();
+}
+
+function renderWizard() {
+  const mc = document.getElementById('modal-container');
+  const s = wizardState.step;
+  const steps = [1,2,3].map(n => `<div class="wizard-step ${n===s?'active':n<s?'done':''}" ${n===s?'aria-current="step"':''}>${n<s?'&#10003;':n}</div>`).join('');
+  let content = '';
+  if (s === 1) content = `<div class="modal-field"><label for="wiz-name">Employee name</label><input id="wiz-name" type="text"></div><div class="modal-field"><label for="wiz-email">Email</label><input id="wiz-email" type="text"></div>`;
+  else if (s === 2) content = `<div class="modal-field"><label for="wiz-role">Role</label><select id="wiz-role"><option>Senior Engineer</option><option>Product Designer</option><option>Data Analyst</option></select></div><div class="modal-field"><label for="wiz-start">Start date</label><input id="wiz-start" type="date" value="2026-04-15"></div>`;
+  else content = `<p class="response-text" style="margin:8px 0">Review and confirm: New employee onboarding will be initiated. IT provisioning, benefits enrollment, and team introductions will be scheduled automatically.</p>`;
+  mc.innerHTML = `<div class="modal-overlay" onclick="if(event.target===this)minimizeWizard()">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-label="Onboarding wizard step ${s} of 3" tabindex="-1">
+      <h2>Onboard New Employee</h2>
+      <div class="wizard-steps">${steps}</div>
+      ${content}
+      <div class="modal-actions">
+        ${s > 1 ? '<button class="mini-form-btn secondary" onclick="wizardBack()">Back</button>' : ''}
+        <button class="mini-form-btn secondary" onclick="minimizeWizard()">Minimize</button>
+        ${s < 3 ? '<button class="mini-form-btn primary" onclick="wizardNext()">Next</button>' : '<button class="mini-form-btn primary" onclick="wizardComplete()">Complete Onboarding</button>'}
+      </div>
+    </div>
+  </div>`;
+  mc.querySelector('.modal-dialog').focus();
+  document.addEventListener('keydown', modalEscHandler);
+}
+
+function wizardNext() { wizardState.step = Math.min(3, wizardState.step + 1); renderWizard(); }
+function wizardBack() { wizardState.step = Math.max(1, wizardState.step - 1); renderWizard(); }
+
+function minimizeWizard() {
+  document.getElementById('modal-container').innerHTML = '';
+  document.removeEventListener('keydown', modalEscHandler);
+  const zone = document.getElementById('notif-zone');
+  zone.innerHTML = `<button class="wizard-minimized" onclick="renderWizard()" aria-live="polite">Onboarding: Step ${wizardState.step}/3 — click to resume</button>`;
+  document.getElementById('prompt-input').focus();
+}
+
+function wizardComplete() {
+  S.auditLog.push({action:'Onboard employee',target:'New employee',trigger:'User prompt',time:new Date().toLocaleTimeString(),confirmed:true});
+  closeModal();
+  showNotifMsg('Employee onboarding initiated');
+}
+
+// Tabbed response (Appendix D, Pattern 9)
+function switchTab(tabId, num) {
+  for (let i = 1; i <= 3; i++) {
+    const tab = document.getElementById(`${tabId}-t${i}`);
+    const panel = document.getElementById(`${tabId}-p${i}`);
+    if (tab) { tab.setAttribute('aria-selected', String(i === num)); }
+    if (panel) { panel.hidden = i !== num; }
+  }
+}
+
+// Jump to latest (Appendix E, Pattern 10)
+function jumpToLatest() {
+  const out = document.getElementById('ai-output');
+  out.scrollTop = out.scrollHeight;
+  const latest = out.querySelector('.response-section');
+  if (latest) latest.focus();
+  document.getElementById('jump-latest').style.display = 'none';
+}
+
+// Inline edit (Appendix E, Pattern 13)
+function inlineEdit(el, field, recordName) {
+  const current = el.textContent;
+  const input = document.createElement('input');
+  input.className = 'inline-edit-field';
+  input.value = current;
+  input.setAttribute('aria-label', `Edit ${field} for ${recordName}`);
+  el.textContent = '';
+  el.appendChild(input);
+  input.focus();
+  input.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') { finishEdit(el, input, field, recordName); }
+    if (e.key === 'Escape') { el.textContent = current; }
+  });
+  input.addEventListener('blur', function() { finishEdit(el, input, field, recordName); });
+}
+
+function finishEdit(el, input, field, recordName) {
+  const val = input.value;
+  el.textContent = val;
+  S.auditLog.push({action:`Edit ${field}`,target:`${recordName}: ${val}`,trigger:'Inline edit',time:new Date().toLocaleTimeString(),confirmed:true});
+  showNotifMsg(`${field} updated to "${val}"`);
+}
+
+// OS-aware modifier key
+const isMac = navigator.platform?.includes('Mac') || navigator.userAgentData?.platform === 'macOS';
+const MOD = {key: isMac ? 'ctrlKey' : 'altKey', label: isMac ? 'ctrl' : 'alt'};
+
+function kbdCombo(mod, key) {
+  return `<span class="sc-keys"><kbd>${mod}</kbd><span class="sc-plus">+</span><kbd>${key}</kbd></span>`;
+}
+
+// Amazon-style shortcut panel (Section 7.2, 7.8)
+function renderShortcutPanel() {
+  const m = MODULES[S.module];
+  const ml = MOD.label;
+  const panel = document.getElementById('shortcut-panel');
+  panel.innerHTML = `
+    <div class="sc-header">
+      <div class="sc-title">Keyboard shortcuts</div>
+      <button class="sc-close" aria-label="Close shortcuts" onclick="closeShortcutPanel()">&#10005;</button>
+    </div>
+    <div class="sc-section">Skip to</div>
+    <div class="sc-row"><button class="sc-link" onclick="scAction('prompt')">Prompt input</button>${kbdCombo(ml,'P')}</div>
+    <div class="sc-row"><button class="sc-link" onclick="scAction('panel1')">${m.panels[0].label} panel</button>${kbdCombo(ml,'1')}</div>
+    <div class="sc-row"><button class="sc-link" onclick="scAction('panel2')">${m.panels[1].label} panel</button>${kbdCombo(ml,'2')}</div>
+    <div class="sc-row"><button class="sc-link" onclick="scAction('control')">Control center</button>${kbdCombo(ml,'C')}</div>
+    <div class="sc-row"><button class="sc-link" onclick="scAction('orient')">Workspace state / Help</button><span class="sc-keys"><kbd>?</kbd></span></div>
+    <div class="sc-divider"></div>
+    <div class="sc-section">Actions</div>
+    <div class="sc-row"><span class="sc-label">Submit prompt</span><span class="sc-keys"><kbd>Enter</kbd></span></div>
+    <div class="sc-row"><span class="sc-label">Prompt history</span><span class="sc-keys"><kbd>↑</kbd> <kbd>↓</kbd></span></div>
+    <div class="sc-row"><span class="sc-label">Slash commands (from anywhere)</span><span class="sc-keys"><kbd>/</kbd></span></div>
+    <div class="sc-row"><span class="sc-label">Switch module</span>${kbdCombo(ml,'M')}</div>
+    <div class="sc-row"><span class="sc-label">Toggle dark mode</span>${kbdCombo(ml,'D')}</div>
+    <div class="sc-row"><span class="sc-label">Show/Hide shortcuts</span>${kbdCombo(ml,'K')}</div>
+    <div class="sc-info"><span class="sc-info-icon">i</span>To move between items, use Tab or arrow keys.</div>
+  `;
+}
+
+let scIdx = -1;
+function toggleShortcutPanel() {
+  const panel = document.getElementById('shortcut-panel');
+  if (panel.classList.contains('open')) { closeShortcutPanel(); }
+  else {
+    renderShortcutPanel();
+    panel.classList.add('open');
+    panel.addEventListener('keydown', handleScKeys);
+    scIdx = 0;
+    focusScRow(0);
+  }
+}
+
+function closeShortcutPanel() {
+  const panel = document.getElementById('shortcut-panel');
+  panel.classList.remove('open');
+  panel.removeEventListener('keydown', handleScKeys);
+  scIdx = -1;
+}
+
+function handleScKeys(e) {
+  const rows = document.querySelectorAll('#shortcut-panel .sc-row');
+  if (!rows.length) return;
+  if (e.key === 'ArrowDown' || (e.key === 'Tab' && !e.shiftKey)) {
+    e.preventDefault();
+    scIdx = Math.min(scIdx + 1, rows.length - 1);
+    focusScRow(scIdx);
+  } else if (e.key === 'ArrowUp' || (e.key === 'Tab' && e.shiftKey)) {
+    e.preventDefault();
+    scIdx = Math.max(scIdx - 1, 0);
+    focusScRow(scIdx);
+  } else if (e.key === 'Enter') {
+    e.preventDefault();
+    const link = rows[scIdx]?.querySelector('.sc-link');
+    if (link) link.click();
+  } else if (e.key === 'Escape') {
+    e.preventDefault();
+    closeShortcutPanel();
+  }
+}
+
+function focusScRow(i) {
+  const rows = document.querySelectorAll('#shortcut-panel .sc-row');
+  rows.forEach((r, j) => r.classList.toggle('active', j === i));
+  rows[i]?.scrollIntoView({block:'nearest'});
+  // Focus the link if it has one, otherwise the row itself
+  const link = rows[i]?.querySelector('.sc-link');
+  if (link) link.focus();
+  else { rows[i]?.setAttribute('tabindex', '-1'); rows[i]?.focus(); }
+}
+
+function scAction(target) {
+  closeShortcutPanel();
+  if (target === 'prompt') document.getElementById('prompt-input').focus();
+  else if (target === 'panel1') skipToPanel(1);
+  else if (target === 'panel2') skipToPanel(2);
+  else if (target === 'control') { const b = document.getElementById('nav-mod-1'); if (b) b.focus(); }
+  else if (target === 'orient') announceOrientation();
+}
+
+function skipToPanel(num) {
+  closeLeftPanels();
+  S['panel' + num + 'Open'] = true;
+  applyPanelPreset(num);
+  syncCanvas();
+  setTimeout(() => {
+    const search = document.getElementById('panel-' + num + '-search');
+    if (search) search.focus();
+  }, 300);
+}
+
+// Spatial orientation tool (Section 7.8)
+function announceOrientation() {
+  const responses = document.querySelectorAll('.response-section').length;
+  const pinned = S.pinned.length;
+  const m = MODULES[S.module];
+  const leftPanel = S.panel1Open ? `Left panel: ${m.panels[0].label} open` : S.panel2Open ? `Left panel: ${m.panels[1].label} open` : 'Left panel: closed';
+  const leftState = `${leftPanel}. History: ${responses} responses${pinned ? ', ' + pinned + ' pinned' : ''}`;
+  const rightState = S.filtersOpen ? 'Right panel: filters active' : 'Right panel: closed';
+  const notifState = document.getElementById('notif-zone').innerHTML ? '1 notification' : 'no notifications';
+  const summary = `AI output: ${responses} response${responses!==1?'s':''}. ${leftState}. ${rightState}. Bottom bar: ${notifState}. Press ? for this summary.`;
+  const el = document.getElementById('orientation-announce');
+  el.textContent = '';
+  setTimeout(() => { el.textContent = summary; }, 50);
+}
+
+// Prompt history dropdown (Appendix B — full combobox pattern)
+function showHistDropdown() {
+  if (!S.history.length) return;
+  const dd = document.getElementById('hist-dropdown');
+  dd.innerHTML = S.history.map((h,i) =>
+    `<button class="hist-option" role="option" id="hist-opt-${i}" aria-selected="${i===S.histIdx}" onclick="pickHistory(${i})">${h}</button>`
+  ).join('');
+  dd.classList.add('open');
+  document.getElementById('prompt-input').setAttribute('aria-expanded', 'true');
+}
+
+function closeHistDropdown() {
+  const dd = document.getElementById('hist-dropdown');
+  dd.classList.remove('open');
+  dd.innerHTML = '';
+}
+
+function pickHistory(i) {
+  S.histIdx = i;
+  document.getElementById('prompt-input').value = S.history[i];
+  closeHistDropdown();
+  updateHistControls();
+}
+
+// Streaming simulation (Section 7.5)
+function addResponseStreaming(text) {
+  const empty = document.getElementById('empty-state');
+  if (empty) empty.remove();
+  document.querySelectorAll('.followup-chips').forEach(el => el.remove());
+  const resp = getResponse(text);
+  const id = 'r' + Date.now();
+  const prompt = text.toLowerCase();
+  S.responses.push({id, title: resp.title, prompt: text});
+  const sec = document.createElement('section');
+  sec.className = 'response-section';
+  sec.id = id;
+  sec.setAttribute('tabindex', '-1');
+  sec.setAttribute('aria-label', resp.title);
+  // Confidence + source
+  const conf = resp.confidence || 'verified';
+  const confLabels = {verified:'Based on verified data', reasoning:'Based on reasoning', caution:'Verify before acting'};
+  const confBadge = `<span class="confidence-badge ${conf}" aria-label="${confLabels[conf]}">${conf==='verified'?'&#10003;':conf==='reasoning'?'&#9679;':'&#9888;'} ${confLabels[conf]}</span>`;
+  const sources = resp.sources || [];
+  const sourceHTML = sources.length ? `<details class="source-panel"><summary>Sources (${sources.length})</summary><ul class="source-list">${sources.map((s,i) => `<li class="source-item"><span class="src-num">${i+1}.</span> <span>${s.tool} — ${s.record} — ${s.time}</span></li>`).join('')}</ul></details>` : '';
+  const actionsHTML = `<div class="response-actions">
+    <button class="resp-action" onclick="copyResponse('${id}')" aria-label="Copy ${resp.title}">&#128203; Copy</button>
+    <button class="resp-action" onclick="bookmarkResponse(this)" aria-label="Bookmark ${resp.title}" aria-pressed="false">&#9734; Bookmark</button>
+    <button class="resp-action" onclick="regenerateResponse('${id}','${text.replace(/'/g,"\\'")}')" aria-label="Regenerate ${resp.title}">&#8635; Regenerate</button>
+  </div>`;
+  const followupKey = Object.keys(FOLLOWUPS).find(k => prompt.includes(k));
+  const chips = followupKey ? FOLLOWUPS[followupKey] : [];
+  const followupHTML = chips.length ? `<nav aria-label="Follow-up suggestions" class="followup-chips">${chips.map(c =>
+    `<button class="followup-chip" onclick="sendStarter('${c}')">${c}</button>`
+  ).join('')}</nav>` : '';
+  sec.innerHTML = `<h1>${resp.title} ${confBadge}</h1>`;
+  const out = document.getElementById('ai-output');
+  out.insertBefore(sec, out.firstChild);
+  // Stream content in chunks
+  const tempDiv = document.createElement('div');
+  tempDiv.innerHTML = resp.html;
+  const children = Array.from(tempDiv.children);
+  let i = 0;
+  function streamNext() {
+    if (i < children.length) {
+      children[i].classList.add('streaming-chunk');
+      sec.appendChild(children[i]);
+      i++;
+      setTimeout(streamNext, 150);
+    } else {
+      sec.insertAdjacentHTML('beforeend', sourceHTML + actionsHTML + followupHTML);
+      refreshTOC();
+      syncCanvas();
+      if (prompt.includes('requisition') || prompt.includes('candidate')) {
+        if (!S.filtersOpen) { S.filtersOpen = true; syncCanvas(); }
+      }
+    }
+  }
+  streamNext();
+}
+
+// Global Escape key handler
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    if (S.panelOpen) closePanel();
+    dismissNotif();
+    closeHistDropdown();
+    closeModuleSwitcher();
+    closeMoreMenu();
+    closeUserMenu();
+    closeShortcutPanel();
+  }
+  // / key focuses prompt and triggers slash commands (when not typing in an input)
+  if (e.key === '/' && !['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)) {
+    e.preventDefault();
+    closeShortcutPanel();
+    const input = document.getElementById('prompt-input');
+    input.value = '/';
+    input.focus();
+    handlePromptInput();
+    return;
+  }
+  // ? key opens shortcut panel (when not typing in an input)
+  if ((e.key === '?' || (e.key === '/' && e.shiftKey)) && !['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)) {
+    e.preventDefault();
+    toggleShortcutPanel();
+    announceOrientation();
+    return;
+  }
+  // First Tab reveals shortcut panel (only if no interactive element is focused yet)
+  if (e.key === 'Tab' && S.firstTab) {
+    S.firstTab = false;
+    if (document.activeElement === document.body || !document.activeElement) {
+      e.preventDefault();
+      toggleShortcutPanel();
+      return;
+    }
+  }
+  // OS-aware modifier shortcuts (MOD + key)
+  if (e[MOD.key] && !e.metaKey && !e.shiftKey) {
+    const k = e.key.toLowerCase();
+    if (k === 'p') { e.preventDefault(); closeShortcutPanel(); document.getElementById('prompt-input').focus(); }
+    else if (k === '1') { e.preventDefault(); closeShortcutPanel(); skipToPanel(1); }
+    else if (k === '2') { e.preventDefault(); closeShortcutPanel(); skipToPanel(2); }
+    else if (k === 'c') { e.preventDefault(); closeShortcutPanel(); const b = document.getElementById('nav-mod-1'); if (b) b.focus(); }
+    else if (k === 'm') { e.preventDefault(); closeShortcutPanel(); toggleModuleSwitcher(); }
+    else if (k === 'd') { e.preventDefault(); closeShortcutPanel(); toggleTheme(); }
+    else if (k === 'k') { e.preventDefault(); toggleShortcutPanel(); }
+  }
+});
+
+// Initialize on load (Section 2.2, 7.2)
+window.addEventListener('load', function() {
+  renderModuleNav();
+  renderPanels();
+  renderShortcutPanel();
+  renderStarters();
+  updateHistControls();
+  // Jump-to-latest visibility on scroll (Appendix E, Pattern 10)
+  document.getElementById('ai-output').addEventListener('scroll', function() {
+    const el = this;
+    // column-reverse: scrollTop 0 = bottom (latest), negative = scrolled up
+    const btn = document.getElementById('jump-latest');
+    btn.style.display = el.scrollTop < -100 ? 'block' : 'none';
+  });
+});
+</script>
+</body>
+</html>

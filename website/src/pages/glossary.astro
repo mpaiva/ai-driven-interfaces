@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Sidebar from '../components/Sidebar.astro';
+import { getCollection, render } from 'astro:content';
+
+const refs = await getCollection('references');
+const glossary = refs.find((r) => r.data.slug === 'glossary');
+if (!glossary) throw new Error('Glossary reference not found');
+const { Content } = await render(glossary);
+---
+
+<BaseLayout title="Key Concepts Glossary" description="Definitions of core concepts used throughout the AI Interface dissertation.">
+  <div class="flex min-h-screen">
+    <Sidebar currentSlug="/glossary" />
+    <main id="main-content" class="flex-1 min-w-0">
+      <div class="max-w-4xl mx-auto px-6 py-12 lg:px-8">
+        <header class="mb-10">
+          <p class="text-sm font-medium text-(--color-accent) mb-2">Reference</p>
+          <h1 class="text-3xl md:text-4xl font-bold tracking-tight text-(--color-primary)">Key Concepts Glossary</h1>
+          <p class="mt-3 text-lg text-(--color-text-muted)">Definitions of core concepts used throughout the dissertation.</p>
+        </header>
+        <article class="prose prose-lg max-w-none prose-headings:text-(--color-primary) prose-a:text-(--color-accent) prose-strong:text-(--color-primary)">
+          <Content />
+        </article>
+      </div>
+    </main>
+  </div>
+</BaseLayout>

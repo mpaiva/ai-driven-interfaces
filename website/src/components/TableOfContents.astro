@@ -1,0 +1,30 @@
+---
+interface Props {
+  headings: { depth: number; slug: string; text: string }[];
+}
+
+const { headings } = Astro.props;
+// Show h2 and h3 headings
+const toc = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
+---
+
+{toc.length > 0 && (
+  <nav aria-label="On this page" class="text-sm">
+    <p class="font-semibold text-(--color-primary) mb-3">On this page</p>
+    <ol class="space-y-1 border-l-2 border-(--color-border)">
+      {toc.map((heading) => (
+        <li>
+          <a
+            href={`#${heading.slug}`}
+            class:list={[
+              'block py-0.5 text-(--color-text-muted) hover:text-(--color-accent) transition-colors border-l-2 -ml-[2px] border-transparent hover:border-(--color-accent)',
+              heading.depth === 2 ? 'pl-3 font-medium' : 'pl-6',
+            ]}
+          >
+            {heading.text}
+          </a>
+        </li>
+      ))}
+    </ol>
+  </nav>
+)}
