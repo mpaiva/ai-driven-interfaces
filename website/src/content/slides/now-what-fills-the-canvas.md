@@ -1,6 +1,6 @@
 ---
 title: "Now: What Fills the Canvas?"
-order: 9
+order: 12
 slug: "now-what-fills-the-canvas"
 type: "slide"
 ---

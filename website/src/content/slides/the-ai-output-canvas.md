@@ -1,6 +1,6 @@
 ---
 title: "A Three-Column Living Canvas"
-order: 8
+order: 10
 slug: "the-ai-output-canvas"
 type: "slide"
 ---

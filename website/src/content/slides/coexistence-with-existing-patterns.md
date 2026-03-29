@@ -1,6 +1,6 @@
 ---
 title: "It Hosts Existing Patterns"
-order: 15
+order: 19
 slug: "coexistence-with-existing-patterns"
 type: "slide"
 ---

@@ -1,6 +1,6 @@
 ---
 title: "Supply-Side vs. Demand-Side"
-order: 2
+order: 3
 slug: "supply-side-vs-demand-side"
 type: "slide"
 ---
