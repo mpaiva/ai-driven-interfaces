@@ -1,6 +1,6 @@
 ---
 title: "Pattern: Drag to Prompt"
-order: 38
+order: 41
 slug: "pattern-drag-to-prompt"
 type: "slide"
 ---

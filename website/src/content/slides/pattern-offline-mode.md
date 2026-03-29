@@ -1,6 +1,6 @@
 ---
 title: "Pattern: Offline Mode"
-order: 40
+order: 43
 slug: "pattern-offline-mode"
 type: "slide"
 ---

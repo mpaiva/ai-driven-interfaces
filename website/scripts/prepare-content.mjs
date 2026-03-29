@@ -83,10 +83,13 @@ const slides = [
   { file: '12e-pattern-13.md', slug: 'pattern-source-attribution', title: 'Pattern: Source Attribution', order: 34 },
   { file: '12e-pattern-14.md', slug: 'pattern-sensitive-action', title: 'Pattern: Sensitive Action Confirmation', order: 35 },
   { file: '12e-pattern-16.md', slug: 'pattern-voice-input', title: 'Pattern: Voice Input', order: 36 },
-  { file: '12e-pattern-17.md', slug: 'pattern-live-voice', title: 'Pattern: Live Voice Conversation', order: 37 },
-  { file: '12e-pattern-18.md', slug: 'pattern-drag-to-prompt', title: 'Pattern: Drag to Prompt', order: 38 },
-  { file: '12e-pattern-19.md', slug: 'pattern-bottom-sheet', title: 'Pattern: Bottom Sheet Snap Points', order: 39 },
-  { file: '12e-pattern-20.md', slug: 'pattern-offline-mode', title: 'Pattern: Offline Mode', order: 40 },
+  { file: '12e-pattern-17.md', slug: 'pattern-live-voice', title: 'Live Voice + Vision', order: 37 },
+  { file: '12e-pattern-17b.md', slug: 'pattern-voice-pipeline', title: 'Where are we stuck?', order: 38 },
+  { file: '12e-pattern-17c.md', slug: 'pattern-voice-resume', title: 'How does this person match?', order: 39 },
+  { file: '12e-pattern-17d.md', slug: 'pattern-voice-compare', title: 'Compare these two', order: 40 },
+  { file: '12e-pattern-18.md', slug: 'pattern-drag-to-prompt', title: 'Pattern: Drag to Prompt', order: 41 },
+  { file: '12e-pattern-19.md', slug: 'pattern-bottom-sheet', title: 'Pattern: Bottom Sheet Snap Points', order: 42 },
+  { file: '12e-pattern-20.md', slug: 'pattern-offline-mode', title: 'Pattern: Offline Mode', order: 43 },
 ];
 
 /**

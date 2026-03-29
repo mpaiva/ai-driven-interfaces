@@ -1,6 +1,6 @@
 ---
 title: "Pattern: Bottom Sheet Snap Points"
-order: 39
+order: 42
 slug: "pattern-bottom-sheet"
 type: "slide"
 ---

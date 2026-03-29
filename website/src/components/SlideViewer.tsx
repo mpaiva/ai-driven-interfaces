@@ -1752,6 +1752,107 @@ function SlideIllustration({ order }: { order: number }) {
       </svg>
     ),
     38: () => (
+      // Voice scenario: Pipeline review
+      <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
+        {/* Pipeline board on screen */}
+        <rect x="40" y="20" width="400" height="200" rx="8" fill={F.bg} stroke={F.accent} stroke-width="1" opacity="0.5" />
+        {/* Kanban columns */}
+        {['Applied', 'Phone Screen', 'Interview', 'Offer'].map((col, i) => (
+          <g key={i}>
+            <rect x={52 + i * 98} y="30" width="86" height="180" rx="4" fill="none" stroke={F.border} stroke-width="0.6" />
+            <text x={95 + i * 98} y="46" text-anchor="middle" fill={F.muted} font-size="6" font-family="var(--font-sans)" font-weight="600">{col}</text>
+            {/* Cards in column */}
+            {Array.from({length: i === 1 ? 5 : 2}, (_, j) => (
+              <rect key={j} x={58 + i * 98} y={54 + j * 20} width="74" height="14" rx="2" fill={i === 1 ? F.accent : F.border} opacity={i === 1 ? 0.12 : 0.15} />
+            ))}
+          </g>
+        ))}
+        {/* Highlight on Phone Screen column */}
+        <rect x="150" y="30" width="86" height="180" rx="4" fill={F.accent} opacity="0.06" stroke={F.accent} stroke-width="1.5" />
+
+        {/* Voice bubble */}
+        <rect x="100" y="240" width="280" height="50" rx="25" fill={F.accent} opacity="0.08" stroke={F.accent} stroke-width="1" />
+        <text x="240" y="260" text-anchor="middle" fill={F.accent} font-size="10" font-family="var(--font-sans)" font-weight="600">"Where are we stuck?"</text>
+        <text x="240" y="278" text-anchor="middle" fill={F.muted} font-size="7" font-family="var(--font-sans)">AI: Phone screen — 23 waiting, 8 completed this month</text>
+
+        {/* Mic active indicator */}
+        <circle cx="80" cy="265" r="10" fill={F.accent} />
+        <rect x="78.5" y="261" width="3" height="5" rx="1.5" fill="white" />
+        <path d="M76 267 Q76 271 80 271 Q84 271 84 267" fill="none" stroke="white" stroke-width="1" />
+      </svg>
+    ),
+    39: () => (
+      // Voice scenario: Resume screening
+      <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
+        {/* Resume on screen */}
+        <rect x="100" y="20" width="280" height="200" rx="8" fill={F.bg} stroke={F.border} stroke-width="1" />
+        <rect x="120" y="36" width="100" height="10" rx="2" fill={F.border} opacity="0.35" />
+        <rect x="120" y="54" width="60" height="6" rx="2" fill={F.border} opacity="0.2" />
+        <rect x="120" y="66" width="240" height="6" rx="2" fill={F.border} opacity="0.15" />
+        <rect x="120" y="78" width="240" height="6" rx="2" fill={F.border} opacity="0.15" />
+        <rect x="120" y="90" width="200" height="6" rx="2" fill={F.border} opacity="0.12" />
+        <text x="120" y="118" fill={F.muted} font-size="7" font-family="var(--font-sans)" font-weight="600">Skills</text>
+        {['React', 'Node', 'Python', 'AWS'].map((s, i) => (
+          <rect key={i} x={120 + i * 46} y="124" width={40} height="12" rx="6" fill={F.border} opacity="0.15" />
+        ))}
+        <text x="120" y="154" fill={F.muted} font-size="7" font-family="var(--font-sans)" font-weight="600">Experience</text>
+        <rect x="120" y="162" width="240" height="6" rx="2" fill={F.border} opacity="0.12" />
+        <rect x="120" y="174" width="200" height="6" rx="2" fill={F.border} opacity="0.1" />
+
+        {/* Voice bubble */}
+        <rect x="80" y="240" width="320" height="50" rx="25" fill={F.accent} opacity="0.08" stroke={F.accent} stroke-width="1" />
+        <text x="240" y="260" text-anchor="middle" fill={F.accent} font-size="10" font-family="var(--font-sans)" font-weight="600">"How does this person match?"</text>
+        <text x="240" y="278" text-anchor="middle" fill={F.muted} font-size="7" font-family="var(--font-sans)">AI: 82% match. Strong backend, gap in frontend testing.</text>
+
+        {/* Mic active */}
+        <circle cx="60" cy="265" r="10" fill={F.accent} />
+        <rect x="58.5" y="261" width="3" height="5" rx="1.5" fill="white" />
+        <path d="M56 267 Q56 271 60 271 Q64 271 64 267" fill="none" stroke="white" stroke-width="1" />
+      </svg>
+    ),
+    40: () => (
+      // Voice scenario: Compare candidates
+      <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
+        {/* Two pinned candidate cards on canvas */}
+        <rect x="40" y="30" width="186" height="80" rx="6" fill={F.bg} stroke={F.accent} stroke-width="1.2" />
+        <circle cx="68" cy="58" r="12" fill={F.bg} stroke={F.border} stroke-width="1" />
+        <text x="68" y="62" text-anchor="middle" fill={F.accent} font-size="8" font-family="var(--font-sans)" font-weight="600">MP</text>
+        <text x="88" y="54" fill={F.text} font-size="8" font-family="var(--font-sans)" font-weight="600">Maria Pereira</text>
+        <text x="88" y="66" fill={F.muted} font-size="6.5" font-family="var(--font-sans)">Sr. Engineer · 94% match</text>
+        {['React', 'Go', 'AI'].map((s, i) => (
+          <rect key={i} x={52 + i * 38} y="80" width={32} height="12" rx="6" fill={F.accent} opacity="0.1" />
+        ))}
+        <text x="52" y="100" fill={F.accent} font-size="5" font-family="var(--font-sans)">Pinned</text>
+
+        <rect x="254" y="30" width="186" height="80" rx="6" fill={F.bg} stroke={F.accent} stroke-width="1.2" />
+        <circle cx="282" cy="58" r="12" fill={F.bg} stroke={F.border} stroke-width="1" />
+        <text x="282" y="62" text-anchor="middle" fill={F.accent} font-size="8" font-family="var(--font-sans)" font-weight="600">JC</text>
+        <text x="302" y="54" fill={F.text} font-size="8" font-family="var(--font-sans)" font-weight="600">James Chen</text>
+        <text x="302" y="66" fill={F.muted} font-size="6.5" font-family="var(--font-sans)">Sr. Engineer · 88% match</text>
+        {['Python', 'K8s', 'Go'].map((s, i) => (
+          <rect key={i} x={266 + i * 38} y="80" width={32} height="12" rx="6" fill={F.accent} opacity="0.1" />
+        ))}
+        <text x="266" y="100" fill={F.accent} font-size="5" font-family="var(--font-sans)">Pinned</text>
+
+        {/* AI-generated comparison below */}
+        <rect x="100" y="130" width="280" height="80" rx="6" fill={F.bg} stroke={F.accent} stroke-width="1" opacity="0.6" />
+        <text x="240" y="150" text-anchor="middle" fill={F.accent} font-size="8" font-family="var(--font-sans)" font-weight="600">Side-by-side comparison</text>
+        <text x="160" y="170" text-anchor="middle" fill={F.muted} font-size="6" font-family="var(--font-sans)">Frontend: Maria ★★★</text>
+        <text x="320" y="170" text-anchor="middle" fill={F.muted} font-size="6" font-family="var(--font-sans)">Backend: James ★★★</text>
+        <text x="240" y="190" text-anchor="middle" fill={F.muted} font-size="6" font-family="var(--font-sans)">Maria leads on React. James leads on infrastructure.</text>
+
+        {/* Voice bubble */}
+        <rect x="100" y="240" width="280" height="50" rx="25" fill={F.accent} opacity="0.08" stroke={F.accent} stroke-width="1" />
+        <text x="240" y="260" text-anchor="middle" fill={F.accent} font-size="10" font-family="var(--font-sans)" font-weight="600">"Compare these two"</text>
+        <text x="240" y="278" text-anchor="middle" fill={F.muted} font-size="7" font-family="var(--font-sans)">AI sees pinned cards, generates comparison</text>
+
+        {/* Mic active */}
+        <circle cx="80" cy="265" r="10" fill={F.accent} />
+        <rect x="78.5" y="261" width="3" height="5" rx="1.5" fill="white" />
+        <path d="M76 267 Q76 271 80 271 Q84 271 84 267" fill="none" stroke="white" stroke-width="1" />
+      </svg>
+    ),
+    41: () => (
       // Drag to Prompt — Today: copy-paste. New: drag cards as reference tokens
       <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
         <text x="115" y="24" text-anchor="middle" fill={F.muted} font-size="9" font-family="var(--font-sans)" font-weight="600">Today</text>
@@ -1794,7 +1895,7 @@ function SlideIllustration({ order }: { order: number }) {
         <text x="365" y="220" text-anchor="middle" fill={F.accent} font-size="7" font-family="var(--font-sans)">Drag cards as reference tokens</text>
       </svg>
     ),
-    39: () => (
+    42: () => (
       // Bottom Sheet Snap Points — Today: open/closed. New: peek/half/full
       <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
         <text x="115" y="24" text-anchor="middle" fill={F.muted} font-size="9" font-family="var(--font-sans)" font-weight="600">Today</text>
@@ -1843,7 +1944,7 @@ function SlideIllustration({ order }: { order: number }) {
         <path d="M448 278 L448 271 M446 273 L448 270 L450 273" stroke="white" stroke-width="1" stroke-linecap="round" fill="none" />
       </svg>
     ),
-    40: () => (
+    43: () => (
       // Offline Mode — Today: error screen. New: saved responses + queued prompt
       <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
         <text x="115" y="24" text-anchor="middle" fill={F.muted} font-size="9" font-family="var(--font-sans)" font-weight="600">Today</text>
