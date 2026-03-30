@@ -323,72 +323,72 @@ function PatternIllustration({ patternNumber }: { patternNumber: number }) {
       return (
         <svg {...svgProps}>
           {/* Panel backgrounds */}
-          <rect x="4" y="4" width="218" height="192" rx="6" fill={surfAlt} stroke={border} strokeWidth="1" opacity="0.5" />
-          <rect x="258" y="4" width="218" height="192" rx="6" fill={surfAlt} stroke={accent} strokeWidth="1.2" opacity="0.6" />
+          <rect x="8" y="6" width="214" height="188" rx="6" fill={surfAlt} stroke={border} strokeWidth="0.75" opacity="0.4" />
+          <rect x="258" y="6" width="214" height="188" rx="6" fill={surfAlt} stroke={accent} strokeWidth="0.75" opacity="0.5" />
           {/* Labels */}
-          <text x="113" y="18" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="8" fontWeight="700" fill={muted}>Today</text>
-          <text x="367" y="18" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="8" fontWeight="700" fill={accent}>New</text>
+          <text x="115" y="17" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="5" fontWeight="700" fill={muted}>Today</text>
+          <text x="365" y="17" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="5" fontWeight="700" fill={accent}>New</text>
           {/* Arrow */}
-          <text x="240" y="105" textAnchor="middle" fontSize="14" fill={muted}>→</text>
+          <text x="240" y="102" textAnchor="middle" fontSize="10" fill={muted}>→</text>
 
           {/* === LEFT: Traditional === */}
           {/* Page with header + nav */}
-          <rect x="16" y="26" width="194" height="160" rx="4" fill="white" stroke={border} strokeWidth="0.75" />
-          <rect x="16" y="26" width="194" height="16" rx="4" fill={surfAlt} stroke={border} strokeWidth="0.5" />
-          <rect x="22" y="32" width="24" height="5" rx="1" fill={border} opacity="0.4" />
-          <rect x="16" y="44" width="194" height="12" fill={surfAlt} stroke={border} strokeWidth="0.5" />
-          {['Home','Jobs','Reports','Settings'].map((l,i) => (
-            <text key={i} x={36 + i * 42} y={53} textAnchor="middle" fontFamily="var(--font-sans)" fontSize="5" fill={muted}>{l}</text>
+          <rect x="24" y="26" width="182" height="152" rx="3" fill="white" stroke={border} strokeWidth="0.5" />
+          <rect x="24" y="26" width="182" height="12" rx="3" fill={surfAlt} stroke={border} strokeWidth="0.5" />
+          <rect x="30" y="30" width="18" height="4" rx="1" fill={border} opacity="0.4" />
+          <rect x="24" y="40" width="182" height="9" fill={surfAlt} stroke={border} strokeWidth="0.5" />
+          {['Home','Jobs','Reports'].map((l,i) => (
+            <text key={i} x={52 + i * 44} y={47} textAnchor="middle" fontFamily="var(--font-sans)" fontSize="3" fill={muted}>{l}</text>
           ))}
           {/* Page content + trigger button */}
-          <rect x="24" y="64" width="80" height="5" rx="1" fill={border} opacity="0.15" />
-          <rect x="24" y="74" width="50" height="12" rx="3" fill={border} opacity="0.2" stroke={border} strokeWidth="0.5" />
-          <text x="49" y="83" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="5" fill={muted}>+ New Req</text>
+          <rect x="34" y="56" width="60" height="3" rx="1" fill={border} opacity="0.12" />
+          <rect x="34" y="64" width="36" height="8" rx="2" fill={border} opacity="0.15" stroke={border} strokeWidth="0.5" />
+          <text x="52" y="70" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="3" fill={muted}>+ New Req</text>
           {/* Dim overlay */}
-          <rect x="16" y="26" width="194" height="160" rx="4" fill="black" opacity="0.08" />
+          <rect x="24" y="26" width="182" height="152" rx="3" fill="black" opacity="0.06" />
           {/* Modal */}
-          <rect x="48" y="52" width="134" height="110" rx="5" fill="white" stroke={border} strokeWidth="1" />
-          <text x="58" y="66" fontFamily="var(--font-sans)" fontSize="7" fontWeight="700" fill={primary}>New Requisition</text>
-          <line x1="56" y1="72" x2="174" y2="72" stroke={border} strokeWidth="0.5" />
-          <text x="58" y="84" fontFamily="var(--font-sans)" fontSize="5" fill={muted}>Job Title</text>
-          <rect x="58" y="87" width="110" height="12" rx="2" fill="white" stroke={border} strokeWidth="0.75" />
-          <text x="58" y="108" fontFamily="var(--font-sans)" fontSize="5" fill={muted}>Department</text>
-          <rect x="58" y="111" width="110" height="12" rx="2" fill="white" stroke={border} strokeWidth="0.75" />
-          <rect x="100" y="132" width="32" height="12" rx="3" fill="white" stroke={border} strokeWidth="0.75" />
-          <text x="116" y="141" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="5" fill={muted}>Cancel</text>
-          <rect x="136" y="132" width="32" height="12" rx="3" fill={border} opacity="0.5" />
-          <text x="152" y="141" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="5" fill="white">Submit</text>
+          <rect x="65" y="54" width="100" height="82" rx="4" fill="white" stroke={border} strokeWidth="0.75" />
+          <text x="75" y="64" fontFamily="var(--font-sans)" fontSize="4.5" fontWeight="700" fill={primary}>New Requisition</text>
+          <line x1="73" y1="68" x2="157" y2="68" stroke={border} strokeWidth="0.5" />
+          <text x="75" y="76" fontFamily="var(--font-sans)" fontSize="3" fill={muted}>Job Title</text>
+          <rect x="75" y="78" width="80" height="8" rx="1.5" fill="white" stroke={border} strokeWidth="0.5" />
+          <text x="75" y="96" fontFamily="var(--font-sans)" fontSize="3" fill={muted}>Department</text>
+          <rect x="75" y="98" width="80" height="8" rx="1.5" fill="white" stroke={border} strokeWidth="0.5" />
+          <rect x="109" y="114" width="24" height="8" rx="2" fill="white" stroke={border} strokeWidth="0.5" />
+          <text x="121" y="120" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="3" fill={muted}>Cancel</text>
+          <rect x="137" y="114" width="24" height="8" rx="2" fill={border} opacity="0.5" />
+          <text x="149" y="120" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="3" fill="white">Submit</text>
           {/* Focus problem annotation */}
-          <text x="56" y="170" fontFamily="var(--font-sans)" fontSize="5" fill={muted} opacity="0.7">Focus returns where?</text>
+          <text x="73" y="148" fontFamily="var(--font-sans)" fontSize="3" fill={muted} opacity="0.6">Focus returns where?</text>
 
           {/* === RIGHT: AI-Driven === */}
           {/* Clean canvas */}
-          <rect x="270" y="26" width="194" height="160" rx="4" fill="white" stroke={accent} strokeWidth="0.5" opacity="0.5" />
+          <rect x="274" y="26" width="182" height="152" rx="3" fill="white" stroke={accent} strokeWidth="0.5" opacity="0.4" />
           {/* Light canvas content */}
-          <rect x="280" y="36" width="60" height="4" rx="1" fill={accent} opacity="0.06" />
-          <rect x="280" y="44" width="170" height="3" rx="1" fill={accent} opacity="0.04" />
+          <rect x="284" y="34" width="50" height="3" rx="1" fill={accent} opacity="0.05" />
+          <rect x="284" y="40" width="120" height="2" rx="1" fill={accent} opacity="0.03" />
           {/* Modal over canvas */}
-          <rect x="300" y="36" width="140" height="118" rx="5" fill="white" stroke={accent} strokeWidth="1.2" />
-          <text x="312" y="52" fontFamily="var(--font-sans)" fontSize="7" fontWeight="700" fill={primary}>New Requisition</text>
-          <line x1="308" y1="58" x2="432" y2="58" stroke={accent} strokeWidth="0.5" opacity="0.4" />
-          <text x="312" y="70" fontFamily="var(--font-sans)" fontSize="5" fill={muted}>Job Title</text>
-          <rect x="312" y="73" width="116" height="12" rx="2" fill="white" stroke={accent} strokeWidth="0.5" />
-          <text x="317" y="82" fontFamily="var(--font-sans)" fontSize="5" fill={primary}>Senior Engineer</text>
-          <text x="312" y="96" fontFamily="var(--font-sans)" fontSize="5" fill={muted}>Department</text>
-          <rect x="312" y="99" width="116" height="12" rx="2" fill="white" stroke={accent} strokeWidth="0.5" />
-          <text x="317" y="108" fontFamily="var(--font-sans)" fontSize="5" fill={primary}>Engineering</text>
-          <rect x="360" y="120" width="34" height="12" rx="3" fill="white" stroke={accent} strokeWidth="0.5" />
-          <text x="377" y="129" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="5" fill={muted}>Cancel</text>
-          <rect x="398" y="120" width="34" height="12" rx="3" fill={accent} />
-          <text x="415" y="129" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="5" fill="white" fontWeight="600">Submit</text>
+          <rect x="315" y="38" width="100" height="86" rx="4" fill="white" stroke={accent} strokeWidth="0.75" />
+          <text x="325" y="49" fontFamily="var(--font-sans)" fontSize="4.5" fontWeight="700" fill={primary}>New Requisition</text>
+          <line x1="323" y1="53" x2="407" y2="53" stroke={accent} strokeWidth="0.5" opacity="0.3" />
+          <text x="325" y="61" fontFamily="var(--font-sans)" fontSize="3" fill={muted}>Job Title</text>
+          <rect x="325" y="63" width="80" height="8" rx="1.5" fill="white" stroke={accent} strokeWidth="0.5" />
+          <text x="329" y="69" fontFamily="var(--font-sans)" fontSize="3" fill={primary}>Senior Engineer</text>
+          <text x="325" y="81" fontFamily="var(--font-sans)" fontSize="3" fill={muted}>Department</text>
+          <rect x="325" y="83" width="80" height="8" rx="1.5" fill="white" stroke={accent} strokeWidth="0.5" />
+          <text x="329" y="89" fontFamily="var(--font-sans)" fontSize="3" fill={primary}>Engineering</text>
+          <rect x="361" y="99" width="24" height="8" rx="2" fill="white" stroke={accent} strokeWidth="0.5" />
+          <text x="373" y="105" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="3" fill={muted}>Cancel</text>
+          <rect x="389" y="99" width="24" height="8" rx="2" fill={accent} />
+          <text x="401" y="105" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="3" fill="white" fontWeight="600">Submit</text>
           {/* Focus return annotation */}
-          <path d="M370 136 Q375 150 400 158 Q425 162 440 164" fill="none" stroke={accent} strokeWidth="0.8" strokeDasharray="3 2" opacity="0.5" />
-          <text x="310" y="150" fontFamily="var(--font-sans)" fontSize="5" fill={accent} fontWeight="600" opacity="0.7">focus → prompt</text>
+          <path d="M373 110 Q380 126 400 134 Q418 138 430 140" fill="none" stroke={accent} strokeWidth="0.5" strokeDasharray="2 2" opacity="0.4" />
+          <text x="320" y="130" fontFamily="var(--font-sans)" fontSize="3" fill={accent} fontWeight="600" opacity="0.6">focus → prompt</text>
           {/* Prompt bar */}
-          <rect x="280" y="168" width="174" height="16" rx="8" fill="white" stroke={accent} strokeWidth="1" />
-          <text x="290" y="179" fontFamily="var(--font-sans)" fontSize="5.5" fill={primary} opacity="0.7">create a requisition</text>
-          <circle cx="448" cy="176" r="6" fill={accent} />
-          <path d="M448 180 L448 173 M445 175 L448 172 L451 175" stroke="white" strokeWidth="1" strokeLinecap="round" fill="none" />
+          <rect x="284" y="166" width="162" height="12" rx="6" fill="white" stroke={accent} strokeWidth="0.75" />
+          <text x="294" y="174" fontFamily="var(--font-sans)" fontSize="3.5" fill={primary} opacity="0.6">create a requisition</text>
+          <circle cx="440" cy="172" r="4" fill={accent} />
+          <path d="M440 175 L440 170 M438 171.5 L440 169 L442 171.5" stroke="white" strokeWidth="0.75" strokeLinecap="round" fill="none" />
         </svg>
       );
 
