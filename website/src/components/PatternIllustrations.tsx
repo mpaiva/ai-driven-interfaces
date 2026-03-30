@@ -253,18 +253,74 @@ export function PatternIllustration({ patternNumber }: { patternNumber: number }
     case 4:
       return (
         <svg {...svgProps}>
-          {/* Main area */}
-          <rect x="20" y="10" width="180" height="80" rx="4" fill={surfAlt} stroke={border} strokeWidth="0.5" />
-          <rect x="32" y="24" width="100" height="4" rx="1" fill={muted} opacity="0.3" />
-          <rect x="32" y="34" width="120" height="4" rx="1" fill={muted} opacity="0.2" />
-          <rect x="32" y="44" width="80" height="4" rx="1" fill={muted} opacity="0.2" />
-          {/* Side drawer panel */}
-          <rect x="210" y="10" width="90" height="80" rx="4" fill={surfAlt} stroke={accent} strokeWidth="1.5" />
-          <rect x="222" y="24" width="60" height="4" rx="1" fill={accent} opacity="0.4" />
-          <rect x="222" y="34" width="50" height="4" rx="1" fill={accent} opacity="0.3" />
-          <rect x="222" y="44" width="55" height="4" rx="1" fill={accent} opacity="0.3" />
-          {/* Arrow indicator */}
-          <polyline points="206,50 214,50" stroke={accent} strokeWidth="1.5" strokeLinecap="round" />
+          {/* Panel backgrounds */}
+          <rect x="20" y="20" width="420" height="360" rx="10" fill={surfAlt} stroke={border} strokeWidth="1.5" />
+          <rect x="520" y="20" width="420" height="360" rx="10" fill={surfAlt} stroke={accent} strokeWidth="1.5" />
+          {/* Labels */}
+          <text x="230" y="46" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="11" fontWeight="700" fill={primary}>Today</text>
+          <text x="730" y="46" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="11" fontWeight="700" fill={accent}>New</text>
+          {/* Arrow */}
+          <text x="480" y="204" textAnchor="middle" fontSize="18" fill={muted}>→</text>
+
+          {/* === LEFT: Traditional page with side drawer === */}
+          <rect x="60" y="66" width="340" height="280" rx="6" fill="white" stroke={border} strokeWidth="1.5" />
+          {/* Header bar */}
+          <rect x="60" y="66" width="340" height="22" rx="6" fill={surfAlt} stroke={border} strokeWidth="1" />
+          <rect x="72" y="74" width="30" height="6" rx="2" fill={border} />
+          {/* Nav bar */}
+          <rect x="60" y="90" width="340" height="16" fill={surfAlt} stroke={border} strokeWidth="1" />
+          <rect x="80" y="94" width="24" height="6" rx="2" fill={border} opacity="0.5" />
+          <rect x="116" y="94" width="20" height="6" rx="2" fill={border} opacity="0.5" />
+          <rect x="148" y="94" width="28" height="6" rx="2" fill={border} opacity="0.5" />
+          {/* Page content — list rows */}
+          <rect x="80" y="120" width="160" height="5" rx="2" fill={border} opacity="0.25" />
+          <rect x="80" y="134" width="140" height="4" rx="2" fill={border} opacity="0.15" />
+          <rect x="80" y="148" width="150" height="4" rx="2" fill={border} opacity="0.15" />
+          <rect x="80" y="162" width="130" height="4" rx="2" fill={border} opacity="0.15" />
+          {/* Dim overlay — drawer covers content */}
+          <rect x="60" y="66" width="340" height="280" rx="6" fill="black" opacity="0.08" />
+          {/* Side drawer panel sliding from right */}
+          <rect x="260" y="66" width="140" height="280" rx="0" fill="white" stroke={border} strokeWidth="2" />
+          {/* Drawer title bar */}
+          <rect x="272" y="80" width="70" height="7" rx="2" fill={primary} opacity="0.6" />
+          <line x1="272" y1="98" x2="388" y2="98" stroke={border} strokeWidth="0.8" />
+          {/* Drawer content — detail fields */}
+          <rect x="272" y="110" width="40" height="4" rx="2" fill={border} opacity="0.4" />
+          <rect x="272" y="120" width="116" height="14" rx="3" fill={surfAlt} stroke={border} strokeWidth="1" />
+          <rect x="272" y="146" width="40" height="4" rx="2" fill={border} opacity="0.4" />
+          <rect x="272" y="156" width="116" height="14" rx="3" fill={surfAlt} stroke={border} strokeWidth="1" />
+          <rect x="272" y="182" width="40" height="4" rx="2" fill={border} opacity="0.4" />
+          <rect x="272" y="192" width="116" height="14" rx="3" fill={surfAlt} stroke={border} strokeWidth="1" />
+          {/* Drawer close X */}
+          <line x1="380" y1="76" x2="388" y2="84" stroke={border} strokeWidth="1.2" strokeLinecap="round" />
+          <line x1="388" y1="76" x2="380" y2="84" stroke={border} strokeWidth="1.2" strokeLinecap="round" />
+
+          {/* === RIGHT: AI-Driven canvas with drawer column === */}
+          <rect x="560" y="66" width="340" height="280" rx="6" fill="white" stroke={accent} strokeWidth="1" />
+          {/* Center content area — AI response */}
+          <rect x="580" y="80" width="80" height="5" rx="2" fill={accent} opacity="0.12" />
+          <rect x="580" y="92" width="160" height="4" rx="2" fill={accent} opacity="0.08" />
+          <rect x="580" y="104" width="140" height="4" rx="2" fill={accent} opacity="0.08" />
+          <rect x="580" y="116" width="120" height="4" rx="2" fill={accent} opacity="0.08" />
+          {/* Right-side drawer panel — reserved column */}
+          <rect x="740" y="66" width="160" height="280" rx="0" fill="white" stroke={accent} strokeWidth="2" />
+          {/* Drawer heading */}
+          <rect x="754" y="80" width="70" height="7" rx="2" fill={accent} opacity="0.7" />
+          <line x1="754" y1="98" x2="886" y2="98" stroke={accent} strokeWidth="0.8" />
+          {/* Drawer detail fields */}
+          <rect x="754" y="110" width="40" height="4" rx="2" fill={accent} opacity="0.35" />
+          <rect x="754" y="120" width="118" height="14" rx="3" fill={surfAlt} stroke={accent} strokeWidth="1" />
+          <rect x="754" y="146" width="40" height="4" rx="2" fill={accent} opacity="0.35" />
+          <rect x="754" y="156" width="118" height="14" rx="3" fill={surfAlt} stroke={accent} strokeWidth="1" />
+          <rect x="754" y="182" width="40" height="4" rx="2" fill={accent} opacity="0.35" />
+          <rect x="754" y="192" width="118" height="14" rx="3" fill={surfAlt} stroke={accent} strokeWidth="1" />
+          {/* Drawer action button */}
+          <rect x="810" y="220" width="62" height="16" rx="5" fill={accent} />
+          {/* Prompt bar */}
+          <rect x="580" y="322" width="300" height="22" rx="11" fill="white" stroke={accent} strokeWidth="1.5" />
+          <rect x="600" y="330" width="100" height="6" rx="3" fill={primary} opacity="0.25" />
+          <circle cx="866" cy="333" r="8" fill={accent} />
+          <path d="M866 338 L866 329 M863 332 L866 328 L869 332" stroke="white" strokeWidth="1.5" strokeLinecap="round" fill="none" />
         </svg>
       );
 
