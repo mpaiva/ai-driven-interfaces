@@ -46,7 +46,7 @@ const references = [
 
 // Slide definitions
 const slides = [
-  { file: '00-cover.md', slug: 'cover', title: 'What do you need today?', order: 0 },
+  { file: '00-cover.md', slug: 'cover', title: 'AI-Driven Interfaces: A New Spatial Model for the Web', order: 0 },
   { file: '00b-section-the-problem.md', slug: 'section-the-problem', title: 'The Problem', order: 1 },
   { file: '01-the-web-has-not-changed.md', slug: 'the-web-has-not-changed', title: 'The Web Has Not Changed', order: 2 },
   { file: '01b-supply-side-vs-demand-side.md', slug: 'supply-side-vs-demand-side', title: 'Supply-Side vs. Demand-Side', order: 3 },

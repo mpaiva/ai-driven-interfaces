@@ -1,5 +1,5 @@
 ---
-title: "What do you need today?"
+title: "AI-Driven Interfaces: A New Spatial Model for the Web"
 order: 0
 slug: "cover"
 type: "slide"
