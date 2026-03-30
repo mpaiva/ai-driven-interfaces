@@ -85,7 +85,7 @@ function SlideIllustration({ order }: { order: number }) {
         {/* Conversation starters — 2x2 grid */}
         {[['Open requisitions', 'Find candidates'], ['Hiring pipeline', 'Candidate profile']].map((row, ri) =>
           row.map((label, ci) => {
-            const cx = 155 + ci * 104;
+            const cx = 139 + ci * 104;
             const cy = 163 + ri * 36;
             return (
               <g key={`${ri}-${ci}`}>
