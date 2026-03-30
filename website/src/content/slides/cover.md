@@ -1,5 +1,5 @@
 ---
-title: "Cover"
+title: "What do you need today?"
 order: 0
 slug: "cover"
 type: "slide"
