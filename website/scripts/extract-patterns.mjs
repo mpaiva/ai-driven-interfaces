@@ -18,6 +18,7 @@ const sources = [
   { file: 'appendix-e-50-patterns-part2-categories-D-I.md', group: 'Catalog D–I' },
   { file: 'appendix-f-emerging-patterns-part1-J-K.md', group: 'Emerging J–K' },
   { file: 'appendix-f-emerging-patterns-part2-L-M.md', group: 'Emerging L–M' },
+  { file: 'pattern-72-conversational-wizard.md', group: 'N' },
 ];
 
 // Category labels for nice display
@@ -36,6 +37,7 @@ const categoryNames = {
   'K': 'Trust & Safety',
   'L': 'Multimodal Input',
   'M': 'Mobile',
+  'N': 'AI-Native Workflows',
 };
 
 function extractPatterns(content, defaultGroup) {

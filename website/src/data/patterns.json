@@ -55,6 +55,10 @@
     {
       "key": "M",
       "label": "Mobile"
+    },
+    {
+      "key": "N",
+      "label": "AI-Native Workflows"
     }
   ],
   "patterns": [
@@ -867,6 +871,16 @@
       "friction": "Pattern 61 (Voice Input) treats voice as a text-equivalent — speak, see transcript, submit, read response. This preserves the prompt-response cycle in audio form. It does not address continuous conversation where the AI speaks responses aloud, the user can interrupt mid-sentence (barge-in), and the dialogue flows without explicit submit actions. Products like Gemini Live and ChatGPT Advanced Voice have demonstrated that users expect fluid, real-time voice exchange — not dictation.",
       "newModel": "Live Voice mode transforms the center column into a conversational surface. Activating it (via a dedicated mode toggle in the prompt bar, distinct from the voice-input microphone) enters a sustained audio session: - The AI speaks responses using streaming text-to-speech. The transcript renders in the center column in real time, creating a parallel visual record. - The user can interrupt at any time (barge-in). The AI stops speaking, acknowledges the interruption, and processes the new input. The visual transcript marks the interruption point. - Turn-taking is managed by voice activity detection — no push-to-talk required, though a manual push-to-talk fallback is available. - The 5-region layout adapts: the left panel continues to show the response TOC (each voice exchange becomes a section), pinned cards remain accessible, and the bottom bar retains all controls. The prompt input switches from a text field to a voice status indicator (\"Listening...\" / \"Speaking...\"). - An ambient/hands-free sub-mode minimizes the visual interface to a compact floating indicator, freeing the screen while maintaining the audio session. - On session end, the full transcript is preserved as standard response sections in the conversation history — no content is lost by choosing voice.",
       "accessibility": "Live Voice mode must not be the only path to any capability. Every voice interaction has a text equivalent. The mode toggle announces state changes: \"Live voice conversation active. You can speak freely — I will respond aloud. Say 'stop' or press Escape to end.\" Interruption is announced: \"Listening.\" Visual transcript uses aria-live=\"polite\" for screen reader users who may be simultaneously using the text channel. Captions are always visible during AI speech for deaf and hard-of-hearing users. Respects prefers-reduced-motion for any accompanying visual animations (waveform, pulsing indicators)."
+    },
+    {
+      "number": 72,
+      "name": "Conversational Wizard",
+      "category": "N",
+      "categoryName": "AI-Native Workflows",
+      "traditional": "No conventional equivalent. Multi-step wizards present all steps inside a single modal or full-page flow. The user must complete steps in sequence within a contained UI, and the system provides no reasoning for why each field is needed or what values might be appropriate.",
+      "friction": "The modal wizard is a black box. The user fills fields without context. If they need to reference other data, they must minimize or cancel the wizard. The wizard's state is ephemeral — if the user navigates away, progress is lost. Screen reader users are trapped in a focus loop for the duration of the flow.",
+      "newModel": "The AI decomposes the wizard into a series of response cards in the conversation stream. Each step appears as its own card with context and reasoning. \"Onboard a new employee\" produces: - Step 1 card: \"What role is this for?\" with suggestion chips pulled from open requisitions. If the user mentioned a role earlier in the session, the AI pre-fills it. - Step 2 card: \"Got it — Senior Engineer. Here's the team and manager I found.\" with a pre-populated card the user can edit inline or confirm. - Step 3 card: \"Equipment and access. Based on Engineering team defaults, I'd recommend these.\" with a checklist pre-filled from team patterns, editable before confirming. - Summary card: All steps collapsed into a confirmation view with edit links back to each step. Each step is a permanent record in the conversation. The user can scroll back to review any step without losing state. Steps can be non-linear — the user can say \"skip equipment for now\" and return later. The summary card is pinnable to the canvas for reference during the onboarding process. The AI provides reasoning at each step: \"Based on your last 3 Senior Engineer hires, the typical salary range is $140-165K\" or \"The Engineering team uses MacBook Pro and AWS access by default.\" This transforms a rote form-filling exercise into a guided conversation with institutional knowledge.",
+      "accessibility": "Each step card follows standard response section semantics — `<section>` with `tabindex=\"-1\"`, heading as the step title, content in reading order. No focus trapping. The user navigates steps the same way they navigate any response in the TOC. Screen reader users hear each step as a natural part of the conversation flow rather than being trapped in a modal for an extended interaction."
     }
   ]
 }

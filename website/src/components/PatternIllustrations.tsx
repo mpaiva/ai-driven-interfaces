@@ -125,31 +125,33 @@ export function PatternIllustration({ patternNumber }: { patternNumber: number }
           <rect x="262" y="220" width="50" height="16" rx="5" fill={border} />
           {/* Annotation */}
 
-          {/* === RIGHT: Wizard floating over canvas === */}
+          {/* === RIGHT: Conversational wizard — steps as response cards === */}
           <rect x="560" y="66" width="340" height="280" rx="6" fill="white" stroke={accent} strokeWidth="1" />
-          {/* Canvas content visible behind */}
-          <rect x="580" y="80" width="120" height="5" rx="2" fill={accent} opacity="0.08" />
-          <rect x="580" y="92" width="200" height="4" rx="2" fill={accent} opacity="0.05" />
-          <rect x="580" y="104" width="160" height="4" rx="2" fill={accent} opacity="0.04" />
-          {/* Floating wizard modal */}
-          <rect x="610" y="88" width="240" height="180" rx="8" fill="white" stroke={accent} strokeWidth="2" />
-          {/* Title bar */}
-          <rect x="634" y="106" width="80" height="7" rx="2" fill={accent} opacity="0.5" />
-          <line x1="634" y1="122" x2="826" y2="122" stroke={accent} strokeWidth="0.8" />
-          {/* Step indicators */}
-          {[0,1,2].map(i => (
-            <g key={i}>
-              {i < 2 && <line x1={688 + i * 50} y1="140" x2={708 + i * 50} y2="140" stroke={accent} strokeWidth="1" opacity="0.3" />}
-              <circle cx={676 + i * 50} cy="140" r="10" fill={i === 0 ? accent : 'none'} opacity={i === 0 ? 0.3 : 1} stroke={accent} strokeWidth="1.2" />
-            </g>
-          ))}
-          {/* Form fields */}
-          <rect x="634" y="162" width="192" height="14" rx="3" fill={surfAlt} stroke={accent} strokeWidth="1" />
-          <rect x="634" y="188" width="192" height="14" rx="3" fill={surfAlt} stroke={accent} strokeWidth="1" />
-          {/* Buttons */}
-          <rect x="718" y="218" width="50" height="16" rx="5" fill="white" stroke={accent} strokeWidth="1.5" />
-          <rect x="780" y="218" width="50" height="16" rx="5" fill={accent} />
-          {/* Minimize annotation */}
+          {/* Step 1 card — completed */}
+          <rect x="580" y="80" width="280" height="48" rx="6" fill="white" stroke={accent} strokeWidth="1.2" />
+          <circle cx="596" cy="96" r="8" fill={accent} opacity="0.25" />
+          <rect x="612" y="88" width="70" height="6" rx="2" fill={accent} opacity="0.4" />
+          <rect x="612" y="100" width="140" height="5" rx="2" fill={accent} opacity="0.15" />
+          <rect x="612" y="110" width="100" height="10" rx="3" fill={surfAlt} stroke={accent} strokeWidth="0.8" />
+          {/* Green check */}
+          <circle cx="844" cy="96" r="7" fill="#16a34a" opacity="0.2" />
+          <path d="M840 96 L843 99 L849 93" stroke="#16a34a" strokeWidth="1.5" fill="none" strokeLinecap="round" />
+          {/* Step 2 card — active, with context */}
+          <rect x="580" y="138" width="280" height="62" rx="6" fill="white" stroke={accent} strokeWidth="2" />
+          <circle cx="596" cy="158" r="8" fill={accent} opacity="0.3" />
+          <rect x="612" y="148" width="90" height="6" rx="2" fill={accent} opacity="0.5" />
+          <rect x="612" y="160" width="220" height="5" rx="2" fill={accent} opacity="0.15" />
+          {/* Inline field */}
+          <rect x="612" y="174" width="180" height="14" rx="3" fill={surfAlt} stroke={accent} strokeWidth="1" />
+          {/* Confirm chip */}
+          <rect x="800" y="174" width="44" height="14" rx="7" fill={accent} />
+          {/* Step 3 — upcoming, faded */}
+          <rect x="580" y="210" width="280" height="36" rx="6" fill={surfAlt} stroke={accent} strokeWidth="0.6" opacity="0.35" />
+          <circle cx="596" cy="224" r="8" fill={accent} opacity="0.08" />
+          <rect x="612" y="220" width="60" height="5" rx="2" fill={accent} opacity="0.08" />
+          {/* Summary — very faded */}
+          <rect x="580" y="256" width="280" height="28" rx="6" fill={surfAlt} stroke={accent} strokeWidth="0.4" opacity="0.2" />
+          <rect x="600" y="266" width="40" height="5" rx="2" fill={accent} opacity="0.06" />
           {/* Prompt bar */}
           <rect x="580" y="322" width="300" height="22" rx="11" fill="white" stroke={accent} strokeWidth="1.5" />
           <rect x="600" y="330" width="80" height="6" rx="3" fill={primary} opacity="0.2" />
@@ -1507,6 +1509,73 @@ export function PatternIllustration({ patternNumber }: { patternNumber: number }
           <rect x="170" y="34" width="90" height="24" rx="12" fill={accent} opacity="0.15" stroke={accent} strokeWidth="1" />
           <circle cx="184" cy="46" r="4" fill="#22c55e" />
           <text x="196" y="50" fontSize="8" fill={accent}>Live session</text>
+        </svg>
+      );
+
+    /* 72 — Conversational Wizard: steps as response cards in the stream */
+    case 72:
+      return (
+        <svg {...svgProps}>
+          {/* Panel backgrounds */}
+          <rect x="20" y="20" width="420" height="360" rx="10" fill={surfAlt} stroke={border} strokeWidth="1.5" />
+          <rect x="520" y="20" width="420" height="360" rx="10" fill={surfAlt} stroke={accent} strokeWidth="1.5" />
+          <text x="230" y="46" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="11" fontWeight="700" fill={primary}>Today</text>
+          <text x="730" y="46" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="11" fontWeight="700" fill={accent}>New</text>
+          <text x="480" y="204" textAnchor="middle" fontSize="18" fill={muted}>→</text>
+
+          {/* === LEFT: Traditional modal wizard === */}
+          <rect x="60" y="66" width="340" height="280" rx="6" fill="white" stroke={border} strokeWidth="1.5" />
+          {/* Dim overlay */}
+          <rect x="60" y="66" width="340" height="280" rx="6" fill="black" opacity="0.06" />
+          {/* Modal wizard — all steps trapped inside */}
+          <rect x="120" y="100" width="220" height="200" rx="8" fill="white" stroke={border} strokeWidth="2" />
+          {/* Step indicators */}
+          {[0,1,2].map(i => (
+            <g key={i}>
+              {i < 2 && <line x1={188 + i * 60} y1="130" x2={208 + i * 60} y2="130" stroke={border} strokeWidth="1" opacity="0.4" />}
+              <circle cx={176 + i * 60} cy="130" r="12" fill={i === 0 ? border : surfAlt} opacity={i === 0 ? 0.3 : 1} stroke={border} strokeWidth="1.5" />
+            </g>
+          ))}
+          {/* Form fields — no context */}
+          <rect x="144" y="160" width="172" height="14" rx="3" fill={surfAlt} stroke={border} strokeWidth="1" />
+          <rect x="144" y="186" width="172" height="14" rx="3" fill={surfAlt} stroke={border} strokeWidth="1" />
+          <rect x="144" y="212" width="172" height="14" rx="3" fill={surfAlt} stroke={border} strokeWidth="1" />
+          {/* Buttons */}
+          <rect x="220" y="244" width="50" height="16" rx="5" fill="white" stroke={border} strokeWidth="1.5" />
+          <rect x="282" y="244" width="50" height="16" rx="5" fill={border} />
+
+          {/* === RIGHT: Steps streamed as conversation cards === */}
+          <rect x="560" y="66" width="340" height="280" rx="6" fill="white" stroke={accent} strokeWidth="1" />
+          {/* Step 1 — completed, with AI context */}
+          <rect x="580" y="80" width="280" height="52" rx="6" fill="white" stroke={accent} strokeWidth="1.2" />
+          <circle cx="596" cy="98" r="8" fill={accent} opacity="0.25" />
+          <rect x="612" y="88" width="70" height="6" rx="2" fill={accent} opacity="0.4" />
+          <rect x="612" y="100" width="200" height="5" rx="2" fill={accent} opacity="0.12" />
+          <rect x="612" y="112" width="120" height="10" rx="3" fill={surfAlt} stroke={accent} strokeWidth="0.8" />
+          {/* Green check */}
+          <circle cx="844" cy="98" r="7" fill="#16a34a" opacity="0.2" />
+          <path d="M840 98 L843 101 L849 95" stroke="#16a34a" strokeWidth="1.5" fill="none" strokeLinecap="round" />
+          {/* Step 2 — active, AI provides reasoning */}
+          <rect x="580" y="142" width="280" height="66" rx="6" fill="white" stroke={accent} strokeWidth="2" />
+          <circle cx="596" cy="162" r="8" fill={accent} opacity="0.3" />
+          <rect x="612" y="152" width="90" height="6" rx="2" fill={accent} opacity="0.5" />
+          {/* AI reasoning line */}
+          <rect x="612" y="164" width="230" height="5" rx="2" fill={accent} opacity="0.1" />
+          {/* Inline field */}
+          <rect x="612" y="178" width="180" height="14" rx="3" fill={surfAlt} stroke={accent} strokeWidth="1" />
+          {/* Confirm chip */}
+          <rect x="800" y="178" width="44" height="14" rx="7" fill={accent} />
+          {/* Step 3 — upcoming */}
+          <rect x="580" y="218" width="280" height="34" rx="6" fill={surfAlt} stroke={accent} strokeWidth="0.6" opacity="0.3" />
+          <circle cx="596" cy="232" r="8" fill={accent} opacity="0.08" />
+          <rect x="612" y="228" width="60" height="5" rx="2" fill={accent} opacity="0.06" />
+          {/* Summary card — faded */}
+          <rect x="580" y="262" width="280" height="26" rx="6" fill={surfAlt} stroke={accent} strokeWidth="0.4" opacity="0.2" />
+          {/* Prompt bar */}
+          <rect x="580" y="322" width="300" height="22" rx="11" fill="white" stroke={accent} strokeWidth="1.5" />
+          <rect x="600" y="330" width="80" height="6" rx="3" fill={primary} opacity="0.2" />
+          <circle cx="866" cy="333" r="8" fill={accent} />
+          <path d="M866 338 L866 329 M863 332 L866 328 L869 332" stroke="white" strokeWidth="1.5" strokeLinecap="round" fill="none" />
         </svg>
       );
 
