@@ -984,18 +984,22 @@ function PatternIllustration({ patternNumber }: { patternNumber: number }) {
 
     /* ===== CATEGORY G — Feedback & Status (36-41) ===== */
 
-    /* 36 — Loading Skeleton: shimmer placeholder bars */
+    /* 36 — Loading Skeleton: realistic skeleton screen with shimmer */
     case 36:
       return (
         <svg {...svgProps}>
-          <rect x="40" y="12" width="240" height="76" rx="6" fill={surfAlt} stroke={border} strokeWidth="0.5" />
-          {/* Skeleton bars with gradient-like opacity */}
-          <rect x="56" y="24" width="120" height="8" rx="4" fill={muted} opacity="0.15" />
-          <rect x="56" y="40" width="200" height="6" rx="3" fill={muted} opacity="0.1" />
-          <rect x="56" y="52" width="180" height="6" rx="3" fill={muted} opacity="0.1" />
-          <rect x="56" y="64" width="140" height="6" rx="3" fill={muted} opacity="0.08" />
-          {/* Shimmer line */}
-          <line x1="120" y1="18" x2="120" y2="82" stroke={accent} strokeWidth="0.5" opacity="0.15" />
+          <rect x="40" y="10" width="240" height="80" rx="6" fill={surfAlt} stroke={border} strokeWidth="0.5" />
+          {/* Avatar skeleton */}
+          <circle cx="68" cy="34" r="14" fill={muted} opacity="0.12" />
+          {/* Name bar */}
+          <rect x="90" y="26" width="80" height="8" rx="4" fill={muted} opacity="0.15" />
+          {/* Subtitle bar */}
+          <rect x="90" y="40" width="50" height="6" rx="3" fill={muted} opacity="0.1" />
+          {/* Content bars */}
+          <rect x="56" y="58" width="200" height="6" rx="3" fill={muted} opacity="0.1" />
+          <rect x="56" y="70" width="160" height="6" rx="3" fill={muted} opacity="0.08" />
+          {/* Shimmer sweep — diagonal band */}
+          <rect x="130" y="10" width="30" height="80" rx="0" fill="white" opacity="0.15" transform="skewX(-15)" />
         </svg>
       );
 
@@ -1086,20 +1090,25 @@ function PatternIllustration({ patternNumber }: { patternNumber: number }) {
 
     /* ===== CATEGORY H — Accessibility & Orientation (42-46) ===== */
 
-    /* 42 — Spatial Orientation: compass icon */
+    /* 42 — Spatial Orientation: mini layout diagram with state announcement */
     case 42:
       return (
         <svg {...svgProps}>
-          {/* Compass circle */}
-          <circle cx="160" cy="50" r="28" stroke={accent} strokeWidth="2" fill="none" />
-          {/* N/S/E/W */}
-          <text x="160" y="28" textAnchor="middle" fontSize="8" fill={accent} fontWeight="bold">N</text>
-          <text x="160" y="82" textAnchor="middle" fontSize="8" fill={muted}>S</text>
-          <text x="194" y="54" textAnchor="middle" fontSize="8" fill={muted}>E</text>
-          <text x="126" y="54" textAnchor="middle" fontSize="8" fill={muted}>W</text>
-          {/* Compass needle */}
-          <polygon points="160,34 155,50 160,46 165,50" fill={accent} opacity="0.5" />
-          <polygon points="160,66 155,50 160,54 165,50" fill={muted} opacity="0.3" />
+          {/* Mini 5-region layout */}
+          <rect x="30" y="14" width="100" height="72" rx="4" fill="none" stroke={border} strokeWidth="1" />
+          <rect x="30" y="14" width="24" height="52" rx="2" fill={surfAlt} stroke={border} strokeWidth="0.5" />
+          <rect x="56" y="14" width="48" height="52" rx="0" fill="none" stroke={accent} strokeWidth="1" />
+          <rect x="106" y="14" width="24" height="52" rx="2" fill={surfAlt} stroke={border} strokeWidth="0.5" />
+          <rect x="30" y="68" width="100" height="18" rx="2" fill={surfAlt} stroke={accent} strokeWidth="0.5" />
+          {/* Speech bubble announcement */}
+          <rect x="148" y="16" width="140" height="52" rx="6" fill={surfAlt} stroke={accent} strokeWidth="1" />
+          <polygon points="145,40 155,36 155,44" fill={surfAlt} stroke={accent} strokeWidth="1" />
+          <text x="158" y="32" fontSize="6" fill={primary} fontFamily="var(--font-sans)">4 responses</text>
+          <text x="158" y="44" fontSize="6" fill={muted} fontFamily="var(--font-sans)">Left: 2 pinned · Right: closed</text>
+          <text x="158" y="56" fontSize="6" fill={muted} fontFamily="var(--font-sans)">Prompt input focused</text>
+          {/* Keyboard shortcut */}
+          <rect x="178" y="74" width="80" height="14" rx="3" fill={accent} opacity="0.1" />
+          <text x="218" y="84" textAnchor="middle" fontSize="6" fill={accent} fontFamily="var(--font-mono)">Ctrl + /</text>
         </svg>
       );
 
@@ -1124,14 +1133,24 @@ function PatternIllustration({ patternNumber }: { patternNumber: number }) {
         </svg>
       );
 
-    /* 44 — Reading Mode: simplified single-column text lines */
+    /* 44 — Reading Mode: 3-column collapses to focused single column */
     case 44:
       return (
         <svg {...svgProps}>
-          <rect x="80" y="8" width="160" height="84" rx="6" fill={surfAlt} stroke={accent} strokeWidth="1" />
-          {[0, 1, 2, 3, 4, 5].map(i => (
-            <rect key={i} x="100" y={20 + i * 12} width={120 - (i % 3) * 16} height="4" rx="1" fill={muted} opacity={0.4 - i * 0.04} />
+          {/* Before: 3-column */}
+          <rect x="20" y="10" width="110" height="72" rx="4" fill="none" stroke={border} strokeWidth="1" />
+          <rect x="20" y="10" width="24" height="72" rx="2" fill={surfAlt} stroke={border} strokeWidth="0.5" opacity="0.5" />
+          <rect x="46" y="10" width="60" height="72" rx="0" fill="none" stroke={border} strokeWidth="0.5" />
+          <rect x="108" y="10" width="22" height="72" rx="2" fill={surfAlt} stroke={border} strokeWidth="0.5" opacity="0.5" />
+          <text x="76" y="50" textAnchor="middle" fontSize="6" fill={muted}>3-col</text>
+          {/* Arrow */}
+          <text x="148" y="50" textAnchor="middle" fontSize="12" fill={accent}>→</text>
+          {/* After: single focused column */}
+          <rect x="174" y="10" width="120" height="72" rx="4" fill={surfAlt} stroke={accent} strokeWidth="1.5" />
+          {[0,1,2,3,4].map(i => (
+            <rect key={i} x="190" y={22 + i * 12} width={88 - (i % 2) * 16} height="4" rx="1" fill={accent} opacity={0.25 - i * 0.03} />
           ))}
+          <text x="234" y="94" textAnchor="middle" fontSize="6" fill={accent}>Focused reading</text>
         </svg>
       );
 
@@ -1606,38 +1625,47 @@ function PatternIllustration({ patternNumber }: { patternNumber: number }) {
         </svg>
       );
 
-    /* 68 — Pull to Refresh: down arrow with refresh circle */
+    /* 68 — Pull to Refresh: phone with pull-down gesture */
     case 68:
       return (
         <svg {...svgProps}>
-          {/* Pull arrow */}
-          <line x1="160" y1="10" x2="160" y2="36" stroke={accent} strokeWidth="2" strokeLinecap="round" />
-          <polyline points="152,28 160,38 168,28" stroke={accent} strokeWidth="2" fill="none" strokeLinecap="round" />
+          {/* Phone frame */}
+          <rect x="120" y="4" width="80" height="92" rx="8" fill={surfAlt} stroke={border} strokeWidth="1.5" />
+          <rect x="146" y="84" width="28" height="3" rx="1.5" fill={border} opacity="0.3" />
+          {/* Pull arrow on screen */}
+          <line x1="160" y1="16" x2="160" y2="36" stroke={accent} strokeWidth="2" strokeLinecap="round" />
+          <polyline points="153,30 160,38 167,30" stroke={accent} strokeWidth="2" fill="none" strokeLinecap="round" />
           {/* Refresh circle */}
-          <path d="M148 50 A16 16 0 1 1 172 50" stroke={accent} strokeWidth="2" fill="none" strokeLinecap="round" />
-          <polyline points="172,44 172,52 164,52" stroke={accent} strokeWidth="2" fill="none" strokeLinecap="round" />
-          {/* Content below */}
-          <rect x="100" y="72" width="120" height="4" rx="1" fill={muted} opacity="0.2" />
-          <rect x="110" y="82" width="100" height="4" rx="1" fill={muted} opacity="0.15" />
+          <path d="M150 46 A12 12 0 1 1 170 46" stroke={accent} strokeWidth="1.5" fill="none" strokeLinecap="round" />
+          <polyline points="170,41 170,48 164,48" stroke={accent} strokeWidth="1.5" fill="none" strokeLinecap="round" />
+          {/* Content lines below */}
+          <rect x="132" y="62" width="56" height="4" rx="1" fill={muted} opacity="0.2" />
+          <rect x="136" y="72" width="48" height="4" rx="1" fill={muted} opacity="0.15" />
         </svg>
       );
 
-    /* 69 — Haptic Feedback: phone with vibration lines */
+    /* 69 — Haptic Feedback: phone with pin action and pulse rings */
     case 69:
       return (
         <svg {...svgProps}>
           {/* Phone */}
-          <rect x="130" y="12" width="60" height="76" rx="8" fill={surfAlt} stroke={border} strokeWidth="1.5" />
-          <rect x="148" y="74" width="24" height="3" rx="1.5" fill={border} opacity="0.3" />
-          {/* Screen content */}
-          <rect x="138" y="24" width="44" height="4" rx="1" fill={muted} opacity="0.3" />
-          <rect x="138" y="34" width="36" height="4" rx="1" fill={muted} opacity="0.2" />
-          {/* Vibration lines left */}
-          <path d="M122 30 C118 36, 118 52, 122 58" stroke={accent} strokeWidth="1.5" fill="none" strokeLinecap="round" />
-          <path d="M114 24 C108 34, 108 54, 114 64" stroke={accent} strokeWidth="1" fill="none" opacity="0.5" strokeLinecap="round" />
-          {/* Vibration lines right */}
-          <path d="M198 30 C202 36, 202 52, 198 58" stroke={accent} strokeWidth="1.5" fill="none" strokeLinecap="round" />
-          <path d="M206 24 C212 34, 212 54, 206 64" stroke={accent} strokeWidth="1" fill="none" opacity="0.5" strokeLinecap="round" />
+          <rect x="120" y="8" width="80" height="84" rx="8" fill={surfAlt} stroke={border} strokeWidth="1.5" />
+          <rect x="146" y="78" width="28" height="3" rx="1.5" fill={border} opacity="0.3" />
+          {/* Card on screen with pin button */}
+          <rect x="130" y="20" width="60" height="32" rx="3" fill="white" stroke={accent} strokeWidth="0.8" />
+          <rect x="136" y="26" width="30" height="4" rx="1" fill={accent} opacity="0.2" />
+          <rect x="136" y="34" width="40" height="3" rx="1" fill={muted} opacity="0.15" />
+          {/* Pin button highlighted */}
+          <rect x="170" y="40" width="16" height="8" rx="4" fill={accent} />
+          <text x="178" y="47" textAnchor="middle" fontSize="4" fill="white">Pin</text>
+          {/* Pulse rings from the pin tap */}
+          <circle cx="178" cy="44" r="14" stroke={accent} strokeWidth="1" fill="none" opacity="0.3" />
+          <circle cx="178" cy="44" r="22" stroke={accent} strokeWidth="0.8" fill="none" opacity="0.15" />
+          {/* Vibration lines */}
+          <path d="M112 32 C108 40, 108 52, 112 60" stroke={accent} strokeWidth="1.5" fill="none" strokeLinecap="round" />
+          <path d="M104 26 C98 38, 98 54, 104 66" stroke={accent} strokeWidth="1" fill="none" opacity="0.4" strokeLinecap="round" />
+          <path d="M208 32 C212 40, 212 52, 208 60" stroke={accent} strokeWidth="1.5" fill="none" strokeLinecap="round" />
+          <path d="M216 26 C222 38, 222 54, 216 66" stroke={accent} strokeWidth="1" fill="none" opacity="0.4" strokeLinecap="round" />
         </svg>
       );
 
