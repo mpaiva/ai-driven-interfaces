@@ -126,7 +126,7 @@ export function PatternIllustration({ patternNumber }: { patternNumber: number }
           <rect x="200" y="220" width="50" height="16" rx="5" fill="white" stroke={border} strokeWidth="1.5" />
           <rect x="262" y="220" width="50" height="16" rx="5" fill={border} />
           {/* Annotation */}
-          <text x="230" y="300" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="8" fill={muted}>Full-page flow — no context behind</text>
+          <text x="230" y="260" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="8" fill={muted}>Full-page flow — no context behind</text>
 
           {/* === RIGHT: Wizard floating over canvas === */}
           <rect x="560" y="66" width="340" height="280" rx="6" fill="white" stroke={accent} strokeWidth="1" />
@@ -153,7 +153,7 @@ export function PatternIllustration({ patternNumber }: { patternNumber: number }
           <rect x="718" y="218" width="50" height="16" rx="5" fill="white" stroke={accent} strokeWidth="1.5" />
           <rect x="780" y="218" width="50" height="16" rx="5" fill={accent} />
           {/* Minimize annotation */}
-          <text x="730" y="256" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="7" fill={accent} opacity="0.6">can minimize to bottom bar</text>
+          <text x="730" y="290" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="8" fill={accent} opacity="0.6">can minimize to bottom bar</text>
           {/* Prompt bar */}
           <rect x="580" y="322" width="300" height="22" rx="11" fill="white" stroke={accent} strokeWidth="1.5" />
           <rect x="600" y="330" width="80" height="6" rx="3" fill={primary} opacity="0.2" />
