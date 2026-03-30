@@ -316,6 +316,48 @@ function PatternIllustration({ patternNumber }: { patternNumber: number }) {
   );
 
   switch (patternNumber) {
+    /* ===== ESTABLISHED PATTERNS (1-10) ===== */
+
+    /* 1 — Modal Dialog: rounded rect overlay with X button */
+    case 1:
+      return (
+        <svg {...svgProps}>
+          {/* Dimmed background */}
+          <rect x="20" y="10" width="280" height="80" rx="4" fill={surfAlt} stroke={border} strokeWidth="0.5" />
+          {/* Modal overlay */}
+          <rect x="80" y="18" width="160" height="64" rx="8" fill={surfAlt} stroke={accent} strokeWidth="1.5" />
+          {/* X button */}
+          <circle cx="224" cy="30" r="8" fill={accent} opacity="0.15" />
+          <line x1="220" y1="26" x2="228" y2="34" stroke={accent} strokeWidth="1.5" strokeLinecap="round" />
+          <line x1="228" y1="26" x2="220" y2="34" stroke={accent} strokeWidth="1.5" strokeLinecap="round" />
+          {/* Content lines */}
+          <rect x="96" y="38" width="100" height="4" rx="1" fill={muted} opacity="0.4" />
+          <rect x="96" y="48" width="80" height="4" rx="1" fill={muted} opacity="0.3" />
+          {/* Buttons */}
+          <rect x="96" y="60" width="50" height="14" rx="4" fill={accent} opacity="0.6" />
+          <rect x="152" y="60" width="50" height="14" rx="4" stroke={border} strokeWidth="1" fill="none" />
+        </svg>
+      );
+
+    /* 2 — Multi-Step Wizard: three numbered circles with connecting lines */
+    case 2:
+      return (
+        <svg {...svgProps}>
+          {[0, 1, 2].map(i => {
+            const cx = 80 + i * 80;
+            const isActive = i === 1;
+            const isDone = i === 0;
+            return (
+              <g key={i}>
+                {i < 2 && <line x1={cx + 16} y1="50" x2={cx + 64} y2="50" stroke={isDone ? accent : border} strokeWidth="2" />}
+                <circle cx={cx} cy="50" r="16" fill={isDone || isActive ? accent : surfAlt} opacity={isDone || isActive ? 0.2 : 1} stroke={isDone || isActive ? accent : border} strokeWidth="1.5" />
+                <text x={cx} y="55" textAnchor="middle" fontSize="12" fill={isDone || isActive ? accent : muted} fontWeight="600">{i + 1}</text>
+              </g>
+            );
+          })}
+        </svg>
+      );
+
     /* 3 — Data Table: unfiltered rows vs filtered with accent */
     case 3:
       return (
@@ -333,6 +375,55 @@ function PatternIllustration({ patternNumber }: { patternNumber: number }) {
               stroke={i === 1 || i === 3 ? accent : border}
               strokeWidth={i === 1 || i === 3 ? '1' : '0.5'}
             />
+          ))}
+        </svg>
+      );
+
+    /* 4 — Side Drawer: main area with panel sliding from right */
+    case 4:
+      return (
+        <svg {...svgProps}>
+          {/* Main area */}
+          <rect x="20" y="10" width="180" height="80" rx="4" fill={surfAlt} stroke={border} strokeWidth="0.5" />
+          <rect x="32" y="24" width="100" height="4" rx="1" fill={muted} opacity="0.3" />
+          <rect x="32" y="34" width="120" height="4" rx="1" fill={muted} opacity="0.2" />
+          <rect x="32" y="44" width="80" height="4" rx="1" fill={muted} opacity="0.2" />
+          {/* Side drawer panel */}
+          <rect x="210" y="10" width="90" height="80" rx="4" fill={surfAlt} stroke={accent} strokeWidth="1.5" />
+          <rect x="222" y="24" width="60" height="4" rx="1" fill={accent} opacity="0.4" />
+          <rect x="222" y="34" width="50" height="4" rx="1" fill={accent} opacity="0.3" />
+          <rect x="222" y="44" width="55" height="4" rx="1" fill={accent} opacity="0.3" />
+          {/* Arrow indicator */}
+          <polyline points="206,50 214,50" stroke={accent} strokeWidth="1.5" strokeLinecap="round" />
+        </svg>
+      );
+
+    /* 5 — Toast Notification: small rounded rect in corner with dismiss X */
+    case 5:
+      return (
+        <svg {...svgProps}>
+          {/* App background */}
+          <rect x="20" y="10" width="280" height="80" rx="4" fill={surfAlt} stroke={border} strokeWidth="0.5" />
+          {/* Notification bar at bottom */}
+          <rect x="80" y="68" width="160" height="18" rx="6" fill={surfAlt} stroke={accent} strokeWidth="1.5" />
+          <circle cx="92" cy="77" r="4" fill={accent} opacity="0.4" />
+          <rect x="102" y="74" width="80" height="4" rx="1" fill={muted} opacity="0.5" />
+          {/* X dismiss */}
+          <line x1="222" y1="73" x2="228" y2="81" stroke={muted} strokeWidth="1.2" strokeLinecap="round" />
+          <line x1="228" y1="73" x2="222" y2="81" stroke={muted} strokeWidth="1.2" strokeLinecap="round" />
+        </svg>
+      );
+
+    /* 6 — Form: stacked input fields with labels */
+    case 6:
+      return (
+        <svg {...svgProps}>
+          <rect x="60" y="8" width="200" height="84" rx="6" fill={surfAlt} stroke={border} strokeWidth="0.5" />
+          {[0, 1, 2].map(i => (
+            <g key={i}>
+              <rect x="76" y={18 + i * 24} width="30" height="4" rx="1" fill={muted} opacity="0.5" />
+              <rect x="76" y={24 + i * 24} width="168" height="14" rx="3" stroke={border} strokeWidth="1" fill="none" />
+            </g>
           ))}
         </svg>
       );
@@ -362,6 +453,97 @@ function PatternIllustration({ patternNumber }: { patternNumber: number }) {
         </svg>
       );
 
+    /* 8 — Contextual Menu: card with visible action buttons */
+    case 8:
+      return (
+        <svg {...svgProps}>
+          <rect x="60" y="10" width="200" height="50" rx="6" fill={surfAlt} stroke={border} strokeWidth="1" />
+          <rect x="76" y="22" width="80" height="4" rx="1" fill={muted} opacity="0.4" />
+          <rect x="76" y="30" width="120" height="4" rx="1" fill={muted} opacity="0.3" />
+          {/* Action buttons row */}
+          {[0, 1, 2].map(i => (
+            <rect key={i} x={80 + i * 56} y="68" width="44" height="16" rx="8" fill={i === 0 ? accent : surfAlt} opacity={i === 0 ? 0.2 : 1} stroke={i === 0 ? accent : border} strokeWidth="1" />
+          ))}
+        </svg>
+      );
+
+    /* 9 — Tabs: tabbed component */
+    case 9:
+      return (
+        <svg {...svgProps}>
+          <rect x="40" y="20" width="240" height="68" rx="4" fill={surfAlt} stroke={border} strokeWidth="0.5" />
+          {/* Tab bar */}
+          {[0, 1, 2].map(i => (
+            <g key={i}>
+              <rect x={48 + i * 72} y="20" width="64" height="18" rx="0" fill={i === 0 ? surfAlt : 'none'} stroke={i === 0 ? accent : border} strokeWidth={i === 0 ? '1.5' : '0.5'} />
+              <rect x={60 + i * 72} y="27" width="40" height="4" rx="1" fill={i === 0 ? accent : muted} opacity={i === 0 ? 0.6 : 0.3} />
+            </g>
+          ))}
+          {/* Tab content */}
+          <rect x="56" y="48" width="160" height="4" rx="1" fill={muted} opacity="0.3" />
+          <rect x="56" y="58" width="120" height="4" rx="1" fill={muted} opacity="0.2" />
+          <rect x="56" y="68" width="140" height="4" rx="1" fill={muted} opacity="0.2" />
+        </svg>
+      );
+
+    /* 10 — Confirmation Dialog: alertdialog with specific action */
+    case 10:
+      return (
+        <svg {...svgProps}>
+          <rect x="60" y="12" width="200" height="72" rx="8" fill={surfAlt} stroke={accent} strokeWidth="1.5" />
+          {/* Warning icon */}
+          <polygon points="160,24 170,42 150,42" fill={accent} opacity="0.3" stroke={accent} strokeWidth="1" />
+          <text x="160" y="39" textAnchor="middle" fontSize="9" fill={accent} fontWeight="bold">!</text>
+          {/* Description */}
+          <rect x="96" y="50" width="128" height="4" rx="1" fill={muted} opacity="0.4" />
+          {/* Buttons */}
+          <rect x="96" y="62" width="56" height="14" rx="4" fill={accent} opacity="0.6" />
+          <rect x="160" y="62" width="56" height="14" rx="4" stroke={border} strokeWidth="1" fill="none" />
+        </svg>
+      );
+
+    /* ===== CATEGORY A — Output & Content Actions (11 is B, so these map to patterns sharing numbers with Established) ===== */
+    /* Note: patterns 1-6 in Category A share numbers with Established. The switch matches by number. */
+    /* These are already covered by cases 1-6 above for Established patterns. */
+
+    /* ===== CATEGORY B — Navigation & Wayfinding (11-12) ===== */
+
+    /* 11 — Command Palette: box with search and list */
+    case 11:
+      return (
+        <svg {...svgProps}>
+          <rect x="60" y="10" width="200" height="80" rx="8" fill={surfAlt} stroke={accent} strokeWidth="1.5" />
+          {/* Search bar */}
+          <rect x="76" y="20" width="168" height="16" rx="4" stroke={border} strokeWidth="1" fill="none" />
+          <text x="86" y="31" fontSize="8" fill={muted}>/</text>
+          <rect x="96" y="26" width="60" height="4" rx="1" fill={muted} opacity="0.3" />
+          {/* Results list */}
+          {[0, 1, 2].map(i => (
+            <g key={i}>
+              <rect x="76" y={42 + i * 14} width="168" height="10" rx="2" fill={i === 0 ? accent : 'none'} opacity={i === 0 ? 0.1 : 1} stroke={i === 0 ? accent : 'none'} strokeWidth="0.5" />
+              <rect x="84" y={44 + i * 14} width={80 - i * 10} height="4" rx="1" fill={i === 0 ? accent : muted} opacity={i === 0 ? 0.6 : 0.3} />
+            </g>
+          ))}
+        </svg>
+      );
+
+    /* 12 — Search Within Session: magnifier with results */
+    case 12:
+      return (
+        <svg {...svgProps}>
+          {/* Magnifier icon */}
+          <circle cx="80" cy="42" r="16" stroke={accent} strokeWidth="2" fill="none" />
+          <line x1="92" y1="54" x2="104" y2="66" stroke={accent} strokeWidth="2" strokeLinecap="round" />
+          {/* Results */}
+          {[0, 1, 2].map(i => (
+            <g key={i}>
+              <rect x="140" y={26 + i * 20} width="140" height="14" rx="3" fill={surfAlt} stroke={i === 0 ? accent : border} strokeWidth={i === 0 ? '1' : '0.5'} />
+              <rect x="148" y={31 + i * 20} width={60 + i * 10} height="4" rx="1" fill={i === 0 ? accent : muted} opacity={i === 0 ? 0.5 : 0.3} />
+            </g>
+          ))}
+        </svg>
+      );
+
     /* 13 — Inline Edit: form fields vs confirmation card */
     case 13:
       return (
@@ -378,6 +560,101 @@ function PatternIllustration({ patternNumber }: { patternNumber: number }) {
           <rect x="176" y="22" width="128" height="60" rx="6" fill={surfAlt} stroke={accent} strokeWidth="1" />
           <polyline points="228,40 236,50 252,34" stroke={accent} strokeWidth="2.5" fill="none" strokeLinecap="round" />
           <text x="240" y="68" textAnchor="middle" fontSize="8" fill={accent}>Saved</text>
+        </svg>
+      );
+
+    /* 14 — Bulk Select: checkboxes with selection */
+    case 14:
+      return (
+        <svg {...svgProps}>
+          {[0, 1, 2, 3].map(i => {
+            const y = 16 + i * 20;
+            const checked = i === 0 || i === 2;
+            return (
+              <g key={i}>
+                <rect x="60" y={y} width="14" height="14" rx="2" fill={checked ? accent : 'none'} opacity={checked ? 0.2 : 1} stroke={checked ? accent : border} strokeWidth="1.5" />
+                {checked && <polyline points={`63,${y + 7} 66,${y + 10} 71,${y + 4}`} stroke={accent} strokeWidth="1.5" fill="none" strokeLinecap="round" />}
+                <rect x="84" y={y + 3} width={120 + (i % 2) * 20} height="4" rx="1" fill={checked ? accent : muted} opacity={checked ? 0.5 : 0.3} />
+              </g>
+            );
+          })}
+        </svg>
+      );
+
+    /* 15 — Drag and Drop Reorder: items with drag handle bars */
+    case 15:
+      return (
+        <svg {...svgProps}>
+          {[0, 1, 2, 3].map(i => {
+            const y = 14 + i * 20;
+            const isDragging = i === 1;
+            return (
+              <g key={i}>
+                <rect x="60" y={y} width="200" height="16" rx="3" fill={surfAlt} stroke={isDragging ? accent : border} strokeWidth={isDragging ? '1.5' : '0.5'} opacity={isDragging ? 0.9 : 1} />
+                {/* Drag handle */}
+                <rect x="68" y={y + 4} width="2" height="8" rx="1" fill={isDragging ? accent : muted} opacity="0.5" />
+                <rect x="73" y={y + 4} width="2" height="8" rx="1" fill={isDragging ? accent : muted} opacity="0.5" />
+                {/* Content */}
+                <rect x="84" y={y + 5} width={80 + (i % 3) * 20} height="4" rx="1" fill={muted} opacity="0.3" />
+              </g>
+            );
+          })}
+        </svg>
+      );
+
+    /* 16 — Column Visibility Toggle: toggles for columns */
+    case 16:
+      return (
+        <svg {...svgProps}>
+          <rect x="60" y="10" width="200" height="80" rx="6" fill={surfAlt} stroke={border} strokeWidth="0.5" />
+          {['Name', 'Role', 'Salary', 'Start'].map((label, i) => {
+            const y = 22 + i * 18;
+            const on = i !== 2;
+            return (
+              <g key={i}>
+                <rect x="76" y={y} width="24" height="12" rx="6" fill={on ? accent : border} opacity={on ? 0.4 : 0.2} />
+                <circle cx={on ? 94 : 82} cy={y + 6} r="4.5" fill={on ? accent : muted} opacity={on ? 0.8 : 0.4} />
+                <text x="112" y={y + 9} fontSize="7" fill={on ? primary : muted} opacity={on ? 0.8 : 0.4}>{label}</text>
+              </g>
+            );
+          })}
+        </svg>
+      );
+
+    /* 17 — Data Export: download arrow with format options */
+    case 17:
+      return (
+        <svg {...svgProps}>
+          {/* Download arrow */}
+          <line x1="100" y1="20" x2="100" y2="52" stroke={accent} strokeWidth="2" strokeLinecap="round" />
+          <polyline points="88,42 100,54 112,42" stroke={accent} strokeWidth="2" fill="none" strokeLinecap="round" />
+          <line x1="82" y1="60" x2="118" y2="60" stroke={accent} strokeWidth="2" strokeLinecap="round" />
+          {/* Format chips */}
+          {['CSV', 'PDF', 'XLSX'].map((fmt, i) => (
+            <g key={i}>
+              <rect x={158 + i * 44} y="36" width="36" height="18" rx="4" fill={surfAlt} stroke={i === 0 ? accent : border} strokeWidth={i === 0 ? '1.5' : '1'} />
+              <text x={176 + i * 44} y="49" textAnchor="middle" fontSize="7" fill={i === 0 ? accent : muted}>{fmt}</text>
+            </g>
+          ))}
+        </svg>
+      );
+
+    /* 18 — Record Detail Expand/Collapse: expandable row */
+    case 18:
+      return (
+        <svg {...svgProps}>
+          {/* Collapsed row */}
+          <rect x="40" y="12" width="240" height="16" rx="3" fill={surfAlt} stroke={border} strokeWidth="0.5" />
+          <rect x="54" y="18" width="100" height="4" rx="1" fill={muted} opacity="0.3" />
+          <text x="268" y="23" textAnchor="middle" fontSize="8" fill={muted}>+</text>
+          {/* Expanded row */}
+          <rect x="40" y="34" width="240" height="16" rx="3" fill={surfAlt} stroke={accent} strokeWidth="1" />
+          <rect x="54" y="40" width="100" height="4" rx="1" fill={accent} opacity="0.4" />
+          <text x="268" y="45" textAnchor="middle" fontSize="8" fill={accent}>−</text>
+          {/* Expanded detail */}
+          <rect x="40" y="50" width="240" height="36" rx="3" fill={surfAlt} stroke={accent} strokeWidth="0.5" opacity="0.6" />
+          <rect x="54" y="58" width="160" height="4" rx="1" fill={muted} opacity="0.3" />
+          <rect x="54" y="68" width="120" height="4" rx="1" fill={muted} opacity="0.2" />
         </svg>
       );
 
@@ -402,6 +679,565 @@ function PatternIllustration({ patternNumber }: { patternNumber: number }) {
           ))}
         </svg>
       );
+
+    /* ===== CATEGORY D — Workspace & Session (20-24) ===== */
+
+    /* 20 — Session History: list with timestamps */
+    case 20:
+      return (
+        <svg {...svgProps}>
+          <rect x="60" y="8" width="200" height="84" rx="6" fill={surfAlt} stroke={border} strokeWidth="0.5" />
+          {[0, 1, 2, 3].map(i => (
+            <g key={i}>
+              <circle cx="80" cy={24 + i * 18} r="3" fill={i === 0 ? accent : border} opacity={i === 0 ? 0.7 : 0.3} />
+              {i < 3 && <line x1="80" y1={27 + i * 18} x2="80" y2={39 + i * 18} stroke={border} strokeWidth="0.5" />}
+              <rect x="92" y={21 + i * 18} width={70 - i * 8} height="4" rx="1" fill={i === 0 ? accent : muted} opacity={i === 0 ? 0.5 : 0.3} />
+              <text x="230" y={26 + i * 18} textAnchor="end" fontSize="6" fill={muted} opacity="0.4">{['2:14 PM', '1:30 PM', '12:45 PM', '11:00 AM'][i]}</text>
+            </g>
+          ))}
+        </svg>
+      );
+
+    /* 21 — Save / Export Conversation: save icon with document */
+    case 21:
+      return (
+        <svg {...svgProps}>
+          {/* Floppy/save icon */}
+          <rect x="110" y="20" width="40" height="40" rx="4" stroke={accent} strokeWidth="2" fill="none" />
+          <rect x="118" y="20" width="24" height="16" rx="0" fill={surfAlt} stroke={accent} strokeWidth="1.5" />
+          <rect x="118" y="42" width="24" height="14" rx="2" fill={accent} opacity="0.15" />
+          {/* Document icon */}
+          <rect x="180" y="24" width="32" height="40" rx="3" stroke={muted} strokeWidth="1.5" fill="none" />
+          <rect x="188" y="34" width="16" height="3" rx="1" fill={muted} opacity="0.3" />
+          <rect x="188" y="42" width="12" height="3" rx="1" fill={muted} opacity="0.3" />
+          <rect x="188" y="50" width="14" height="3" rx="1" fill={muted} opacity="0.3" />
+          {/* Arrow between */}
+          <line x1="156" y1="42" x2="174" y2="42" stroke={accent} strokeWidth="1.5" strokeLinecap="round" />
+          <polyline points="170,38 176,42 170,46" stroke={accent} strokeWidth="1.5" fill="none" strokeLinecap="round" />
+        </svg>
+      );
+
+    /* 22 — Split View / Compare: two columns side by side */
+    case 22:
+      return (
+        <svg {...svgProps}>
+          <rect x="30" y="12" width="120" height="76" rx="6" fill={surfAlt} stroke={accent} strokeWidth="1" />
+          <rect x="42" y="24" width="60" height="4" rx="1" fill={accent} opacity="0.4" />
+          <rect x="42" y="34" width="80" height="4" rx="1" fill={muted} opacity="0.3" />
+          <rect x="42" y="44" width="70" height="4" rx="1" fill={muted} opacity="0.3" />
+          <rect x="170" y="12" width="120" height="76" rx="6" fill={surfAlt} stroke={accent} strokeWidth="1" />
+          <rect x="182" y="24" width="60" height="4" rx="1" fill={accent} opacity="0.4" />
+          <rect x="182" y="34" width="80" height="4" rx="1" fill={muted} opacity="0.3" />
+          <rect x="182" y="44" width="70" height="4" rx="1" fill={muted} opacity="0.3" />
+          {/* Divider */}
+          <line x1="160" y1="18" x2="160" y2="82" stroke={border} strokeWidth="1" strokeDasharray="3,3" />
+        </svg>
+      );
+
+    /* 23 — Fullscreen / Focus Mode: expand arrows */
+    case 23:
+      return (
+        <svg {...svgProps}>
+          <rect x="80" y="20" width="160" height="60" rx="6" fill={surfAlt} stroke={border} strokeWidth="0.5" />
+          <rect x="96" y="36" width="100" height="4" rx="1" fill={muted} opacity="0.3" />
+          <rect x="96" y="46" width="80" height="4" rx="1" fill={muted} opacity="0.2" />
+          <rect x="96" y="56" width="90" height="4" rx="1" fill={muted} opacity="0.2" />
+          {/* Expand arrows at corners */}
+          <polyline points="86,28 80,22 80,32" stroke={accent} strokeWidth="1.5" fill="none" strokeLinecap="round" />
+          <polyline points="234,28 240,22 240,32" stroke={accent} strokeWidth="1.5" fill="none" strokeLinecap="round" />
+          <polyline points="86,72 80,78 80,68" stroke={accent} strokeWidth="1.5" fill="none" strokeLinecap="round" />
+          <polyline points="234,72 240,78 240,68" stroke={accent} strokeWidth="1.5" fill="none" strokeLinecap="round" />
+        </svg>
+      );
+
+    /* 24 — Zoom and Pan: magnifier with +/- */
+    case 24:
+      return (
+        <svg {...svgProps}>
+          <circle cx="140" cy="44" r="24" stroke={accent} strokeWidth="2" fill="none" />
+          <line x1="158" y1="62" x2="176" y2="80" stroke={accent} strokeWidth="2.5" strokeLinecap="round" />
+          {/* Plus inside */}
+          <line x1="132" y1="44" x2="148" y2="44" stroke={accent} strokeWidth="2" strokeLinecap="round" />
+          <line x1="140" y1="36" x2="140" y2="52" stroke={accent} strokeWidth="2" strokeLinecap="round" />
+          {/* Scale indicator */}
+          <rect x="200" y="38" width="60" height="12" rx="3" fill={surfAlt} stroke={border} strokeWidth="1" />
+          <text x="230" y="47" textAnchor="middle" fontSize="7" fill={muted}>150%</text>
+        </svg>
+      );
+
+    /* ===== CATEGORY E — Collaboration (25-29) ===== */
+
+    /* 25 — Share Link: link chain icon */
+    case 25:
+      return (
+        <svg {...svgProps}>
+          {/* Chain link 1 */}
+          <rect x="100" y="30" width="40" height="16" rx="8" stroke={accent} strokeWidth="2" fill="none" transform="rotate(-30 120 38)" />
+          {/* Chain link 2 */}
+          <rect x="136" y="38" width="40" height="16" rx="8" stroke={primary} strokeWidth="2" fill="none" transform="rotate(-30 156 46)" />
+          {/* Share arrow */}
+          <polyline points="200,54 218,36 218,48" stroke={accent} strokeWidth="1.5" fill="none" strokeLinecap="round" />
+          <polyline points="218,36 206,36" stroke={accent} strokeWidth="1.5" fill="none" strokeLinecap="round" />
+        </svg>
+      );
+
+    /* 26 — Share Session: two people with connection */
+    case 26:
+      return (
+        <svg {...svgProps}>
+          {/* Person 1 */}
+          <circle cx="100" cy="36" r="10" stroke={accent} strokeWidth="1.5" fill={accent} opacity="0.15" />
+          <circle cx="100" cy="33" r="4" fill={accent} opacity="0.5" />
+          <path d="M92 42 C92 38, 108 38, 108 42" fill={accent} opacity="0.3" />
+          {/* Person 2 */}
+          <circle cx="220" cy="36" r="10" stroke={primary} strokeWidth="1.5" fill={primary} opacity="0.15" />
+          <circle cx="220" cy="33" r="4" fill={primary} opacity="0.5" />
+          <path d="M212 42 C212 38, 228 38, 228 42" fill={primary} opacity="0.3" />
+          {/* Connection line */}
+          <line x1="112" y1="36" x2="208" y2="36" stroke={border} strokeWidth="1" strokeDasharray="4,3" />
+          {/* Live indicator */}
+          <circle cx="160" cy="36" r="4" fill="#22c55e" />
+          {/* Session label */}
+          <rect x="120" y="58" width="80" height="16" rx="8" fill={surfAlt} stroke={border} strokeWidth="0.5" />
+          <text x="160" y="69" textAnchor="middle" fontSize="7" fill={muted}>Shared</text>
+        </svg>
+      );
+
+    /* 27 — Assign to Teammate: person icon with assignment */
+    case 27:
+      return (
+        <svg {...svgProps}>
+          {/* Card */}
+          <rect x="60" y="14" width="200" height="48" rx="6" fill={surfAlt} stroke={border} strokeWidth="0.5" />
+          <rect x="76" y="26" width="80" height="4" rx="1" fill={muted} opacity="0.4" />
+          <rect x="76" y="36" width="120" height="4" rx="1" fill={muted} opacity="0.3" />
+          {/* Person icon / assignee */}
+          <circle cx="160" cy="78" r="10" fill={accent} opacity="0.15" stroke={accent} strokeWidth="1.5" />
+          <circle cx="160" cy="75" r="3.5" fill={accent} opacity="0.5" />
+          <path d="M153 82 C153 78, 167 78, 167 82" fill={accent} opacity="0.3" />
+          {/* Arrow from card to person */}
+          <line x1="160" y1="62" x2="160" y2="66" stroke={accent} strokeWidth="1.5" strokeLinecap="round" />
+          <polyline points="156,64 160,68 164,64" stroke={accent} strokeWidth="1.5" fill="none" strokeLinecap="round" />
+        </svg>
+      );
+
+    /* 28 — Comment Thread: speech bubbles */
+    case 28:
+      return (
+        <svg {...svgProps}>
+          {/* Bubble 1 */}
+          <rect x="60" y="14" width="120" height="30" rx="8" fill={surfAlt} stroke={accent} strokeWidth="1" />
+          <rect x="74" y="24" width="80" height="4" rx="1" fill={muted} opacity="0.4" />
+          <rect x="74" y="32" width="60" height="4" rx="1" fill={muted} opacity="0.3" />
+          <polygon points="80,44 88,44 76,54" fill={surfAlt} stroke={accent} strokeWidth="1" />
+          {/* Bubble 2 */}
+          <rect x="140" y="52" width="120" height="30" rx="8" fill={surfAlt} stroke={primary} strokeWidth="1" />
+          <rect x="154" y="62" width="80" height="4" rx="1" fill={muted} opacity="0.4" />
+          <rect x="154" y="70" width="50" height="4" rx="1" fill={muted} opacity="0.3" />
+        </svg>
+      );
+
+    /* 29 — Version History: branching timeline */
+    case 29:
+      return (
+        <svg {...svgProps}>
+          {/* Main branch line */}
+          <line x1="100" y1="16" x2="100" y2="84" stroke={accent} strokeWidth="2" />
+          {[0, 1, 2, 3].map(i => (
+            <circle key={i} cx="100" cy={22 + i * 20} r="4" fill={i === 0 ? accent : surfAlt} stroke={accent} strokeWidth="1.5" />
+          ))}
+          {/* Branch */}
+          <line x1="104" y1="42" x2="160" y2="42" stroke={primary} strokeWidth="1.5" />
+          <circle cx="160" cy="42" r="4" fill={primary} opacity="0.3" stroke={primary} strokeWidth="1.5" />
+          {/* Labels */}
+          <rect x="170" y="36" width="80" height="12" rx="3" fill={surfAlt} stroke={border} strokeWidth="0.5" />
+          <text x="176" y="45" fontSize="6" fill={muted}>v2 — Mar 28</text>
+        </svg>
+      );
+
+    /* ===== CATEGORY F — Forms & Input (30-35) ===== */
+
+    /* 30 — Autofill / Suggestions: sparkle on input field */
+    case 30:
+      return (
+        <svg {...svgProps}>
+          <rect x="60" y="30" width="200" height="20" rx="4" stroke={border} strokeWidth="1" fill="none" />
+          <rect x="72" y="38" width="80" height="4" rx="1" fill={muted} opacity="0.2" />
+          {/* Sparkle */}
+          <g transform="translate(240, 26)">
+            <line x1="0" y1="-8" x2="0" y2="8" stroke={accent} strokeWidth="1.5" strokeLinecap="round" />
+            <line x1="-8" y1="0" x2="8" y2="0" stroke={accent} strokeWidth="1.5" strokeLinecap="round" />
+            <line x1="-5" y1="-5" x2="5" y2="5" stroke={accent} strokeWidth="1" strokeLinecap="round" />
+            <line x1="5" y1="-5" x2="-5" y2="5" stroke={accent} strokeWidth="1" strokeLinecap="round" />
+          </g>
+          {/* Suggestion dropdown */}
+          <rect x="60" y="52" width="200" height="30" rx="4" fill={surfAlt} stroke={accent} strokeWidth="0.5" opacity="0.8" />
+          <rect x="72" y="60" width="120" height="4" rx="1" fill={accent} opacity="0.3" />
+          <rect x="72" y="70" width="100" height="4" rx="1" fill={accent} opacity="0.2" />
+        </svg>
+      );
+
+    /* 31 — File Upload: cloud with upload arrow */
+    case 31:
+      return (
+        <svg {...svgProps}>
+          {/* Cloud shape */}
+          <path d="M120 55 C100 55, 95 40, 110 35 C110 22, 130 18, 140 28 C150 20, 170 22, 170 35 C185 35, 185 55, 170 55 Z" stroke={accent} strokeWidth="1.5" fill={surfAlt} />
+          {/* Upload arrow */}
+          <line x1="145" y1="65" x2="145" y2="42" stroke={accent} strokeWidth="2" strokeLinecap="round" />
+          <polyline points="137,48 145,40 153,48" stroke={accent} strokeWidth="2" fill="none" strokeLinecap="round" />
+        </svg>
+      );
+
+    /* 32 — Date Picker: calendar grid */
+    case 32:
+      return (
+        <svg {...svgProps}>
+          <rect x="80" y="8" width="160" height="84" rx="6" fill={surfAlt} stroke={border} strokeWidth="1" />
+          {/* Month header */}
+          <rect x="100" y="14" width="80" height="4" rx="1" fill={muted} opacity="0.4" />
+          {/* Day grid */}
+          {[0, 1, 2, 3].map(row =>
+            [0, 1, 2, 3, 4, 5, 6].map(col => {
+              const x = 90 + col * 20;
+              const y = 28 + row * 16;
+              const isSelected = row === 1 && col === 3;
+              return (
+                <rect key={`${row}-${col}`} x={x} y={y} width="14" height="12" rx={isSelected ? 6 : 2}
+                  fill={isSelected ? accent : 'none'} opacity={isSelected ? 0.3 : 1}
+                  stroke={isSelected ? accent : border} strokeWidth={isSelected ? '1' : '0.3'} />
+              );
+            })
+          )}
+        </svg>
+      );
+
+    /* 33 — Rich Text Editor: toolbar with formatting options */
+    case 33:
+      return (
+        <svg {...svgProps}>
+          <rect x="40" y="10" width="240" height="80" rx="6" fill={surfAlt} stroke={border} strokeWidth="0.5" />
+          {/* Toolbar */}
+          <rect x="40" y="10" width="240" height="18" rx="0" fill={surfAlt} stroke={border} strokeWidth="0.5" />
+          <text x="54" y="23" fontSize="9" fill={muted} fontWeight="bold">B</text>
+          <text x="72" y="23" fontSize="9" fill={muted} fontStyle="italic">I</text>
+          <text x="88" y="23" fontSize="9" fill={muted} textDecoration="underline">U</text>
+          <line x1="100" y1="14" x2="100" y2="24" stroke={border} strokeWidth="0.5" />
+          <rect x="108" y="16" width="16" height="3" rx="1" fill={muted} opacity="0.4" />
+          <rect x="108" y="21" width="12" height="3" rx="1" fill={muted} opacity="0.3" />
+          {/* Text content */}
+          <rect x="54" y="38" width="180" height="4" rx="1" fill={muted} opacity="0.3" />
+          <rect x="54" y="48" width="160" height="4" rx="1" fill={muted} opacity="0.3" />
+          <rect x="54" y="58" width="140" height="4" rx="1" fill={muted} opacity="0.2" />
+          <rect x="54" y="68" width="170" height="4" rx="1" fill={muted} opacity="0.2" />
+        </svg>
+      );
+
+    /* 34 — Inline Validation: check and X on fields */
+    case 34:
+      return (
+        <svg {...svgProps}>
+          {/* Valid field */}
+          <rect x="60" y="16" width="160" height="18" rx="4" stroke="#22c55e" strokeWidth="1.5" fill="none" />
+          <polyline points="228,20 234,28 244,16" stroke="#22c55e" strokeWidth="2" fill="none" strokeLinecap="round" />
+          {/* Invalid field */}
+          <rect x="60" y="44" width="160" height="18" rx="4" stroke="#ef4444" strokeWidth="1.5" fill="none" />
+          <line x1="230" y1="48" x2="242" y2="60" stroke="#ef4444" strokeWidth="2" strokeLinecap="round" />
+          <line x1="242" y1="48" x2="230" y2="60" stroke="#ef4444" strokeWidth="2" strokeLinecap="round" />
+          {/* Error message */}
+          <text x="60" y="76" fontSize="7" fill="#ef4444">This field is required</text>
+        </svg>
+      );
+
+    /* 35 — Field-Level Help: question mark with description */
+    case 35:
+      return (
+        <svg {...svgProps}>
+          {/* Field */}
+          <rect x="60" y="20" width="30" height="4" rx="1" fill={muted} opacity="0.5" />
+          <rect x="60" y="28" width="200" height="18" rx="4" stroke={border} strokeWidth="1" fill="none" />
+          {/* Question mark icon */}
+          <circle cx="270" cy="37" r="8" fill={accent} opacity="0.15" stroke={accent} strokeWidth="1" />
+          <text x="270" y="41" textAnchor="middle" fontSize="10" fill={accent} fontWeight="bold">?</text>
+          {/* Help description below */}
+          <rect x="60" y="52" width="200" height="24" rx="4" fill={surfAlt} stroke={border} strokeWidth="0.5" />
+          <rect x="72" y="60" width="160" height="3" rx="1" fill={muted} opacity="0.3" />
+          <rect x="72" y="67" width="120" height="3" rx="1" fill={muted} opacity="0.2" />
+        </svg>
+      );
+
+    /* ===== CATEGORY G — Feedback & Status (36-41) ===== */
+
+    /* 36 — Loading Skeleton: shimmer placeholder bars */
+    case 36:
+      return (
+        <svg {...svgProps}>
+          <rect x="40" y="12" width="240" height="76" rx="6" fill={surfAlt} stroke={border} strokeWidth="0.5" />
+          {/* Skeleton bars with gradient-like opacity */}
+          <rect x="56" y="24" width="120" height="8" rx="4" fill={muted} opacity="0.15" />
+          <rect x="56" y="40" width="200" height="6" rx="3" fill={muted} opacity="0.1" />
+          <rect x="56" y="52" width="180" height="6" rx="3" fill={muted} opacity="0.1" />
+          <rect x="56" y="64" width="140" height="6" rx="3" fill={muted} opacity="0.08" />
+          {/* Shimmer line */}
+          <line x1="120" y1="18" x2="120" y2="82" stroke={accent} strokeWidth="0.5" opacity="0.15" />
+        </svg>
+      );
+
+    /* 37 — Progress Indicator: progress bar */
+    case 37:
+      return (
+        <svg {...svgProps}>
+          {/* Track */}
+          <rect x="40" y="42" width="240" height="12" rx="6" fill={surfAlt} stroke={border} strokeWidth="0.5" />
+          {/* Fill */}
+          <rect x="40" y="42" width="156" height="12" rx="6" fill={accent} opacity="0.4" />
+          {/* Percentage */}
+          <text x="160" y="68" textAnchor="middle" fontSize="10" fill={accent}>65%</text>
+          {/* Label */}
+          <text x="160" y="34" textAnchor="middle" fontSize="7" fill={muted}>Exporting candidates...</text>
+        </svg>
+      );
+
+    /* 38 — Error State: X circle with error card */
+    case 38:
+      return (
+        <svg {...svgProps}>
+          <rect x="60" y="12" width="200" height="72" rx="8" fill={surfAlt} stroke="#ef4444" strokeWidth="1.5" />
+          {/* X circle */}
+          <circle cx="160" cy="36" r="12" stroke="#ef4444" strokeWidth="2" fill="#ef4444" opacity="0.1" />
+          <line x1="154" y1="30" x2="166" y2="42" stroke="#ef4444" strokeWidth="2" strokeLinecap="round" />
+          <line x1="166" y1="30" x2="154" y2="42" stroke="#ef4444" strokeWidth="2" strokeLinecap="round" />
+          {/* Error text */}
+          <rect x="100" y="56" width="120" height="4" rx="1" fill={muted} opacity="0.4" />
+          {/* Retry button */}
+          <rect x="128" y="66" width="64" height="14" rx="4" fill="#ef4444" opacity="0.15" stroke="#ef4444" strokeWidth="1" />
+          <text x="160" y="76" textAnchor="middle" fontSize="7" fill="#ef4444">Retry</text>
+        </svg>
+      );
+
+    /* 39 — Success Confirmation: check circle */
+    case 39:
+      return (
+        <svg {...svgProps}>
+          <rect x="60" y="12" width="200" height="72" rx="8" fill={surfAlt} stroke="#22c55e" strokeWidth="1.5" />
+          {/* Check circle */}
+          <circle cx="160" cy="38" r="14" stroke="#22c55e" strokeWidth="2" fill="#22c55e" opacity="0.1" />
+          <polyline points="150,38 157,46 172,32" stroke="#22c55e" strokeWidth="2.5" fill="none" strokeLinecap="round" />
+          {/* Success text */}
+          <rect x="110" y="60" width="100" height="4" rx="1" fill={muted} opacity="0.4" />
+          {/* Undo link */}
+          <text x="160" y="76" textAnchor="middle" fontSize="7" fill={accent}>Undo?</text>
+        </svg>
+      );
+
+    /* 40 — AI Thinking / Reasoning: animated thinking dots with steps */
+    case 40:
+      return (
+        <svg {...svgProps}>
+          <rect x="40" y="12" width="240" height="76" rx="6" fill={surfAlt} stroke={border} strokeWidth="0.5" />
+          {/* Steps */}
+          {['Searching...', 'Fetching 3 profiles...', 'Generating...'].map((label, i) => {
+            const done = i < 2;
+            return (
+              <g key={i}>
+                <circle cx="60" cy={28 + i * 22} r="4" fill={done ? accent : 'none'} stroke={done ? accent : border} strokeWidth="1.5" opacity={done ? 0.5 : 1} />
+                {done && <polyline points={`57,${28 + i * 22} 59,${30 + i * 22} 63,${26 + i * 22}`} stroke={done ? accent : muted} strokeWidth="1.5" fill="none" strokeLinecap="round" />}
+                <text x="72" y={31 + i * 22} fontSize="7" fill={done ? accent : muted} opacity={done ? 0.7 : 0.4}>{label}</text>
+              </g>
+            );
+          })}
+          {/* Thinking dots */}
+          {[0, 1, 2].map(i => (
+            <circle key={i} cx={230 + i * 10} cy="72" r="2.5" fill={accent} opacity={0.3 + i * 0.2} />
+          ))}
+        </svg>
+      );
+
+    /* 41 — Rate Limit / Quota Warning: clock with quota bar */
+    case 41:
+      return (
+        <svg {...svgProps}>
+          {/* Clock */}
+          <circle cx="100" cy="50" r="20" stroke={accent} strokeWidth="2" fill="none" />
+          <line x1="100" y1="50" x2="100" y2="38" stroke={accent} strokeWidth="1.5" strokeLinecap="round" />
+          <line x1="100" y1="50" x2="110" y2="50" stroke={accent} strokeWidth="1.5" strokeLinecap="round" />
+          {/* Quota bar */}
+          <rect x="150" y="38" width="120" height="10" rx="5" fill={surfAlt} stroke={border} strokeWidth="0.5" />
+          <rect x="150" y="38" width="100" height="10" rx="5" fill="#eab308" opacity="0.4" />
+          <text x="210" y="60" textAnchor="middle" fontSize="7" fill="#eab308">80% used</text>
+        </svg>
+      );
+
+    /* ===== CATEGORY H — Accessibility & Orientation (42-46) ===== */
+
+    /* 42 — Spatial Orientation: compass icon */
+    case 42:
+      return (
+        <svg {...svgProps}>
+          {/* Compass circle */}
+          <circle cx="160" cy="50" r="28" stroke={accent} strokeWidth="2" fill="none" />
+          {/* N/S/E/W */}
+          <text x="160" y="28" textAnchor="middle" fontSize="8" fill={accent} fontWeight="bold">N</text>
+          <text x="160" y="82" textAnchor="middle" fontSize="8" fill={muted}>S</text>
+          <text x="194" y="54" textAnchor="middle" fontSize="8" fill={muted}>E</text>
+          <text x="126" y="54" textAnchor="middle" fontSize="8" fill={muted}>W</text>
+          {/* Compass needle */}
+          <polygon points="160,34 155,50 160,46 165,50" fill={accent} opacity="0.5" />
+          <polygon points="160,66 155,50 160,54 165,50" fill={muted} opacity="0.3" />
+        </svg>
+      );
+
+    /* 43 — Landmark Navigation: brackets with region labels */
+    case 43:
+      return (
+        <svg {...svgProps}>
+          {/* Regions as labeled brackets */}
+          {[
+            { x: 20, w: 70, label: 'Left panel' },
+            { x: 100, w: 120, label: 'AI output' },
+            { x: 230, w: 70, label: 'Right panel' },
+          ].map((r, i) => (
+            <g key={i}>
+              <rect x={r.x} y="20" width={r.w} height="50" rx="4" fill={surfAlt} stroke={i === 1 ? accent : border} strokeWidth={i === 1 ? '1.5' : '1'} strokeDasharray={i === 1 ? 'none' : '4,3'} />
+              <text x={r.x + r.w / 2} y="50" textAnchor="middle" fontSize="7" fill={i === 1 ? accent : muted}>{r.label}</text>
+            </g>
+          ))}
+          {/* Bottom bar */}
+          <rect x="20" y="76" width="280" height="14" rx="3" fill={surfAlt} stroke={border} strokeWidth="0.5" />
+          <text x="160" y="86" textAnchor="middle" fontSize="6" fill={muted}>Control center</text>
+        </svg>
+      );
+
+    /* 44 — Reading Mode: simplified single-column text lines */
+    case 44:
+      return (
+        <svg {...svgProps}>
+          <rect x="80" y="8" width="160" height="84" rx="6" fill={surfAlt} stroke={accent} strokeWidth="1" />
+          {[0, 1, 2, 3, 4, 5].map(i => (
+            <rect key={i} x="100" y={20 + i * 12} width={120 - (i % 3) * 16} height="4" rx="1" fill={muted} opacity={0.4 - i * 0.04} />
+          ))}
+        </svg>
+      );
+
+    /* 45 — Focus Indicator: element with visible focus ring */
+    case 45:
+      return (
+        <svg {...svgProps}>
+          {/* Button without focus */}
+          <rect x="40" y="36" width="80" height="28" rx="6" fill={surfAlt} stroke={border} strokeWidth="1" />
+          <rect x="56" y="47" width="48" height="4" rx="1" fill={muted} opacity="0.3" />
+          {/* Button with focus ring */}
+          <rect x="180" y="36" width="80" height="28" rx="6" fill={surfAlt} stroke={accent} strokeWidth="1.5" />
+          <rect x="176" y="32" width="88" height="36" rx="9" stroke={accent} strokeWidth="2" strokeDasharray="none" fill="none" opacity="0.5" />
+          <rect x="196" y="47" width="48" height="4" rx="1" fill={accent} opacity="0.5" />
+        </svg>
+      );
+
+    /* 46 — Reduced Motion: motion toggle icon */
+    case 46:
+      return (
+        <svg {...svgProps}>
+          {/* Motion waves (crossed out) */}
+          <path d="M110 30 C120 20, 120 60, 110 50" stroke={muted} strokeWidth="1.5" fill="none" />
+          <path d="M120 26 C134 16, 134 64, 120 54" stroke={muted} strokeWidth="1.5" fill="none" />
+          <path d="M130 22 C148 10, 148 70, 130 58" stroke={muted} strokeWidth="1.5" fill="none" />
+          {/* Strike-through */}
+          <line x1="100" y1="60" x2="150" y2="20" stroke={accent} strokeWidth="2" strokeLinecap="round" />
+          {/* Label */}
+          <text x="200" y="44" textAnchor="middle" fontSize="8" fill={muted}>prefers-</text>
+          <text x="200" y="56" textAnchor="middle" fontSize="8" fill={accent}>reduced-motion</text>
+        </svg>
+      );
+
+    /* ===== CATEGORY I — Settings & Preferences (47-50) ===== */
+
+    /* 47 — User Preferences Panel: panel with toggles */
+    case 47:
+      return (
+        <svg {...svgProps}>
+          <rect x="60" y="8" width="200" height="84" rx="6" fill={surfAlt} stroke={border} strokeWidth="0.5" />
+          <text x="160" y="22" textAnchor="middle" fontSize="8" fill={primary} fontWeight="600">Preferences</text>
+          {[0, 1, 2].map(i => {
+            const y = 32 + i * 20;
+            const on = i !== 1;
+            return (
+              <g key={i}>
+                <rect x="76" y={y} width="100" height="4" rx="1" fill={muted} opacity="0.4" />
+                <rect x="210" y={y - 3} width="24" height="12" rx="6" fill={on ? accent : border} opacity={on ? 0.4 : 0.2} />
+                <circle cx={on ? 228 : 216} cy={y + 3} r="4.5" fill={on ? accent : muted} opacity={on ? 0.8 : 0.4} />
+              </g>
+            );
+          })}
+        </svg>
+      );
+
+    /* 48 — Theme Toggle: sun and moon */
+    case 48:
+      return (
+        <svg {...svgProps}>
+          {/* Sun */}
+          <circle cx="110" cy="50" r="14" fill={accent} opacity="0.2" stroke={accent} strokeWidth="1.5" />
+          {[0, 1, 2, 3, 4, 5, 6, 7].map(i => {
+            const angle = (i * 45) * Math.PI / 180;
+            const x1 = 110 + Math.cos(angle) * 20;
+            const y1 = 50 + Math.sin(angle) * 20;
+            const x2 = 110 + Math.cos(angle) * 24;
+            const y2 = 50 + Math.sin(angle) * 24;
+            return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke={accent} strokeWidth="1.5" strokeLinecap="round" />;
+          })}
+          {/* Divider */}
+          <line x1="160" y1="30" x2="160" y2="70" stroke={border} strokeWidth="1" />
+          {/* Moon */}
+          <circle cx="210" cy="50" r="14" fill={primary} opacity="0.2" stroke={primary} strokeWidth="1.5" />
+          <circle cx="220" cy="42" r="12" fill={surfAlt} />
+        </svg>
+      );
+
+    /* 49 — Notification Preferences: bell with settings */
+    case 49:
+      return (
+        <svg {...svgProps}>
+          {/* Bell */}
+          <path d="M150 24 C150 16, 170 16, 170 24 L172 44 L148 44 Z" stroke={accent} strokeWidth="1.5" fill={accent} opacity="0.15" />
+          <circle cx="160" cy="48" r="3" fill={accent} opacity="0.4" />
+          <line x1="146" y1="44" x2="174" y2="44" stroke={accent} strokeWidth="1.5" strokeLinecap="round" />
+          {/* Settings toggles */}
+          {[0, 1, 2].map(i => {
+            const y = 58 + i * 14;
+            const on = i !== 2;
+            return (
+              <g key={i}>
+                <rect x="100" y={y} width="50" height="3" rx="1" fill={muted} opacity="0.3" />
+                <rect x="200" y={y - 2} width="20" height="8" rx="4" fill={on ? accent : border} opacity={on ? 0.4 : 0.2} />
+                <circle cx={on ? 216 : 204} cy={y + 2} r="3" fill={on ? accent : muted} opacity={on ? 0.8 : 0.4} />
+              </g>
+            );
+          })}
+        </svg>
+      );
+
+    /* 50 — AI Behavior Settings: slider controls */
+    case 50:
+      return (
+        <svg {...svgProps}>
+          <rect x="60" y="8" width="200" height="84" rx="6" fill={surfAlt} stroke={border} strokeWidth="0.5" />
+          <text x="160" y="22" textAnchor="middle" fontSize="7" fill={primary} fontWeight="600">AI Behavior</text>
+          {['Verbosity', 'Format', 'Transparency'].map((label, i) => {
+            const y = 34 + i * 20;
+            const pos = [0.7, 0.4, 0.9][i];
+            return (
+              <g key={i}>
+                <text x="76" y={y + 3} fontSize="6" fill={muted}>{label}</text>
+                <rect x="140" y={y} width="100" height="4" rx="2" fill={border} opacity="0.3" />
+                <rect x="140" y={y} width={100 * pos} height="4" rx="2" fill={accent} opacity="0.4" />
+                <circle cx={140 + 100 * pos} cy={y + 2} r="5" fill={accent} opacity="0.7" stroke={accent} strokeWidth="1" />
+              </g>
+            );
+          })}
+        </svg>
+      );
+
+    /* ===== CATEGORY J — AI-Native (51-55) ===== */
 
     /* 51 — Prompt Suggestion: search dropdown vs AI suggestion */
     case 51:
@@ -471,6 +1307,47 @@ function PatternIllustration({ patternNumber }: { patternNumber: number }) {
         </svg>
       );
 
+    /* 54 — Source Attribution: numbered superscripts with citations */
+    case 54:
+      return (
+        <svg {...svgProps}>
+          <rect x="40" y="10" width="240" height="50" rx="6" fill={surfAlt} stroke={border} strokeWidth="0.5" />
+          {/* Text with superscript citations */}
+          <rect x="56" y="22" width="100" height="4" rx="1" fill={muted} opacity="0.4" />
+          <text x="162" y="24" fontSize="6" fill={accent} fontWeight="bold">1</text>
+          <rect x="56" y="32" width="140" height="4" rx="1" fill={muted} opacity="0.3" />
+          <text x="202" y="34" fontSize="6" fill={accent} fontWeight="bold">2</text>
+          <rect x="56" y="42" width="80" height="4" rx="1" fill={muted} opacity="0.3" />
+          {/* Sources panel */}
+          <rect x="40" y="64" width="240" height="28" rx="4" fill={surfAlt} stroke={accent} strokeWidth="0.5" opacity="0.8" />
+          <text x="52" y="76" fontSize="6" fill={accent} fontWeight="bold">1</text>
+          <rect x="62" y="72" width="100" height="3" rx="1" fill={muted} opacity="0.3" />
+          <text x="52" y="86" fontSize="6" fill={accent} fontWeight="bold">2</text>
+          <rect x="62" y="82" width="80" height="3" rx="1" fill={muted} opacity="0.3" />
+        </svg>
+      );
+
+    /* 55 — Clarifying Question: question bubble with option chips */
+    case 55:
+      return (
+        <svg {...svgProps}>
+          {/* Question bubble */}
+          <rect x="40" y="8" width="240" height="36" rx="8" fill={surfAlt} stroke={accent} strokeWidth="1" />
+          <text x="60" y="22" fontSize="7" fill={primary}>Which did you mean?</text>
+          <rect x="60" y="28" width="160" height="4" rx="1" fill={muted} opacity="0.3" />
+          {/* Option chips */}
+          <rect x="60" y="52" width="80" height="18" rx="9" fill={accent} opacity="0.15" stroke={accent} strokeWidth="0.8" />
+          <text x="100" y="64" textAnchor="middle" fontSize="7" fill={accent}>Option A</text>
+          <rect x="150" y="52" width="80" height="18" rx="9" fill={accent} opacity="0.15" stroke={accent} strokeWidth="0.8" />
+          <text x="190" y="64" textAnchor="middle" fontSize="7" fill={accent}>Option B</text>
+          {/* Free text */}
+          <rect x="60" y="78" width="170" height="14" rx="7" stroke={border} strokeWidth="1" fill="none" />
+          <text x="72" y="88" fontSize="6" fill={muted}>Or type your own...</text>
+        </svg>
+      );
+
+    /* ===== CATEGORY K — Trust & Safety (56-60) ===== */
+
     /* 56 — Sensitive Action: generic confirm vs detailed confirmation */
     case 56:
       return (
@@ -496,6 +1373,41 @@ function PatternIllustration({ patternNumber }: { patternNumber: number }) {
         </svg>
       );
 
+    /* 57 — Audit Log: list with timestamps */
+    case 57:
+      return (
+        <svg {...svgProps}>
+          <rect x="40" y="8" width="240" height="84" rx="6" fill={surfAlt} stroke={border} strokeWidth="0.5" />
+          <text x="160" y="22" textAnchor="middle" fontSize="7" fill={primary} fontWeight="600">Audit Log</text>
+          {[0, 1, 2, 3].map(i => (
+            <g key={i}>
+              <text x="56" y={38 + i * 16} fontSize="6" fill={muted} opacity="0.5">{['14:12', '14:10', '13:55', '13:40'][i]}</text>
+              <rect x="90" y={33 + i * 16} width={120 - i * 10} height="4" rx="1" fill={i === 0 ? accent : muted} opacity={i === 0 ? 0.5 : 0.3} />
+              <circle cx="260" cy={36 + i * 16} r="3" fill={i === 0 ? accent : border} opacity={i === 0 ? 0.5 : 0.2} />
+            </g>
+          ))}
+        </svg>
+      );
+
+    /* 58 — Data Permission: lock/unlock indicator */
+    case 58:
+      return (
+        <svg {...svgProps}>
+          {/* Locked */}
+          <rect x="66" y="44" width="28" height="22" rx="4" fill={muted} opacity="0.15" stroke={muted} strokeWidth="1.5" />
+          <path d="M72 44 L72 36 C72 28, 88 28, 88 36 L88 44" stroke={muted} strokeWidth="1.5" fill="none" />
+          <circle cx="80" cy="54" r="2" fill={muted} />
+          <text x="80" y="80" textAnchor="middle" fontSize="7" fill={muted}>Read</text>
+          {/* Unlocked */}
+          <rect x="206" y="44" width="28" height="22" rx="4" fill={accent} opacity="0.15" stroke={accent} strokeWidth="1.5" />
+          <path d="M212 44 L212 36 C212 28, 228 28, 228 36 L228 32" stroke={accent} strokeWidth="1.5" fill="none" />
+          <circle cx="220" cy="54" r="2" fill={accent} />
+          <text x="220" y="80" textAnchor="middle" fontSize="7" fill={accent}>Read+Write</text>
+          {/* Divider */}
+          <line x1="160" y1="24" x2="160" y2="76" stroke={border} strokeWidth="0.5" strokeDasharray="3,3" />
+        </svg>
+      );
+
     /* 59 — Hallucination: warning badge on response card */
     case 59:
       return (
@@ -517,6 +1429,31 @@ function PatternIllustration({ patternNumber }: { patternNumber: number }) {
         </svg>
       );
 
+    /* 60 — Consent Gate: checkbox list with confirm */
+    case 60:
+      return (
+        <svg {...svgProps}>
+          <rect x="60" y="8" width="200" height="84" rx="8" fill={surfAlt} stroke={accent} strokeWidth="1" />
+          <text x="160" y="22" textAnchor="middle" fontSize="7" fill={primary} fontWeight="600">Consent Required</text>
+          {[0, 1, 2].map(i => {
+            const y = 30 + i * 16;
+            const checked = i < 2;
+            return (
+              <g key={i}>
+                <rect x="76" y={y} width="12" height="12" rx="2" fill={checked ? accent : 'none'} opacity={checked ? 0.2 : 1} stroke={checked ? accent : border} strokeWidth="1" />
+                {checked && <polyline points={`79,${y + 6} 81,${y + 9} 85,${y + 3}`} stroke={accent} strokeWidth="1.5" fill="none" strokeLinecap="round" />}
+                <rect x="96" y={y + 3} width={80 + i * 10} height="4" rx="1" fill={muted} opacity="0.4" />
+              </g>
+            );
+          })}
+          {/* Confirm button */}
+          <rect x="120" y="76" width="80" height="14" rx="4" fill={accent} opacity="0.5" />
+          <text x="160" y="86" textAnchor="middle" fontSize="7" fill="white">Confirm</text>
+        </svg>
+      );
+
+    /* ===== CATEGORY L — Multimodal Input (61-64) ===== */
+
     /* 61 — Voice Input: waveform visualization */
     case 61:
       return (
@@ -532,6 +1469,180 @@ function PatternIllustration({ patternNumber }: { patternNumber: number }) {
             const x = 64 + i * 14;
             return <rect key={i} x={x} y={48 - h / 2} width="6" height={h} rx="3" fill={accent} opacity={0.3 + (h / 28) * 0.5} />;
           })}
+        </svg>
+      );
+
+    /* 62 — Image Upload as Prompt Context: image icon with upload arrow */
+    case 62:
+      return (
+        <svg {...svgProps}>
+          {/* Image frame */}
+          <rect x="80" y="14" width="80" height="60" rx="6" stroke={accent} strokeWidth="1.5" fill={surfAlt} />
+          {/* Mountain/landscape icon */}
+          <polygon points="90,60 110,38 125,52 135,42 150,60" stroke={accent} strokeWidth="1" fill={accent} opacity="0.15" />
+          <circle cx="100" cy="30" r="6" fill={accent} opacity="0.3" />
+          {/* Upload arrow */}
+          <line x1="200" y1="64" x2="200" y2="30" stroke={accent} strokeWidth="2" strokeLinecap="round" />
+          <polyline points="190,40 200,28 210,40" stroke={accent} strokeWidth="2" fill="none" strokeLinecap="round" />
+          {/* Prompt bar hint */}
+          <rect x="80" y="80" width="160" height="12" rx="6" fill={surfAlt} stroke={border} strokeWidth="0.5" />
+        </svg>
+      );
+
+    /* 63 — Screen Region Reference: crosshair on screen */
+    case 63:
+      return (
+        <svg {...svgProps}>
+          {/* Screen */}
+          <rect x="60" y="10" width="200" height="70" rx="6" fill={surfAlt} stroke={border} strokeWidth="1" />
+          {/* Content blocks */}
+          <rect x="76" y="22" width="80" height="20" rx="3" fill={muted} opacity="0.1" stroke={border} strokeWidth="0.5" />
+          <rect x="168" y="22" width="76" height="20" rx="3" fill={muted} opacity="0.1" stroke={border} strokeWidth="0.5" />
+          <rect x="76" y="50" width="168" height="20" rx="3" fill={muted} opacity="0.1" stroke={border} strokeWidth="0.5" />
+          {/* Crosshair */}
+          <line x1="160" y1="28" x2="160" y2="48" stroke={accent} strokeWidth="1.5" />
+          <line x1="150" y1="38" x2="170" y2="38" stroke={accent} strokeWidth="1.5" />
+          <circle cx="160" cy="38" r="8" stroke={accent} strokeWidth="1.5" fill={accent} opacity="0.1" />
+          {/* Selection highlight */}
+          <rect x="146" y="22" width="30" height="20" rx="2" stroke={accent} strokeWidth="1.5" fill={accent} opacity="0.08" strokeDasharray="3,2" />
+        </svg>
+      );
+
+    /* 64 — Drag to Prompt: card dragged to input bar */
+    case 64:
+      return (
+        <svg {...svgProps}>
+          {/* Card being dragged */}
+          <rect x="60" y="10" width="80" height="36" rx="6" fill={surfAlt} stroke={accent} strokeWidth="1.5" opacity="0.8" />
+          <rect x="72" y="20" width="50" height="4" rx="1" fill={accent} opacity="0.4" />
+          <rect x="72" y="28" width="40" height="4" rx="1" fill={muted} opacity="0.3" />
+          {/* Drag arrow */}
+          <path d="M120 50 C140 60, 150 70, 160 76" stroke={accent} strokeWidth="1.5" fill="none" strokeDasharray="4,3" />
+          <polyline points="156,72 162,78 154,78" stroke={accent} strokeWidth="1.5" fill="none" strokeLinecap="round" />
+          {/* Prompt bar */}
+          <rect x="80" y="76" width="200" height="16" rx="8" fill={surfAlt} stroke={accent} strokeWidth="1" />
+          {/* Reference chip in prompt */}
+          <rect x="90" y="79" width="50" height="10" rx="5" fill={accent} opacity="0.2" stroke={accent} strokeWidth="0.5" />
+          <text x="115" y="87" textAnchor="middle" fontSize="5" fill={accent}>Maria S.</text>
+        </svg>
+      );
+
+    /* ===== CATEGORY M — Mobile (65-71) ===== */
+
+    /* 65 — Swipe to Dismiss: card with arrow gesture */
+    case 65:
+      return (
+        <svg {...svgProps}>
+          {/* Card */}
+          <rect x="80" y="20" width="160" height="40" rx="6" fill={surfAlt} stroke={border} strokeWidth="1" />
+          <rect x="96" y="32" width="80" height="4" rx="1" fill={muted} opacity="0.4" />
+          <rect x="96" y="42" width="60" height="4" rx="1" fill={muted} opacity="0.3" />
+          {/* Swipe arrow */}
+          <line x1="240" y1="40" x2="280" y2="40" stroke={accent} strokeWidth="2" strokeLinecap="round" />
+          <polyline points="272,34 282,40 272,46" stroke={accent} strokeWidth="2" fill="none" strokeLinecap="round" />
+          {/* Ghost card fading */}
+          <rect x="130" y="20" width="160" height="40" rx="6" stroke={accent} strokeWidth="0.5" fill="none" opacity="0.2" strokeDasharray="4,3" />
+          {/* Dismiss label */}
+          <text x="160" y="78" textAnchor="middle" fontSize="7" fill={muted}>Swipe to dismiss</text>
+        </svg>
+      );
+
+    /* 66 — Long Press Context Menu: card with action sheet */
+    case 66:
+      return (
+        <svg {...svgProps}>
+          {/* Card */}
+          <rect x="80" y="8" width="160" height="30" rx="6" fill={surfAlt} stroke={border} strokeWidth="1" />
+          <rect x="96" y="18" width="80" height="4" rx="1" fill={muted} opacity="0.4" />
+          <rect x="96" y="26" width="60" height="4" rx="1" fill={muted} opacity="0.3" />
+          {/* Long press indicator */}
+          <circle cx="260" cy="23" r="6" fill={accent} opacity="0.15" stroke={accent} strokeWidth="1" />
+          <circle cx="260" cy="23" r="2" fill={accent} opacity="0.4" />
+          {/* Action sheet below */}
+          <rect x="80" y="44" width="160" height="48" rx="6" fill={surfAlt} stroke={accent} strokeWidth="1" />
+          {['Pin', 'Share', 'Delete'].map((label, i) => (
+            <g key={i}>
+              <rect x="88" y={50 + i * 14} width="144" height="10" rx="3" fill={i === 0 ? accent : 'none'} opacity={i === 0 ? 0.1 : 1} />
+              <text x="160" y={58 + i * 14} textAnchor="middle" fontSize="7" fill={i === 2 ? '#ef4444' : (i === 0 ? accent : muted)}>{label}</text>
+            </g>
+          ))}
+        </svg>
+      );
+
+    /* 67 — Bottom Sheet Snap Points: panel with three snap lines */
+    case 67:
+      return (
+        <svg {...svgProps}>
+          {/* Phone frame */}
+          <rect x="100" y="4" width="120" height="92" rx="8" fill={surfAlt} stroke={border} strokeWidth="1" />
+          {/* Bottom sheet */}
+          <rect x="100" y="40" width="120" height="56" rx="8" fill={surfAlt} stroke={accent} strokeWidth="1.5" />
+          {/* Handle */}
+          <rect x="148" y="44" width="24" height="3" rx="1.5" fill={accent} opacity="0.4" />
+          {/* Content lines */}
+          <rect x="116" y="54" width="80" height="4" rx="1" fill={muted} opacity="0.3" />
+          <rect x="116" y="64" width="60" height="4" rx="1" fill={muted} opacity="0.2" />
+          <rect x="116" y="74" width="70" height="4" rx="1" fill={muted} opacity="0.2" />
+          {/* Snap indicators */}
+          {[36, 56, 80].map((y, i) => (
+            <line key={i} x1="226" y1={y} x2="240" y2={y} stroke={accent} strokeWidth="1" opacity={0.3 + i * 0.2} strokeDasharray="2,2" />
+          ))}
+        </svg>
+      );
+
+    /* 68 — Pull to Refresh: down arrow with refresh circle */
+    case 68:
+      return (
+        <svg {...svgProps}>
+          {/* Pull arrow */}
+          <line x1="160" y1="10" x2="160" y2="36" stroke={accent} strokeWidth="2" strokeLinecap="round" />
+          <polyline points="152,28 160,38 168,28" stroke={accent} strokeWidth="2" fill="none" strokeLinecap="round" />
+          {/* Refresh circle */}
+          <path d="M148 50 A16 16 0 1 1 172 50" stroke={accent} strokeWidth="2" fill="none" strokeLinecap="round" />
+          <polyline points="172,44 172,52 164,52" stroke={accent} strokeWidth="2" fill="none" strokeLinecap="round" />
+          {/* Content below */}
+          <rect x="100" y="72" width="120" height="4" rx="1" fill={muted} opacity="0.2" />
+          <rect x="110" y="82" width="100" height="4" rx="1" fill={muted} opacity="0.15" />
+        </svg>
+      );
+
+    /* 69 — Haptic Feedback: phone with vibration lines */
+    case 69:
+      return (
+        <svg {...svgProps}>
+          {/* Phone */}
+          <rect x="130" y="12" width="60" height="76" rx="8" fill={surfAlt} stroke={border} strokeWidth="1.5" />
+          <rect x="148" y="74" width="24" height="3" rx="1.5" fill={border} opacity="0.3" />
+          {/* Screen content */}
+          <rect x="138" y="24" width="44" height="4" rx="1" fill={muted} opacity="0.3" />
+          <rect x="138" y="34" width="36" height="4" rx="1" fill={muted} opacity="0.2" />
+          {/* Vibration lines left */}
+          <path d="M122 30 C118 36, 118 52, 122 58" stroke={accent} strokeWidth="1.5" fill="none" strokeLinecap="round" />
+          <path d="M114 24 C108 34, 108 54, 114 64" stroke={accent} strokeWidth="1" fill="none" opacity="0.5" strokeLinecap="round" />
+          {/* Vibration lines right */}
+          <path d="M198 30 C202 36, 202 52, 198 58" stroke={accent} strokeWidth="1.5" fill="none" strokeLinecap="round" />
+          <path d="M206 24 C212 34, 212 54, 206 64" stroke={accent} strokeWidth="1" fill="none" opacity="0.5" strokeLinecap="round" />
+        </svg>
+      );
+
+    /* 70 — Offline Mode: cloud with X and cached data */
+    case 70:
+      return (
+        <svg {...svgProps}>
+          {/* Cloud shape */}
+          <path d="M110 50 C90 50, 85 35, 100 30 C100 18, 120 14, 130 24 C140 16, 160 18, 160 30 C175 30, 175 50, 160 50 Z" stroke={muted} strokeWidth="1.5" fill={surfAlt} />
+          {/* X on cloud */}
+          <line x1="125" y1="32" x2="145" y2="46" stroke="#ef4444" strokeWidth="2" strokeLinecap="round" />
+          <line x1="145" y1="32" x2="125" y2="46" stroke="#ef4444" strokeWidth="2" strokeLinecap="round" />
+          {/* Cached data lines */}
+          <rect x="190" y="22" width="80" height="10" rx="3" fill={surfAlt} stroke={border} strokeWidth="0.5" />
+          <rect x="196" y="25" width="40" height="3" rx="1" fill={muted} opacity="0.3" />
+          <rect x="190" y="38" width="80" height="10" rx="3" fill={surfAlt} stroke={border} strokeWidth="0.5" />
+          <rect x="196" y="41" width="50" height="3" rx="1" fill={muted} opacity="0.3" />
+          {/* Cached label */}
+          <text x="230" y="62" textAnchor="middle" fontSize="6" fill={muted}>Cached</text>
+          {/* Offline label */}
+          <text x="135" y="66" textAnchor="middle" fontSize="7" fill="#ef4444">Offline</text>
         </svg>
       );
 
@@ -559,6 +1670,7 @@ function PatternIllustration({ patternNumber }: { patternNumber: number }) {
       return null;
   }
 }
+
 
 /* ---------------------------------------------------------------------------
  * Pattern Card — individual expandable pattern
