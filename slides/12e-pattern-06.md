@@ -1,7 +1,5 @@
 # Breadcrumb
 
-> Pattern 6 · Navigation
-
 **Today:** Shows current location in a navigation hierarchy. Helps users understand where they are in a page structure.
 
 **In the new model:** Replaced by the response history TOC in the left panel. The user did not navigate here — they asked. Their location is defined by what they asked, not where they clicked.

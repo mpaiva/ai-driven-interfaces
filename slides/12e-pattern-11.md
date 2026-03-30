@@ -1,7 +1,5 @@
 # Follow-Up Chips
 
-> Pattern 11 · AI-Native
-
 **Today:** No equivalent. Chatbots sometimes offer "did you mean?" after failures, but there is no proactive follow-up.
 
 **In the new model:** After each response, three to five context-aware follow-up chips appear. After showing open requisitions: "filter by department," "show applications for the senior role."

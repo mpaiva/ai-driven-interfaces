@@ -1,7 +1,5 @@
 # Multi-Step Wizard
 
-> Pattern 3 · Established
-
 **Today:** Wizards are reached through deep navigation. Full-page flows discard application context entirely.
 
 **In the new model:** "Onboard a new employee" opens the wizard over the canvas. A minimize button collapses it to the bottom bar so the user can reference other data mid-flow.

@@ -1,7 +1,5 @@
 # Voice Input
 
-> Pattern 16 · Multimodal
-
 **Today:** Voice dictation converts speech to text in a form field. Passive transcription that stops after one utterance.
 
 **In the new model:** An active voice surface with live waveform, real-time transcript, and ability to correct before submitting. Supports slash commands and prompt history.

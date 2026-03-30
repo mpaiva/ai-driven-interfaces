@@ -1,7 +1,5 @@
 # Confidence & Hallucination Signals
 
-> Patterns 12 + 15 · AI-Native + Trust & Safety
-
 **Today:** Databases return results without communicating uncertainty. Or worse, generic disclaimers appear on every response until users learn to ignore them.
 
 **In the new model:** Every response carries a trust signal. Verified data says so. Inferred reasoning says so. And when the AI generates something it cannot verify, a targeted warning appears on that specific response — not a blanket disclaimer. A "verify this" button pre-fills a fact-checking prompt.
