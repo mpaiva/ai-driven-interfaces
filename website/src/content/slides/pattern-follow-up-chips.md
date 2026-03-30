@@ -1,12 +1,10 @@
 ---
-title: "Pattern: Follow-Up Chips"
+title: "Follow-Up Chips"
 order: 32
 slug: "pattern-follow-up-chips"
 type: "slide"
 ---
 # Follow-Up Chips
-
-> Pattern 11 · AI-Native
 
 **Today:** No equivalent. Chatbots sometimes offer "did you mean?" after failures, but there is no proactive follow-up.
 

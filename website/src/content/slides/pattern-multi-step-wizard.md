@@ -1,12 +1,10 @@
 ---
-title: "Pattern: Multi-Step Wizard"
+title: "Multi-Step Wizard"
 order: 24
 slug: "pattern-multi-step-wizard"
 type: "slide"
 ---
 # Multi-Step Wizard
-
-> Pattern 3 · Established
 
 **Today:** Wizards are reached through deep navigation. Full-page flows discard application context entirely.
 

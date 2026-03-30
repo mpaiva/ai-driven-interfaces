@@ -1,12 +1,10 @@
 ---
-title: "Pattern: Inline Edit"
+title: "Inline Edit"
 order: 28
 slug: "pattern-inline-edit"
 type: "slide"
 ---
 # Inline Edit
-
-> Pattern 7 · Data Interaction
 
 **Today:** User finds a record on a page, clicks an edit button, modifies a field, and saves.
 

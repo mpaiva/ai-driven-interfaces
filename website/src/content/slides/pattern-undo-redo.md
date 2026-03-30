@@ -1,12 +1,10 @@
 ---
-title: "Pattern: Undo / Redo"
+title: "Undo / Redo"
 order: 29
 slug: "pattern-undo-redo"
 type: "slide"
 ---
 # Undo / Redo
-
-> Pattern 8 · Workspace
 
 **Today:** Ctrl+Z undoes the last action in the current context. History is linear and session-scoped.
 

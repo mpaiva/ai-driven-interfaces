@@ -1,12 +1,10 @@
 ---
-title: "Pattern: Breadcrumb"
+title: "Breadcrumb"
 order: 27
 slug: "pattern-breadcrumb"
 type: "slide"
 ---
 # Breadcrumb
-
-> Pattern 6 · Navigation
 
 **Today:** Shows current location in a navigation hierarchy. Helps users understand where they are in a page structure.
 

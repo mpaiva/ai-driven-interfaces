@@ -1,12 +1,10 @@
 ---
-title: "Pattern: Voice Input"
+title: "Voice Input"
 order: 36
 slug: "pattern-voice-input"
 type: "slide"
 ---
 # Voice Input
-
-> Pattern 16 · Multimodal
 
 **Today:** Voice dictation converts speech to text in a form field. Passive transcription that stops after one utterance.
 

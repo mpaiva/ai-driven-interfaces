@@ -1,12 +1,10 @@
 ---
-title: "Pattern: Source Attribution"
+title: "Source Attribution"
 order: 34
 slug: "pattern-source-attribution"
 type: "slide"
 ---
 # Source Attribution
-
-> Pattern 13 · AI-Native
 
 **Today:** No equivalent. Applications do not expose where data came from.
 

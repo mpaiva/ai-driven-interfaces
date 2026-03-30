@@ -1,12 +1,10 @@
 ---
-title: "Pattern: Prompt Suggestion"
+title: "Prompt Suggestion"
 order: 31
 slug: "pattern-prompt-suggestion"
 type: "slide"
 ---
 # Prompt Suggestion
-
-> Pattern 10 · AI-Native
 
 **Today:** Search autocomplete suggests completions based on previous queries or popular searches. Purely syntactic.
 

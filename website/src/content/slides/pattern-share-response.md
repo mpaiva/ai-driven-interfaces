@@ -1,12 +1,10 @@
 ---
-title: "Pattern: Share Response"
+title: "Share Response"
 order: 25
 slug: "pattern-share-response"
 type: "slide"
 ---
 # Share Response
-
-> Pattern 4 · Output & Content
 
 **Today:** Sharing means copying a page URL. The recipient lands on a generic page that may look different depending on their permissions.
 

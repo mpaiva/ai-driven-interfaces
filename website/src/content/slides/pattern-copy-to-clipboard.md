@@ -1,12 +1,10 @@
 ---
-title: "Pattern: Copy to Clipboard"
+title: "Copy to Clipboard"
 order: 26
 slug: "pattern-copy-to-clipboard"
 type: "slide"
 ---
 # Copy to Clipboard
-
-> Pattern 5 · Output & Content
 
 **Today:** Copy is typically a small icon on specific fields. Copying entire sections requires manual text selection and loses formatting.
 

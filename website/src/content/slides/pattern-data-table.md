@@ -1,12 +1,10 @@
 ---
-title: "Pattern: Data Table"
+title: "Data Table"
 order: 23
 slug: "pattern-data-table"
 type: "slide"
 ---
 # Data Table
-
-> Pattern 2 · Established
 
 **Today:** User navigates to a page with a pre-loaded table showing default data. They apply filters manually to narrow results.
 

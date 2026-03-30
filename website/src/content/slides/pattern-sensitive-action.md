@@ -1,12 +1,10 @@
 ---
-title: "Pattern: Sensitive Action Confirmation"
+title: "Sensitive Action Confirmation"
 order: 35
 slug: "pattern-sensitive-action"
 type: "slide"
 ---
 # Sensitive Action Confirmation
-
-> Pattern 14 · Trust & Safety
 
 **Today:** A generic "Are you sure?" dialog before irreversible actions. Describes what will happen, not why.
 

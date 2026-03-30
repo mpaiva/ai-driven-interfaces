@@ -1,12 +1,10 @@
 ---
-title: "Pattern: Loading Skeleton"
+title: "Loading Skeleton"
 order: 30
 slug: "pattern-loading-skeleton"
 type: "slide"
 ---
 # Loading Skeleton
-
-> Pattern 9 · Feedback & Status
 
 **Today:** A shimmer animation shows the shape of content that is loading. The user waits for a page to render.
 
