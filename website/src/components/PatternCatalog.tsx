@@ -767,17 +767,25 @@ function PatternIllustration({ patternNumber }: { patternNumber: number }) {
 
     /* ===== CATEGORY E — Collaboration (25-29) ===== */
 
-    /* 25 — Share Link: link chain icon */
+    /* 25 — Share Link: URL card with copy and share */
     case 25:
       return (
         <svg {...svgProps}>
-          {/* Chain link 1 */}
-          <rect x="100" y="30" width="40" height="16" rx="8" stroke={accent} strokeWidth="2" fill="none" transform="rotate(-30 120 38)" />
-          {/* Chain link 2 */}
-          <rect x="136" y="38" width="40" height="16" rx="8" stroke={primary} strokeWidth="2" fill="none" transform="rotate(-30 156 46)" />
-          {/* Share arrow */}
-          <polyline points="200,54 218,36 218,48" stroke={accent} strokeWidth="1.5" fill="none" strokeLinecap="round" />
-          <polyline points="218,36 206,36" stroke={accent} strokeWidth="1.5" fill="none" strokeLinecap="round" />
+          {/* URL card */}
+          <rect x="60" y="20" width="200" height="60" rx="6" fill={surfAlt} stroke={border} strokeWidth="1" />
+          {/* Link icon */}
+          <rect x="76" y="38" width="24" height="10" rx="5" stroke={accent} strokeWidth="1.5" fill="none" />
+          <rect x="90" y="42" width="24" height="10" rx="5" stroke={accent} strokeWidth="1.5" fill="none" />
+          {/* URL text */}
+          <rect x="122" y="40" width="80" height="8" rx="3" fill={border} opacity="0.3" />
+          <text x="126" y="47" fontSize="6" fill={muted} fontFamily="var(--font-mono)">app.co/share/r3k...</text>
+          {/* Copy button */}
+          <rect x="210" y="36" width="36" height="16" rx="4" fill={accent} opacity="0.15" stroke={accent} strokeWidth="0.8" />
+          <text x="228" y="47" textAnchor="middle" fontSize="6" fill={accent} fontFamily="var(--font-sans)">Copy</text>
+          {/* Share network dots */}
+          <circle cx="80" y="70" r="2" fill={accent} opacity="0.4" />
+          <circle cx="100" y="70" r="2" fill={accent} opacity="0.3" />
+          <circle cx="120" y="70" r="2" fill={accent} opacity="0.2" />
         </svg>
       );
 
@@ -877,15 +885,23 @@ function PatternIllustration({ patternNumber }: { patternNumber: number }) {
         </svg>
       );
 
-    /* 31 — File Upload: cloud with upload arrow */
+    /* 31 — File Upload: drop zone with cloud and file */
     case 31:
       return (
         <svg {...svgProps}>
-          {/* Cloud shape */}
-          <path d="M120 55 C100 55, 95 40, 110 35 C110 22, 130 18, 140 28 C150 20, 170 22, 170 35 C185 35, 185 55, 170 55 Z" stroke={accent} strokeWidth="1.5" fill={surfAlt} />
-          {/* Upload arrow */}
-          <line x1="145" y1="65" x2="145" y2="42" stroke={accent} strokeWidth="2" strokeLinecap="round" />
-          <polyline points="137,48 145,40 153,48" stroke={accent} strokeWidth="2" fill="none" strokeLinecap="round" />
+          {/* Drop zone */}
+          <rect x="60" y="10" width="200" height="80" rx="8" fill={surfAlt} stroke={accent} strokeWidth="1.5" strokeDasharray="6 3" />
+          {/* Cloud with upload arrow */}
+          <path d="M135 50 C120 50, 116 38, 128 34 C128 24, 144 20, 152 28 C160 22, 174 24, 174 34 C185 34, 185 50, 174 50 Z" stroke={accent} strokeWidth="1.2" fill="white" />
+          <line x1="155" y1="56" x2="155" y2="38" stroke={accent} strokeWidth="1.5" strokeLinecap="round" />
+          <polyline points="149,44 155,38 161,44" stroke={accent} strokeWidth="1.5" fill="none" strokeLinecap="round" />
+          {/* File icon */}
+          <rect x="88" y="30" width="20" height="26" rx="2" fill="white" stroke={border} strokeWidth="1" />
+          <polyline points="100,30 100,36 108,36" stroke={border} strokeWidth="1" fill="none" />
+          <rect x="92" y="42" width="12" height="2" rx="1" fill={border} opacity="0.4" />
+          <rect x="92" y="48" width="8" height="2" rx="1" fill={border} opacity="0.3" />
+          {/* Label */}
+          <text x="160" y="72" textAnchor="middle" fontSize="7" fill={muted} fontFamily="var(--font-sans)">Drop file or browse</text>
         </svg>
       );
 
