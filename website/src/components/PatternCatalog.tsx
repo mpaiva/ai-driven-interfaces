@@ -1831,8 +1831,10 @@ function PatternIllustrationBlock({ patternNumber }: { patternNumber: number }) 
   const illustration = PatternIllustration({ patternNumber });
   if (!illustration) return null;
   return (
-    <div class="py-2 flex justify-center opacity-70 hover:opacity-100 transition-opacity">
-      {illustration}
+    <div class="py-3 flex justify-center opacity-70 hover:opacity-100 transition-opacity">
+      <div class="w-full max-w-md">
+        {illustration}
+      </div>
     </div>
   );
 }
