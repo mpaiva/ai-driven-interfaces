@@ -589,25 +589,25 @@ function PatternCard({ pattern, isOpen, onToggle }: { pattern: Pattern; isOpen: 
 
           {pattern.traditional && (
             <div>
-              <p class="font-semibold text-[var(--color-primary)] text-xs uppercase tracking-wider mb-1">How it works today</p>
+              <h4 class="font-semibold text-[var(--color-primary)] text-xs uppercase tracking-wider mb-1">How it works today</h4>
               <p class="text-[var(--color-text)]">{pattern.traditional}</p>
             </div>
           )}
           {pattern.friction && (
             <div>
-              <p class="font-semibold text-[var(--color-primary)] text-xs uppercase tracking-wider mb-1">What is awkward about it</p>
+              <h4 class="font-semibold text-[var(--color-primary)] text-xs uppercase tracking-wider mb-1">What is awkward about it</h4>
               <p class="text-[var(--color-text)]">{pattern.friction}</p>
             </div>
           )}
           {pattern.newModel && (
             <div>
-              <p class="font-semibold text-[var(--color-primary)] text-xs uppercase tracking-wider mb-1">How it works in the new model</p>
+              <h4 class="font-semibold text-[var(--color-primary)] text-xs uppercase tracking-wider mb-1">How it works in the new model</h4>
               <p class="text-[var(--color-text)]">{pattern.newModel}</p>
             </div>
           )}
           {pattern.accessibility && (
             <div>
-              <p class="font-semibold text-[var(--color-primary)] text-xs uppercase tracking-wider mb-1">Accessibility</p>
+              <h4 class="font-semibold text-[var(--color-primary)] text-xs uppercase tracking-wider mb-1">Accessibility</h4>
               <p class="text-[var(--color-text)]">{pattern.accessibility}</p>
             </div>
           )}
