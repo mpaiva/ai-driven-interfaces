@@ -4,7 +4,7 @@ order: 0
 slug: "cover"
 type: "slide"
 ---
-# Rethinking the Web Interface for the Age of AI
+# AI-Driven Interfaces: A New Spatial Model for the Web
 
 Every app you have ever designed uses the same layout. `Banner`. `Navigation`. `Main` content. `Footer`. What if AI means we don't need any of it?
 
