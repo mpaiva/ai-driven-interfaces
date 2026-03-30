@@ -566,22 +566,24 @@ function PatternIllustration({ patternNumber }: { patternNumber: number }) {
 function PatternCard({ pattern, isOpen, onToggle }: { pattern: Pattern; isOpen: boolean; onToggle: () => void }) {
   return (
     <div class="border border-[var(--color-border)] rounded-lg overflow-hidden">
-      <button
-        onClick={onToggle}
-        class="w-full text-left px-4 py-3 flex items-center justify-between gap-3 hover:bg-[var(--color-surface-alt)] transition-colors"
-        aria-expanded={isOpen}
-      >
-        <div class="flex items-center gap-3 min-w-0">
-          <span class="shrink-0 text-xs font-mono text-[var(--color-text-muted)] w-6 text-right">{pattern.number}</span>
-          <span class="font-medium text-[var(--color-primary)] truncate">{pattern.name}</span>
-        </div>
-        <span class="shrink-0 text-xs px-2 py-0.5 rounded-full bg-[var(--color-surface-alt)] text-[var(--color-text-muted)]">
-          {pattern.categoryName}
-        </span>
-      </button>
+      <h3 class="m-0">
+        <button
+          onClick={onToggle}
+          class="w-full text-left px-5 py-4 flex items-center justify-between gap-3 hover:bg-[var(--color-surface-alt)] transition-colors"
+          aria-expanded={isOpen}
+        >
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="shrink-0 text-xs font-mono text-[var(--color-text-muted)] w-6 text-right">{pattern.number}</span>
+            <span class="font-medium text-[var(--color-primary)] truncate text-base">{pattern.name}</span>
+          </div>
+          <span class="shrink-0 text-xs px-2 py-0.5 rounded-full bg-[var(--color-surface-alt)] text-[var(--color-text-muted)]">
+            {pattern.categoryName}
+          </span>
+        </button>
+      </h3>
 
       {isOpen && (
-        <div class="px-4 pb-4 pt-1 border-t border-[var(--color-border)] space-y-3 text-sm">
+        <div class="px-5 pb-5 pt-3 border-t border-[var(--color-border)] space-y-4 text-sm">
           {/* Pattern illustration (only for slide-matched patterns) */}
           <PatternIllustrationBlock patternNumber={pattern.number} />
 
@@ -744,21 +746,55 @@ export default function PatternCatalog() {
         </div>
       </div>
 
-      {/* Pattern list */}
-      <div class="space-y-2">
-        {filtered.map(pattern => (
-          <PatternCard
-            key={pattern.number}
-            pattern={pattern}
-            isOpen={openPatterns.has(pattern.number)}
-            onToggle={() => togglePattern(pattern.number)}
-          />
-        ))}
-        {filtered.length === 0 && (
-          <p class="text-center py-12 text-[var(--color-text-muted)]">
-            No patterns match your search. Try different keywords or clear the filter.
-          </p>
-        )}
+      {/* Pattern list — grouped by category with semantic headings */}
+      <div class="space-y-10">
+        {(() => {
+          if (filtered.length === 0) {
+            return (
+              <p class="text-center py-12 text-[var(--color-text-muted)]">
+                No patterns match your search. Try different keywords or clear the filter.
+              </p>
+            );
+          }
+
+          // Group filtered patterns by category, preserving order
+          const grouped: { key: string; label: string; items: Pattern[] }[] = [];
+          const seen = new Set<string>();
+          for (const p of filtered) {
+            if (!seen.has(p.category)) {
+              seen.add(p.category);
+              grouped.push({
+                key: p.category,
+                label: p.categoryName,
+                items: filtered.filter(x => x.category === p.category),
+              });
+            }
+          }
+
+          return grouped.map(group => (
+            <section key={group.key} aria-labelledby={`cat-${group.key}`}>
+              <h2
+                id={`cat-${group.key}`}
+                class="text-lg font-bold text-[var(--color-primary)] mb-1"
+              >
+                {group.label}
+              </h2>
+              <p class="text-sm text-[var(--color-text-muted)] mb-4">
+                {group.items.length} {group.items.length === 1 ? 'pattern' : 'patterns'}
+              </p>
+              <div class="space-y-3">
+                {group.items.map(pattern => (
+                  <PatternCard
+                    key={pattern.number}
+                    pattern={pattern}
+                    isOpen={openPatterns.has(pattern.number)}
+                    onToggle={() => togglePattern(pattern.number)}
+                  />
+                ))}
+              </div>
+            </section>
+          ));
+        })()}
       </div>
     </div>
   );
