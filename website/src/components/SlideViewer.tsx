@@ -78,15 +78,15 @@ function SlideIllustration({ order }: { order: number }) {
 
         {/* === Canvas area (large empty space + centered content) === */}
 
-        {/* Centered blank slate */}
-        <text x="240" y="175" text-anchor="middle" fill={F.text} font-size="16" font-family="var(--font-sans)" font-weight="700">What do you need today?</text>
-        <text x="240" y="198" text-anchor="middle" fill={F.muted} font-size="10" font-family="var(--font-sans)">Ask anything or start with one of these</text>
+        {/* Centered blank slate — vertically centered in canvas (y 6–306) */}
+        <text x="240" y="120" text-anchor="middle" fill={F.text} font-size="16" font-family="var(--font-sans)" font-weight="700">What do you need today?</text>
+        <text x="240" y="143" text-anchor="middle" fill={F.muted} font-size="10" font-family="var(--font-sans)">Ask anything or start with one of these</text>
 
-        {/* Conversation starters — 2x2 grid, tighter horizontal gap */}
+        {/* Conversation starters — 2x2 grid */}
         {[['Open requisitions', 'Find candidates'], ['Hiring pipeline', 'Candidate profile']].map((row, ri) =>
           row.map((label, ci) => {
             const cx = 155 + ci * 104;
-            const cy = 218 + ri * 36;
+            const cy = 163 + ri * 36;
             return (
               <g key={`${ri}-${ci}`}>
                 <rect x={cx} y={cy} width={98} height={28} rx="14" fill="none" stroke={F.border} stroke-width="1.2" />
