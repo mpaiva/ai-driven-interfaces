@@ -1467,504 +1467,968 @@ export function PatternIllustration({ patternNumber }: { patternNumber: number }
     case 25:
       return (
         <svg {...svgProps}>
-          {/* URL card */}
-          <rect x="60" y="20" width="200" height="60" rx="6" fill={surfAlt} stroke={border} strokeWidth="1" />
-          {/* Link icon */}
-          <rect x="76" y="38" width="24" height="10" rx="5" stroke={accent} strokeWidth="1.5" fill="none" />
-          <rect x="90" y="42" width="24" height="10" rx="5" stroke={accent} strokeWidth="1.5" fill="none" />
-          {/* URL text */}
-          <rect x="122" y="40" width="80" height="8" rx="3" fill={border} opacity="0.3" />
-          <text x="126" y="47" fontSize="6" fill={muted} fontFamily="var(--font-mono)">app.co/share/r3k...</text>
-          {/* Copy button */}
-          <rect x="210" y="36" width="36" height="16" rx="4" fill={accent} opacity="0.15" stroke={accent} strokeWidth="0.8" />
-          <text x="228" y="47" textAnchor="middle" fontSize="6" fill={accent} fontFamily="var(--font-sans)">Copy</text>
-          {/* Share network dots */}
-          <circle cx="80" y="70" r="2" fill={accent} opacity="0.4" />
-          <circle cx="100" y="70" r="2" fill={accent} opacity="0.3" />
-          <circle cx="120" y="70" r="2" fill={accent} opacity="0.2" />
+          <rect x="20" y="20" width="420" height="360" rx="10" fill={surfAlt} stroke={border} strokeWidth="1.5" />
+          <rect x="520" y="20" width="420" height="360" rx="10" fill={surfAlt} stroke={accent} strokeWidth="1.5" />
+          <text x="230" y="46" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="11" fontWeight="700" fill={primary}>Today</text>
+          <text x="730" y="46" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="11" fontWeight="700" fill={accent}>New</text>
+          <text x="480" y="204" textAnchor="middle" fontSize="18" fill={muted}>→</text>
+          <rect x="60" y="66" width="340" height="280" rx="6" fill="white" stroke={border} strokeWidth="1.5" />
+          <rect x="60" y="66" width="340" height="22" rx="6" fill={surfAlt} stroke={border} strokeWidth="1" />
+          <rect x="80" y="72" width="200" height="10" rx="5" fill="white" stroke={border} strokeWidth="0.8" />
+          <rect x="88" y="75" width="120" height="4" rx="2" fill={border} opacity="0.3" />
+          <rect x="300" y="72" width="60" height="10" rx="5" fill={border} opacity="0.15" />
+          <rect x="80" y="100" width="140" height="6" rx="2" fill={border} opacity="0.3" />
+          <rect x="80" y="114" width="280" height="4" rx="2" fill={border} opacity="0.15" />
+          <rect x="80" y="124" width="260" height="4" rx="2" fill={border} opacity="0.15" />
+          <rect x="560" y="66" width="340" height="280" rx="6" fill="white" stroke={accent} strokeWidth="1" />
+          <rect x="580" y="80" width="300" height="100" rx="6" fill="white" stroke={accent} strokeWidth="1.5" />
+          <rect x="596" y="92" width="100" height="6" rx="2" fill={accent} opacity="0.5" />
+          <rect x="596" y="106" width="260" height="4" rx="2" fill={accent} opacity="0.15" />
+          <rect x="596" y="116" width="240" height="4" rx="2" fill={accent} opacity="0.15" />
+          <line x1="596" y1="140" x2="864" y2="140" stroke={accent} strokeWidth="0.5" opacity="0.3" />
+          <rect x="596" y="148" width="50" height="16" rx="5" fill={accent} opacity="0.15" stroke={accent} strokeWidth="1" />
+          <rect x="660" y="148" width="40" height="16" rx="5" fill="white" stroke={accent} strokeWidth="0.8" />
+          <rect x="600" y="200" width="260" height="80" rx="8" fill="white" stroke={accent} strokeWidth="2" />
+          <rect x="620" y="216" width="60" height="5" rx="2" fill={accent} opacity="0.6" />
+          <rect x="620" y="232" width="200" height="14" rx="4" fill={surfAlt} stroke={accent} strokeWidth="0.8" />
+          <rect x="630" y="237" width="120" height="4" rx="2" fill={accent} opacity="0.2" />
+          <rect x="700" y="256" width="50" height="16" rx="5" fill="white" stroke={accent} strokeWidth="1" />
+          <rect x="762" y="256" width="50" height="16" rx="5" fill={accent} />
+          <rect x="580" y="322" width="300" height="22" rx="11" fill="white" stroke={accent} strokeWidth="1.5" />
+          <rect x="600" y="330" width="100" height="6" rx="3" fill={primary} opacity="0.25" />
+          <circle cx="866" cy="333" r="8" fill={accent} />
+          <path d="M866 338 L866 329 M863 332 L866 328 L869 332" stroke="white" strokeWidth="1.5" strokeLinecap="round" fill="none" />
         </svg>
       );
 
-    /* 26 — Share Session: two people with connection */
+    /* 26 — Share Session: isolated work vs shared session with presence */
     case 26:
       return (
         <svg {...svgProps}>
-          {/* Person 1 */}
-          <circle cx="100" cy="36" r="10" stroke={accent} strokeWidth="1.5" fill={accent} opacity="0.15" />
-          <circle cx="100" cy="33" r="4" fill={accent} opacity="0.5" />
-          <path d="M92 42 C92 38, 108 38, 108 42" fill={accent} opacity="0.3" />
-          {/* Person 2 */}
-          <circle cx="220" cy="36" r="10" stroke={primary} strokeWidth="1.5" fill={primary} opacity="0.15" />
-          <circle cx="220" cy="33" r="4" fill={primary} opacity="0.5" />
-          <path d="M212 42 C212 38, 228 38, 228 42" fill={primary} opacity="0.3" />
-          {/* Connection line */}
-          <line x1="112" y1="36" x2="208" y2="36" stroke={border} strokeWidth="1" strokeDasharray="4,3" />
-          {/* Live indicator */}
-          <circle cx="160" cy="36" r="4" fill="#22c55e" />
-          {/* Session label */}
-          <rect x="120" y="58" width="80" height="16" rx="8" fill={surfAlt} stroke={border} strokeWidth="0.5" />
-          <text x="160" y="69" textAnchor="middle" fontSize="7" fill={muted}>Shared</text>
+          <rect x="20" y="20" width="420" height="360" rx="10" fill={surfAlt} stroke={border} strokeWidth="1.5" />
+          <rect x="520" y="20" width="420" height="360" rx="10" fill={surfAlt} stroke={accent} strokeWidth="1.5" />
+          <text x="230" y="46" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="11" fontWeight="700" fill={primary}>Today</text>
+          <text x="730" y="46" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="11" fontWeight="700" fill={accent}>New</text>
+          <text x="480" y="204" textAnchor="middle" fontSize="18" fill={muted}>→</text>
+          <rect x="60" y="66" width="340" height="280" rx="6" fill="white" stroke={border} strokeWidth="1.5" />
+          <rect x="60" y="66" width="340" height="22" rx="6" fill={surfAlt} stroke={border} strokeWidth="1" />
+          <rect x="72" y="74" width="30" height="6" rx="2" fill={border} />
+          <circle cx="372" cy="77" r="7" fill={border} opacity="0.3" stroke={border} strokeWidth="1" />
+          <rect x="80" y="100" width="120" height="6" rx="2" fill={border} opacity="0.3" />
+          <rect x="80" y="114" width="280" height="4" rx="2" fill={border} opacity="0.15" />
+          <rect x="80" y="124" width="260" height="4" rx="2" fill={border} opacity="0.15" />
+          <rect x="560" y="66" width="340" height="280" rx="6" fill="white" stroke={accent} strokeWidth="1" />
+          <rect x="580" y="80" width="120" height="6" rx="2" fill={accent} opacity="0.4" />
+          <rect x="580" y="94" width="280" height="4" rx="2" fill={accent} opacity="0.15" />
+          <rect x="580" y="104" width="260" height="4" rx="2" fill={accent} opacity="0.15" />
+          <rect x="560" y="312" width="340" height="34" rx="0" fill={surfAlt} stroke={accent} strokeWidth="0.5" />
+          <circle cx="860" cy="329" r="7" fill={accent} opacity="0.3" stroke={accent} strokeWidth="1" />
+          <circle cx="844" cy="329" r="7" fill={accent} opacity="0.2" stroke={accent} strokeWidth="1" />
+          <circle cx="854" cy="323" r="3" fill="#22c55e" />
+          <rect x="580" y="140" width="120" height="20" rx="10" fill={accent} opacity="0.1" stroke={accent} strokeWidth="0.8" />
+          <rect x="594" y="147" width="60" height="5" rx="2" fill={accent} opacity="0.3" />
+          <rect x="580" y="322" width="260" height="22" rx="11" fill="white" stroke={accent} strokeWidth="1.5" />
+          <rect x="600" y="330" width="100" height="6" rx="3" fill={primary} opacity="0.25" />
+          <circle cx="826" cy="333" r="8" fill={accent} />
+          <path d="M826 338 L826 329 M823 332 L826 328 L829 332" stroke="white" strokeWidth="1.5" strokeLinecap="round" fill="none" />
         </svg>
       );
 
-    /* 27 — Assign to Teammate: person icon with assignment */
+    /* 27 — Assign to Teammate: form field vs card action picker */
     case 27:
       return (
         <svg {...svgProps}>
-          {/* Card */}
-          <rect x="60" y="14" width="200" height="48" rx="6" fill={surfAlt} stroke={border} strokeWidth="0.5" />
-          <rect x="76" y="26" width="80" height="4" rx="1" fill={muted} opacity="0.4" />
-          <rect x="76" y="36" width="120" height="4" rx="1" fill={muted} opacity="0.3" />
-          {/* Person icon / assignee */}
-          <circle cx="160" cy="78" r="10" fill={accent} opacity="0.15" stroke={accent} strokeWidth="1.5" />
-          <circle cx="160" cy="75" r="3.5" fill={accent} opacity="0.5" />
-          <path d="M153 82 C153 78, 167 78, 167 82" fill={accent} opacity="0.3" />
-          {/* Arrow from card to person */}
-          <line x1="160" y1="62" x2="160" y2="66" stroke={accent} strokeWidth="1.5" strokeLinecap="round" />
-          <polyline points="156,64 160,68 164,64" stroke={accent} strokeWidth="1.5" fill="none" strokeLinecap="round" />
+          <rect x="20" y="20" width="420" height="360" rx="10" fill={surfAlt} stroke={border} strokeWidth="1.5" />
+          <rect x="520" y="20" width="420" height="360" rx="10" fill={surfAlt} stroke={accent} strokeWidth="1.5" />
+          <text x="230" y="46" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="11" fontWeight="700" fill={primary}>Today</text>
+          <text x="730" y="46" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="11" fontWeight="700" fill={accent}>New</text>
+          <text x="480" y="204" textAnchor="middle" fontSize="18" fill={muted}>→</text>
+          <rect x="60" y="66" width="340" height="280" rx="6" fill="white" stroke={border} strokeWidth="1.5" />
+          <rect x="60" y="66" width="340" height="22" rx="6" fill={surfAlt} stroke={border} strokeWidth="1" />
+          <rect x="72" y="74" width="30" height="6" rx="2" fill={border} />
+          <rect x="60" y="90" width="340" height="16" fill={surfAlt} stroke={border} strokeWidth="1" />
+          <rect x="80" y="94" width="24" height="6" rx="2" fill={border} opacity="0.5" />
+          <rect x="80" y="120" width="80" height="6" rx="2" fill={border} opacity="0.4" />
+          <rect x="80" y="140" width="60" height="5" rx="2" fill={border} opacity="0.25" />
+          <rect x="80" y="152" width="200" height="14" rx="3" fill={surfAlt} stroke={border} strokeWidth="1" />
+          <rect x="80" y="180" width="60" height="5" rx="2" fill={border} opacity="0.25" />
+          <rect x="80" y="192" width="200" height="14" rx="3" fill={surfAlt} stroke={border} strokeWidth="1" />
+          <rect x="80" y="220" width="60" height="5" rx="2" fill={border} opacity="0.25" />
+          <rect x="80" y="232" width="200" height="14" rx="3" fill={surfAlt} stroke={border} strokeWidth="1.5" />
+          <rect x="560" y="66" width="340" height="280" rx="6" fill="white" stroke={accent} strokeWidth="1" />
+          <rect x="580" y="80" width="300" height="80" rx="6" fill="white" stroke={accent} strokeWidth="1.5" />
+          <circle cx="604" cy="100" r="12" fill={accent} opacity="0.15" stroke={accent} strokeWidth="1" />
+          <rect x="624" y="92" width="80" height="6" rx="2" fill={accent} opacity="0.5" />
+          <rect x="624" y="106" width="120" height="4" rx="2" fill={accent} opacity="0.15" />
+          <line x1="596" y1="126" x2="864" y2="126" stroke={accent} strokeWidth="0.5" opacity="0.3" />
+          <rect x="596" y="134" width="60" height="16" rx="5" fill={accent} opacity="0.15" stroke={accent} strokeWidth="1" />
+          <rect x="670" y="134" width="40" height="16" rx="5" fill="white" stroke={accent} strokeWidth="0.8" />
+          <rect x="580" y="170" width="200" height="80" rx="6" fill="white" stroke={accent} strokeWidth="2" />
+          <rect x="596" y="182" width="160" height="14" rx="4" fill={surfAlt} stroke={accent} strokeWidth="0.8" />
+          <rect x="596" y="204" width="140" height="10" rx="3" fill={accent} opacity="0.1" />
+          <circle cx="608" cy="209" r="4" fill={accent} opacity="0.3" />
+          <rect x="618" y="207" width="60" height="4" rx="2" fill={accent} opacity="0.25" />
+          <rect x="596" y="222" width="140" height="10" rx="3" fill="white" />
+          <circle cx="608" cy="227" r="4" fill={accent} opacity="0.15" />
+          <rect x="618" y="225" width="50" height="4" rx="2" fill={accent} opacity="0.15" />
+          <rect x="580" y="322" width="300" height="22" rx="11" fill="white" stroke={accent} strokeWidth="1.5" />
+          <rect x="600" y="330" width="100" height="6" rx="3" fill={primary} opacity="0.25" />
+          <circle cx="866" cy="333" r="8" fill={accent} />
+          <path d="M866 338 L866 329 M863 332 L866 328 L869 332" stroke="white" strokeWidth="1.5" strokeLinecap="round" fill="none" />
         </svg>
       );
 
-    /* 28 — Comment Thread: speech bubbles */
+    /* 28 — Comment Thread: record comments vs canvas-attached comments */
     case 28:
       return (
         <svg {...svgProps}>
-          {/* Bubble 1 */}
-          <rect x="60" y="14" width="120" height="30" rx="8" fill={surfAlt} stroke={accent} strokeWidth="1" />
-          <rect x="74" y="24" width="80" height="4" rx="1" fill={muted} opacity="0.4" />
-          <rect x="74" y="32" width="60" height="4" rx="1" fill={muted} opacity="0.3" />
-          <polygon points="80,44 88,44 76,54" fill={surfAlt} stroke={accent} strokeWidth="1" />
-          {/* Bubble 2 */}
-          <rect x="140" y="52" width="120" height="30" rx="8" fill={surfAlt} stroke={primary} strokeWidth="1" />
-          <rect x="154" y="62" width="80" height="4" rx="1" fill={muted} opacity="0.4" />
-          <rect x="154" y="70" width="50" height="4" rx="1" fill={muted} opacity="0.3" />
+          <rect x="20" y="20" width="420" height="360" rx="10" fill={surfAlt} stroke={border} strokeWidth="1.5" />
+          <rect x="520" y="20" width="420" height="360" rx="10" fill={surfAlt} stroke={accent} strokeWidth="1.5" />
+          <text x="230" y="46" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="11" fontWeight="700" fill={primary}>Today</text>
+          <text x="730" y="46" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="11" fontWeight="700" fill={accent}>New</text>
+          <text x="480" y="204" textAnchor="middle" fontSize="18" fill={muted}>→</text>
+          <rect x="60" y="66" width="340" height="280" rx="6" fill="white" stroke={border} strokeWidth="1.5" />
+          <rect x="60" y="66" width="340" height="22" rx="6" fill={surfAlt} stroke={border} strokeWidth="1" />
+          <rect x="72" y="74" width="30" height="6" rx="2" fill={border} />
+          <rect x="80" y="100" width="100" height="6" rx="2" fill={border} opacity="0.3" />
+          <rect x="80" y="114" width="260" height="4" rx="2" fill={border} opacity="0.15" />
+          <line x1="80" y1="140" x2="380" y2="140" stroke={border} strokeWidth="0.5" />
+          <rect x="80" y="152" width="260" height="30" rx="6" fill={surfAlt} stroke={border} strokeWidth="0.8" />
+          <rect x="96" y="160" width="140" height="4" rx="1" fill={border} opacity="0.25" />
+          <rect x="96" y="170" width="100" height="4" rx="1" fill={border} opacity="0.15" />
+          <rect x="80" y="192" width="260" height="30" rx="6" fill={surfAlt} stroke={border} strokeWidth="0.8" />
+          <rect x="96" y="200" width="120" height="4" rx="1" fill={border} opacity="0.25" />
+          <rect x="96" y="210" width="160" height="4" rx="1" fill={border} opacity="0.15" />
+          <rect x="560" y="66" width="340" height="280" rx="6" fill="white" stroke={accent} strokeWidth="1" />
+          <rect x="560" y="66" width="100" height="280" rx="0" fill={surfAlt} stroke={accent} strokeWidth="0.5" />
+          <rect x="568" y="80" width="84" height="50" rx="4" fill="white" stroke={accent} strokeWidth="1" />
+          <rect x="576" y="88" width="40" height="4" rx="1" fill={accent} opacity="0.4" />
+          <rect x="576" y="98" width="60" height="3" rx="1" fill={accent} opacity="0.15" />
+          <rect x="568" y="140" width="84" height="70" rx="4" fill="white" stroke={accent} strokeWidth="0.8" />
+          <rect x="576" y="148" width="60" height="3" rx="1" fill={accent} opacity="0.25" />
+          <rect x="576" y="156" width="50" height="3" rx="1" fill={accent} opacity="0.15" />
+          <line x1="576" y1="166" x2="644" y2="166" stroke={accent} strokeWidth="0.3" />
+          <rect x="576" y="172" width="55" height="3" rx="1" fill={accent} opacity="0.25" />
+          <rect x="576" y="180" width="60" height="3" rx="1" fill={accent} opacity="0.15" />
+          <rect x="576" y="192" width="68" height="10" rx="3" fill={surfAlt} stroke={accent} strokeWidth="0.5" />
+          <rect x="680" y="80" width="200" height="6" rx="2" fill={accent} opacity="0.3" />
+          <rect x="680" y="94" width="180" height="4" rx="2" fill={accent} opacity="0.15" />
+          <rect x="580" y="322" width="300" height="22" rx="11" fill="white" stroke={accent} strokeWidth="1.5" />
+          <rect x="600" y="330" width="100" height="6" rx="3" fill={primary} opacity="0.25" />
+          <circle cx="866" cy="333" r="8" fill={accent} />
+          <path d="M866 338 L866 329 M863 332 L866 328 L869 332" stroke="white" strokeWidth="1.5" strokeLinecap="round" fill="none" />
         </svg>
       );
 
-    /* 29 — Version History: branching timeline */
+    /* 29 — Version History: activity tab vs session-linked provenance */
     case 29:
       return (
         <svg {...svgProps}>
-          {/* Main branch line */}
-          <line x1="100" y1="16" x2="100" y2="84" stroke={accent} strokeWidth="2" />
+          <rect x="20" y="20" width="420" height="360" rx="10" fill={surfAlt} stroke={border} strokeWidth="1.5" />
+          <rect x="520" y="20" width="420" height="360" rx="10" fill={surfAlt} stroke={accent} strokeWidth="1.5" />
+          <text x="230" y="46" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="11" fontWeight="700" fill={primary}>Today</text>
+          <text x="730" y="46" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="11" fontWeight="700" fill={accent}>New</text>
+          <text x="480" y="204" textAnchor="middle" fontSize="18" fill={muted}>→</text>
+          <rect x="60" y="66" width="340" height="280" rx="6" fill="white" stroke={border} strokeWidth="1.5" />
+          <rect x="60" y="66" width="340" height="22" rx="6" fill={surfAlt} stroke={border} strokeWidth="1" />
+          <rect x="72" y="74" width="30" height="6" rx="2" fill={border} />
+          <rect x="80" y="96" width="50" height="14" rx="3" fill={border} opacity="0.15" />
+          <rect x="140" y="96" width="50" height="14" rx="3" fill={border} opacity="0.3" />
+          <rect x="200" y="96" width="50" height="14" rx="3" fill={border} opacity="0.15" />
+          <line x1="100" y1="124" x2="100" y2="280" stroke={border} strokeWidth="1.5" />
           {[0, 1, 2, 3].map(i => (
-            <circle key={i} cx="100" cy={22 + i * 20} r="4" fill={i === 0 ? accent : surfAlt} stroke={accent} strokeWidth="1.5" />
+            <g key={i}>
+              <circle cx="100" cy={136 + i * 40} r="5" fill={i === 0 ? border : surfAlt} stroke={border} strokeWidth="1.5" />
+              <rect x="116" y={130 + i * 40} width="140" height="4" rx="1" fill={border} opacity="0.25" />
+              <rect x="116" y={140 + i * 40} width="100" height="3" rx="1" fill={border} opacity="0.15" />
+            </g>
           ))}
-          {/* Branch */}
-          <line x1="104" y1="42" x2="160" y2="42" stroke={primary} strokeWidth="1.5" />
-          <circle cx="160" cy="42" r="4" fill={primary} opacity="0.3" stroke={primary} strokeWidth="1.5" />
-          {/* Labels */}
-          <rect x="170" y="36" width="80" height="12" rx="3" fill={surfAlt} stroke={border} strokeWidth="0.5" />
-          <text x="176" y="45" fontSize="6" fill={muted}>v2 — Mar 28</text>
+          <rect x="560" y="66" width="340" height="280" rx="6" fill="white" stroke={accent} strokeWidth="1" />
+          <line x1="600" y1="86" x2="600" y2="280" stroke={accent} strokeWidth="1.5" />
+          {[0, 1, 2].map(i => (
+            <g key={i}>
+              <circle cx="600" cy={100 + i * 60} r="5" fill={i === 0 ? accent : surfAlt} stroke={accent} strokeWidth="1.5" />
+              <rect x="616" y={92 + i * 60} width="120" height="5" rx="2" fill={accent} opacity={0.4 - i * 0.1} />
+              <rect x="616" y={104 + i * 60} width="180" height="3" rx="1" fill={accent} opacity="0.15" />
+              <rect x="616" y={114 + i * 60} width="80" height="12" rx="6" fill={accent} opacity="0.08" stroke={accent} strokeWidth="0.5" />
+              <rect x="626" y={118 + i * 60} width="50" height="4" rx="2" fill={accent} opacity="0.2" />
+            </g>
+          ))}
+          <rect x="580" y="322" width="300" height="22" rx="11" fill="white" stroke={accent} strokeWidth="1.5" />
+          <rect x="600" y="330" width="100" height="6" rx="3" fill={primary} opacity="0.25" />
+          <circle cx="866" cy="333" r="8" fill={accent} />
+          <path d="M866 338 L866 329 M863 332 L866 328 L869 332" stroke="white" strokeWidth="1.5" strokeLinecap="round" fill="none" />
         </svg>
       );
 
     /* ===== CATEGORY F — Forms & Input (30-35) ===== */
 
-    /* 30 — Autofill / Suggestions: sparkle on input field */
+    /* 30 — Autofill / Suggestions: static vs context-aware AI autofill */
     case 30:
       return (
         <svg {...svgProps}>
-          <rect x="60" y="30" width="200" height="20" rx="4" stroke={border} strokeWidth="1" fill="none" />
-          <rect x="72" y="38" width="80" height="4" rx="1" fill={muted} opacity="0.2" />
-          {/* Sparkle */}
-          <g transform="translate(240, 26)">
-            <line x1="0" y1="-8" x2="0" y2="8" stroke={accent} strokeWidth="1.5" strokeLinecap="round" />
-            <line x1="-8" y1="0" x2="8" y2="0" stroke={accent} strokeWidth="1.5" strokeLinecap="round" />
-            <line x1="-5" y1="-5" x2="5" y2="5" stroke={accent} strokeWidth="1" strokeLinecap="round" />
-            <line x1="5" y1="-5" x2="-5" y2="5" stroke={accent} strokeWidth="1" strokeLinecap="round" />
-          </g>
-          {/* Suggestion dropdown */}
-          <rect x="60" y="52" width="200" height="30" rx="4" fill={surfAlt} stroke={accent} strokeWidth="0.5" opacity="0.8" />
-          <rect x="72" y="60" width="120" height="4" rx="1" fill={accent} opacity="0.3" />
-          <rect x="72" y="70" width="100" height="4" rx="1" fill={accent} opacity="0.2" />
+          <rect x="20" y="20" width="420" height="360" rx="10" fill={surfAlt} stroke={border} strokeWidth="1.5" />
+          <rect x="520" y="20" width="420" height="360" rx="10" fill={surfAlt} stroke={accent} strokeWidth="1.5" />
+          <text x="230" y="46" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="11" fontWeight="700" fill={primary}>Today</text>
+          <text x="730" y="46" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="11" fontWeight="700" fill={accent}>New</text>
+          <text x="480" y="204" textAnchor="middle" fontSize="18" fill={muted}>→</text>
+          <rect x="60" y="66" width="340" height="280" rx="6" fill="white" stroke={border} strokeWidth="1.5" />
+          <rect x="60" y="66" width="340" height="22" rx="6" fill={surfAlt} stroke={border} strokeWidth="1" />
+          <rect x="72" y="74" width="30" height="6" rx="2" fill={border} />
+          <rect x="80" y="100" width="60" height="5" rx="2" fill={border} opacity="0.3" />
+          <rect x="80" y="112" width="280" height="16" rx="4" fill={surfAlt} stroke={border} strokeWidth="1" />
+          <rect x="80" y="140" width="60" height="5" rx="2" fill={border} opacity="0.3" />
+          <rect x="80" y="152" width="280" height="16" rx="4" fill={surfAlt} stroke={border} strokeWidth="1" />
+          <rect x="80" y="170" width="280" height="50" rx="4" fill={surfAlt} stroke={border} strokeWidth="0.5" />
+          <rect x="96" y="180" width="100" height="4" rx="1" fill={border} opacity="0.2" />
+          <rect x="96" y="192" width="80" height="4" rx="1" fill={border} opacity="0.2" />
+          <rect x="560" y="66" width="340" height="280" rx="6" fill="white" stroke={accent} strokeWidth="1" />
+          <rect x="580" y="80" width="300" height="180" rx="6" fill="white" stroke={accent} strokeWidth="1.5" />
+          <rect x="596" y="92" width="80" height="6" rx="2" fill={accent} opacity="0.5" />
+          <rect x="596" y="108" width="60" height="5" rx="2" fill={accent} opacity="0.25" />
+          <rect x="596" y="120" width="260" height="16" rx="4" fill={surfAlt} stroke={accent} strokeWidth="0.8" />
+          <rect x="608" y="125" width="100" height="5" rx="2" fill={accent} opacity="0.15" />
+          <rect x="596" y="146" width="60" height="5" rx="2" fill={accent} opacity="0.25" />
+          <rect x="596" y="158" width="260" height="16" rx="4" fill={surfAlt} stroke={accent} strokeWidth="0.8" />
+          <rect x="608" y="163" width="140" height="5" rx="2" fill={accent} opacity="0.15" />
+          <circle cx="870" cy="128" r="6" fill={accent} opacity="0.15" stroke={accent} strokeWidth="0.8" />
+          <rect x="780" y="230" width="70" height="16" rx="5" fill={accent} />
+          <rect x="580" y="322" width="300" height="22" rx="11" fill="white" stroke={accent} strokeWidth="1.5" />
+          <rect x="600" y="330" width="100" height="6" rx="3" fill={primary} opacity="0.25" />
+          <circle cx="866" cy="333" r="8" fill={accent} />
+          <path d="M866 338 L866 329 M863 332 L866 328 L869 332" stroke="white" strokeWidth="1.5" strokeLinecap="round" fill="none" />
         </svg>
       );
 
-    /* 31 — File Upload: drop zone with cloud and file */
+    /* 31 — File Upload: navigate-to-record vs card-level drag-and-drop */
     case 31:
       return (
         <svg {...svgProps}>
-          {/* Drop zone */}
-          <rect x="60" y="10" width="200" height="80" rx="8" fill={surfAlt} stroke={accent} strokeWidth="1.5" strokeDasharray="6 3" />
-          {/* Cloud with upload arrow */}
-          <path d="M135 50 C120 50, 116 38, 128 34 C128 24, 144 20, 152 28 C160 22, 174 24, 174 34 C185 34, 185 50, 174 50 Z" stroke={accent} strokeWidth="1.2" fill="white" />
-          <line x1="155" y1="56" x2="155" y2="38" stroke={accent} strokeWidth="1.5" strokeLinecap="round" />
-          <polyline points="149,44 155,38 161,44" stroke={accent} strokeWidth="1.5" fill="none" strokeLinecap="round" />
-          {/* File icon */}
-          <rect x="88" y="30" width="20" height="26" rx="2" fill="white" stroke={border} strokeWidth="1" />
-          <polyline points="100,30 100,36 108,36" stroke={border} strokeWidth="1" fill="none" />
-          <rect x="92" y="42" width="12" height="2" rx="1" fill={border} opacity="0.4" />
-          <rect x="92" y="48" width="8" height="2" rx="1" fill={border} opacity="0.3" />
-          {/* Label */}
-          <text x="160" y="72" textAnchor="middle" fontSize="7" fill={muted} fontFamily="var(--font-sans)">Drop file or browse</text>
+          <rect x="20" y="20" width="420" height="360" rx="10" fill={surfAlt} stroke={border} strokeWidth="1.5" />
+          <rect x="520" y="20" width="420" height="360" rx="10" fill={surfAlt} stroke={accent} strokeWidth="1.5" />
+          <text x="230" y="46" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="11" fontWeight="700" fill={primary}>Today</text>
+          <text x="730" y="46" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="11" fontWeight="700" fill={accent}>New</text>
+          <text x="480" y="204" textAnchor="middle" fontSize="18" fill={muted}>→</text>
+          <rect x="60" y="66" width="340" height="280" rx="6" fill="white" stroke={border} strokeWidth="1.5" />
+          <rect x="60" y="66" width="340" height="22" rx="6" fill={surfAlt} stroke={border} strokeWidth="1" />
+          <rect x="72" y="74" width="30" height="6" rx="2" fill={border} />
+          <rect x="80" y="120" width="80" height="6" rx="2" fill={border} opacity="0.3" />
+          <rect x="80" y="140" width="260" height="60" rx="6" fill={surfAlt} stroke={border} strokeWidth="1" strokeDasharray="6 3" />
+          <rect x="170" y="158" width="60" height="4" rx="1" fill={border} opacity="0.2" />
+          <rect x="180" y="168" width="40" height="16" rx="5" fill={border} opacity="0.15" stroke={border} strokeWidth="1" />
+          <rect x="560" y="66" width="340" height="280" rx="6" fill="white" stroke={accent} strokeWidth="1" />
+          <rect x="580" y="80" width="300" height="100" rx="6" fill="white" stroke={accent} strokeWidth="2" strokeDasharray="6 3" />
+          <circle cx="604" cy="104" r="12" fill={accent} opacity="0.15" stroke={accent} strokeWidth="1" />
+          <rect x="624" y="96" width="80" height="6" rx="2" fill={accent} opacity="0.5" />
+          <rect x="624" y="110" width="120" height="4" rx="2" fill={accent} opacity="0.15" />
+          <rect x="624" y="134" width="100" height="20" rx="4" fill={accent} opacity="0.08" stroke={accent} strokeWidth="0.8" />
+          <rect x="580" y="200" width="300" height="6" rx="3" fill={surfAlt} />
+          <rect x="580" y="200" width="180" height="6" rx="3" fill={accent} opacity="0.4" />
+          <rect x="580" y="322" width="300" height="22" rx="11" fill="white" stroke={accent} strokeWidth="1.5" />
+          <rect x="600" y="330" width="100" height="6" rx="3" fill={primary} opacity="0.25" />
+          <circle cx="866" cy="333" r="8" fill={accent} />
+          <path d="M866 338 L866 329 M863 332 L866 328 L869 332" stroke="white" strokeWidth="1.5" strokeLinecap="round" fill="none" />
         </svg>
       );
 
-    /* 32 — Date Picker: calendar grid */
+    /* 32 — Date Picker: calendar widget vs conversational date parsing */
     case 32:
       return (
         <svg {...svgProps}>
-          <rect x="80" y="8" width="160" height="84" rx="6" fill={surfAlt} stroke={border} strokeWidth="1" />
-          {/* Month header */}
-          <rect x="100" y="14" width="80" height="4" rx="1" fill={muted} opacity="0.4" />
-          {/* Day grid */}
+          <rect x="20" y="20" width="420" height="360" rx="10" fill={surfAlt} stroke={border} strokeWidth="1.5" />
+          <rect x="520" y="20" width="420" height="360" rx="10" fill={surfAlt} stroke={accent} strokeWidth="1.5" />
+          <text x="230" y="46" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="11" fontWeight="700" fill={primary}>Today</text>
+          <text x="730" y="46" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="11" fontWeight="700" fill={accent}>New</text>
+          <text x="480" y="204" textAnchor="middle" fontSize="18" fill={muted}>→</text>
+          <rect x="60" y="66" width="340" height="280" rx="6" fill="white" stroke={border} strokeWidth="1.5" />
+          <rect x="60" y="66" width="340" height="22" rx="6" fill={surfAlt} stroke={border} strokeWidth="1" />
+          <rect x="72" y="74" width="30" height="6" rx="2" fill={border} />
+          <rect x="80" y="100" width="60" height="5" rx="2" fill={border} opacity="0.3" />
+          <rect x="80" y="112" width="200" height="16" rx="4" fill={surfAlt} stroke={border} strokeWidth="1" />
+          <rect x="80" y="132" width="200" height="160" rx="6" fill="white" stroke={border} strokeWidth="1.5" />
+          <rect x="100" y="142" width="80" height="6" rx="2" fill={border} opacity="0.3" />
           {[0, 1, 2, 3].map(row =>
-            [0, 1, 2, 3, 4, 5, 6].map(col => {
-              const x = 90 + col * 20;
-              const y = 28 + row * 16;
-              const isSelected = row === 1 && col === 3;
-              return (
-                <rect key={`${row}-${col}`} x={x} y={y} width="14" height="12" rx={isSelected ? 6 : 2}
-                  fill={isSelected ? accent : 'none'} opacity={isSelected ? 0.3 : 1}
-                  stroke={isSelected ? accent : border} strokeWidth={isSelected ? '1' : '0.3'} />
-              );
-            })
+            [0, 1, 2, 3, 4, 5, 6].map(col => (
+              <rect key={`${row}-${col}`} x={92 + col * 24} y={160 + row * 24} width="18" height="16" rx="3"
+                fill={row === 1 && col === 4 ? border : 'none'} opacity={row === 1 && col === 4 ? 0.2 : 1}
+                stroke={border} strokeWidth="0.3" />
+            ))
           )}
+          <rect x="560" y="66" width="340" height="280" rx="6" fill="white" stroke={accent} strokeWidth="1" />
+          <rect x="580" y="80" width="300" height="80" rx="6" fill="white" stroke={accent} strokeWidth="1.5" />
+          <rect x="596" y="92" width="100" height="6" rx="2" fill={accent} opacity="0.5" />
+          <rect x="596" y="106" width="260" height="4" rx="2" fill={accent} opacity="0.15" />
+          <rect x="596" y="130" width="80" height="16" rx="8" fill={accent} opacity="0.1" stroke={accent} strokeWidth="0.8" />
+          <rect x="610" y="135" width="50" height="5" rx="2" fill={accent} opacity="0.3" />
+          <rect x="580" y="180" width="160" height="100" rx="6" fill="white" stroke={accent} strokeWidth="1" />
+          <rect x="596" y="190" width="60" height="5" rx="2" fill={accent} opacity="0.3" />
+          {[0, 1, 2].map(row =>
+            [0, 1, 2, 3, 4].map(col => (
+              <rect key={`r${row}-${col}`} x={590 + col * 24} y={204 + row * 20} width="18" height="14" rx="3"
+                fill={row === 1 && col === 2 ? accent : 'none'} opacity={row === 1 && col === 2 ? 0.2 : 1}
+                stroke={accent} strokeWidth="0.3" />
+            ))
+          )}
+          <rect x="580" y="322" width="300" height="22" rx="11" fill="white" stroke={accent} strokeWidth="1.5" />
+          <rect x="600" y="330" width="100" height="6" rx="3" fill={primary} opacity="0.25" />
+          <circle cx="866" cy="333" r="8" fill={accent} />
+          <path d="M866 338 L866 329 M863 332 L866 328 L869 332" stroke="white" strokeWidth="1.5" strokeLinecap="round" fill="none" />
         </svg>
       );
 
-    /* 33 — Rich Text Editor: toolbar with formatting options */
+    /* 33 — Rich Text Editor: empty editor vs AI-generated draft */
     case 33:
       return (
         <svg {...svgProps}>
-          <rect x="40" y="10" width="240" height="80" rx="6" fill={surfAlt} stroke={border} strokeWidth="0.5" />
-          {/* Toolbar */}
-          <rect x="40" y="10" width="240" height="18" rx="0" fill={surfAlt} stroke={border} strokeWidth="0.5" />
-          <text x="54" y="23" fontSize="9" fill={muted} fontWeight="bold">B</text>
-          <text x="72" y="23" fontSize="9" fill={muted} fontStyle="italic">I</text>
-          <text x="88" y="23" fontSize="9" fill={muted} textDecoration="underline">U</text>
-          <line x1="100" y1="14" x2="100" y2="24" stroke={border} strokeWidth="0.5" />
-          <rect x="108" y="16" width="16" height="3" rx="1" fill={muted} opacity="0.4" />
-          <rect x="108" y="21" width="12" height="3" rx="1" fill={muted} opacity="0.3" />
-          {/* Text content */}
-          <rect x="54" y="38" width="180" height="4" rx="1" fill={muted} opacity="0.3" />
-          <rect x="54" y="48" width="160" height="4" rx="1" fill={muted} opacity="0.3" />
-          <rect x="54" y="58" width="140" height="4" rx="1" fill={muted} opacity="0.2" />
-          <rect x="54" y="68" width="170" height="4" rx="1" fill={muted} opacity="0.2" />
+          <rect x="20" y="20" width="420" height="360" rx="10" fill={surfAlt} stroke={border} strokeWidth="1.5" />
+          <rect x="520" y="20" width="420" height="360" rx="10" fill={surfAlt} stroke={accent} strokeWidth="1.5" />
+          <text x="230" y="46" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="11" fontWeight="700" fill={primary}>Today</text>
+          <text x="730" y="46" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="11" fontWeight="700" fill={accent}>New</text>
+          <text x="480" y="204" textAnchor="middle" fontSize="18" fill={muted}>→</text>
+          <rect x="60" y="66" width="340" height="280" rx="6" fill="white" stroke={border} strokeWidth="1.5" />
+          <rect x="60" y="66" width="340" height="24" rx="6" fill={surfAlt} stroke={border} strokeWidth="1" />
+          <rect x="76" y="74" width="16" height="8" rx="2" fill={border} opacity="0.3" />
+          <rect x="98" y="74" width="16" height="8" rx="2" fill={border} opacity="0.3" />
+          <rect x="120" y="74" width="16" height="8" rx="2" fill={border} opacity="0.3" />
+          <line x1="80" y1="100" x2="80" y2="120" stroke={border} strokeWidth="1" opacity="0.4" />
+          <rect x="560" y="66" width="340" height="280" rx="6" fill="white" stroke={accent} strokeWidth="1" />
+          <rect x="580" y="80" width="300" height="220" rx="6" fill="white" stroke={accent} strokeWidth="2" />
+          <rect x="580" y="80" width="300" height="24" rx="6" fill={surfAlt} stroke={accent} strokeWidth="0.8" />
+          <rect x="596" y="88" width="16" height="8" rx="2" fill={accent} opacity="0.3" />
+          <rect x="618" y="88" width="16" height="8" rx="2" fill={accent} opacity="0.3" />
+          <rect x="640" y="88" width="16" height="8" rx="2" fill={accent} opacity="0.3" />
+          <rect x="596" y="116" width="120" height="6" rx="2" fill={accent} opacity="0.5" />
+          <rect x="596" y="132" width="260" height="4" rx="2" fill={accent} opacity="0.2" />
+          <rect x="596" y="142" width="240" height="4" rx="2" fill={accent} opacity="0.2" />
+          <rect x="596" y="152" width="250" height="4" rx="2" fill={accent} opacity="0.2" />
+          <rect x="596" y="168" width="100" height="5" rx="2" fill={accent} opacity="0.4" />
+          <rect x="596" y="182" width="260" height="4" rx="2" fill={accent} opacity="0.15" />
+          <rect x="596" y="192" width="220" height="4" rx="2" fill={accent} opacity="0.15" />
+          <rect x="580" y="322" width="300" height="22" rx="11" fill="white" stroke={accent} strokeWidth="1.5" />
+          <rect x="600" y="330" width="100" height="6" rx="3" fill={primary} opacity="0.25" />
+          <circle cx="866" cy="333" r="8" fill={accent} />
+          <path d="M866 338 L866 329 M863 332 L866 328 L869 332" stroke="white" strokeWidth="1.5" strokeLinecap="round" fill="none" />
         </svg>
       );
 
-    /* 34 — Inline Validation: check and X on fields */
+    /* 34 — Inline Validation: visual-only errors vs accessible field-level feedback */
     case 34:
       return (
         <svg {...svgProps}>
-          {/* Valid field */}
-          <rect x="60" y="16" width="160" height="18" rx="4" stroke="#22c55e" strokeWidth="1.5" fill="none" />
-          <polyline points="228,20 234,28 244,16" stroke="#22c55e" strokeWidth="2" fill="none" strokeLinecap="round" />
-          {/* Invalid field */}
-          <rect x="60" y="44" width="160" height="18" rx="4" stroke="#ef4444" strokeWidth="1.5" fill="none" />
-          <line x1="230" y1="48" x2="242" y2="60" stroke="#ef4444" strokeWidth="2" strokeLinecap="round" />
-          <line x1="242" y1="48" x2="230" y2="60" stroke="#ef4444" strokeWidth="2" strokeLinecap="round" />
-          {/* Error message */}
-          <text x="60" y="76" fontSize="7" fill="#ef4444">This field is required</text>
+          <rect x="20" y="20" width="420" height="360" rx="10" fill={surfAlt} stroke={border} strokeWidth="1.5" />
+          <rect x="520" y="20" width="420" height="360" rx="10" fill={surfAlt} stroke={accent} strokeWidth="1.5" />
+          <text x="230" y="46" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="11" fontWeight="700" fill={primary}>Today</text>
+          <text x="730" y="46" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="11" fontWeight="700" fill={accent}>New</text>
+          <text x="480" y="204" textAnchor="middle" fontSize="18" fill={muted}>→</text>
+          <rect x="60" y="66" width="340" height="280" rx="6" fill="white" stroke={border} strokeWidth="1.5" />
+          <rect x="60" y="66" width="340" height="22" rx="6" fill={surfAlt} stroke={border} strokeWidth="1" />
+          <rect x="72" y="74" width="30" height="6" rx="2" fill={border} />
+          <rect x="80" y="100" width="60" height="5" rx="2" fill={border} opacity="0.3" />
+          <rect x="80" y="112" width="280" height="16" rx="4" fill={surfAlt} stroke={border} strokeWidth="1" />
+          <rect x="80" y="140" width="60" height="5" rx="2" fill={border} opacity="0.3" />
+          <rect x="80" y="152" width="280" height="16" rx="4" fill={surfAlt} stroke="#ef4444" strokeWidth="1.5" />
+          <rect x="80" y="192" width="280" height="16" rx="4" fill={surfAlt} stroke={border} strokeWidth="1" />
+          <rect x="80" y="260" width="200" height="16" rx="4" fill="#ef4444" opacity="0.1" stroke="#ef4444" strokeWidth="0.8" />
+          <rect x="96" y="265" width="120" height="4" rx="1" fill="#ef4444" opacity="0.3" />
+          <rect x="560" y="66" width="340" height="280" rx="6" fill="white" stroke={accent} strokeWidth="1" />
+          <rect x="580" y="80" width="300" height="200" rx="6" fill="white" stroke={accent} strokeWidth="1.5" />
+          <rect x="596" y="92" width="80" height="6" rx="2" fill={accent} opacity="0.5" />
+          <rect x="596" y="110" width="60" height="5" rx="2" fill={accent} opacity="0.25" />
+          <rect x="596" y="122" width="260" height="16" rx="4" fill={surfAlt} stroke="#22c55e" strokeWidth="1" />
+          <polyline points="862,126 866,132 874,122" stroke="#22c55e" strokeWidth="1.5" fill="none" strokeLinecap="round" />
+          <rect x="596" y="148" width="60" height="5" rx="2" fill={accent} opacity="0.25" />
+          <rect x="596" y="160" width="260" height="16" rx="4" fill={surfAlt} stroke="#ef4444" strokeWidth="1.5" />
+          <line x1="862" y1="164" x2="872" y2="174" stroke="#ef4444" strokeWidth="1.5" strokeLinecap="round" />
+          <line x1="872" y1="164" x2="862" y2="174" stroke="#ef4444" strokeWidth="1.5" strokeLinecap="round" />
+          <rect x="596" y="180" width="160" height="4" rx="1" fill="#ef4444" opacity="0.4" />
+          <rect x="596" y="196" width="60" height="5" rx="2" fill={accent} opacity="0.25" />
+          <rect x="596" y="208" width="260" height="16" rx="4" fill={surfAlt} stroke="#22c55e" strokeWidth="1" />
+          <rect x="580" y="322" width="300" height="22" rx="11" fill="white" stroke={accent} strokeWidth="1.5" />
+          <rect x="600" y="330" width="100" height="6" rx="3" fill={primary} opacity="0.25" />
+          <circle cx="866" cy="333" r="8" fill={accent} />
+          <path d="M866 338 L866 329 M863 332 L866 328 L869 332" stroke="white" strokeWidth="1.5" strokeLinecap="round" fill="none" />
         </svg>
       );
 
-    /* 35 — Field-Level Help: question mark with description */
+    /* 35 — Field-Level Help: hover tooltip vs persistent description */
     case 35:
       return (
         <svg {...svgProps}>
-          {/* Field */}
-          <rect x="60" y="20" width="30" height="4" rx="1" fill={muted} opacity="0.5" />
-          <rect x="60" y="28" width="200" height="18" rx="4" stroke={border} strokeWidth="1" fill="none" />
-          {/* Question mark icon */}
-          <circle cx="270" cy="37" r="8" fill={accent} opacity="0.15" stroke={accent} strokeWidth="1" />
-          <text x="270" y="41" textAnchor="middle" fontSize="10" fill={accent} fontWeight="bold">?</text>
-          {/* Help description below */}
-          <rect x="60" y="52" width="200" height="24" rx="4" fill={surfAlt} stroke={border} strokeWidth="0.5" />
-          <rect x="72" y="60" width="160" height="3" rx="1" fill={muted} opacity="0.3" />
-          <rect x="72" y="67" width="120" height="3" rx="1" fill={muted} opacity="0.2" />
+          <rect x="20" y="20" width="420" height="360" rx="10" fill={surfAlt} stroke={border} strokeWidth="1.5" />
+          <rect x="520" y="20" width="420" height="360" rx="10" fill={surfAlt} stroke={accent} strokeWidth="1.5" />
+          <text x="230" y="46" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="11" fontWeight="700" fill={primary}>Today</text>
+          <text x="730" y="46" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="11" fontWeight="700" fill={accent}>New</text>
+          <text x="480" y="204" textAnchor="middle" fontSize="18" fill={muted}>→</text>
+          <rect x="60" y="66" width="340" height="280" rx="6" fill="white" stroke={border} strokeWidth="1.5" />
+          <rect x="60" y="66" width="340" height="22" rx="6" fill={surfAlt} stroke={border} strokeWidth="1" />
+          <rect x="72" y="74" width="30" height="6" rx="2" fill={border} />
+          <rect x="80" y="100" width="60" height="5" rx="2" fill={border} opacity="0.3" />
+          <circle cx="150" cy="102" r="6" fill={border} opacity="0.15" stroke={border} strokeWidth="0.8" />
+          <rect x="80" y="112" width="280" height="16" rx="4" fill={surfAlt} stroke={border} strokeWidth="1" />
+          <rect x="130" y="80" width="140" height="24" rx="4" fill={primary} opacity="0.9" />
+          <rect x="142" y="88" width="100" height="3" rx="1" fill="white" opacity="0.6" />
+          <rect x="142" y="95" width="80" height="3" rx="1" fill="white" opacity="0.4" />
+          <rect x="80" y="144" width="60" height="5" rx="2" fill={border} opacity="0.3" />
+          <rect x="80" y="156" width="280" height="16" rx="4" fill={surfAlt} stroke={border} strokeWidth="1" />
+          <rect x="560" y="66" width="340" height="280" rx="6" fill="white" stroke={accent} strokeWidth="1" />
+          <rect x="580" y="80" width="300" height="220" rx="6" fill="white" stroke={accent} strokeWidth="1.5" />
+          <rect x="596" y="92" width="80" height="6" rx="2" fill={accent} opacity="0.5" />
+          <rect x="596" y="112" width="60" height="5" rx="2" fill={accent} opacity="0.25" />
+          <rect x="596" y="124" width="260" height="16" rx="4" fill={surfAlt} stroke={accent} strokeWidth="0.8" />
+          <rect x="596" y="146" width="220" height="3" rx="1" fill={accent} opacity="0.15" />
+          <rect x="596" y="154" width="180" height="3" rx="1" fill={accent} opacity="0.12" />
+          <rect x="596" y="172" width="60" height="5" rx="2" fill={accent} opacity="0.25" />
+          <rect x="596" y="184" width="260" height="16" rx="4" fill={surfAlt} stroke={accent} strokeWidth="0.8" />
+          <rect x="596" y="206" width="200" height="3" rx="1" fill={accent} opacity="0.15" />
+          <rect x="596" y="214" width="160" height="3" rx="1" fill={accent} opacity="0.12" />
+          <rect x="580" y="322" width="300" height="22" rx="11" fill="white" stroke={accent} strokeWidth="1.5" />
+          <rect x="600" y="330" width="100" height="6" rx="3" fill={primary} opacity="0.25" />
+          <circle cx="866" cy="333" r="8" fill={accent} />
+          <path d="M866 338 L866 329 M863 332 L866 328 L869 332" stroke="white" strokeWidth="1.5" strokeLinecap="round" fill="none" />
         </svg>
       );
 
     /* ===== CATEGORY G — Feedback & Status (36-41) ===== */
 
-    /* 36 — Loading Skeleton: realistic skeleton screen with shimmer */
+    /* 36 — Loading Skeleton: static skeleton vs streaming two-phase */
     case 36:
       return (
         <svg {...svgProps}>
-          <rect x="40" y="10" width="240" height="80" rx="6" fill={surfAlt} stroke={border} strokeWidth="0.5" />
-          {/* Avatar skeleton */}
-          <circle cx="68" cy="34" r="14" fill={muted} opacity="0.12" />
-          {/* Name bar */}
-          <rect x="90" y="26" width="80" height="8" rx="4" fill={muted} opacity="0.15" />
-          {/* Subtitle bar */}
-          <rect x="90" y="40" width="50" height="6" rx="3" fill={muted} opacity="0.1" />
-          {/* Content bars */}
-          <rect x="56" y="58" width="200" height="6" rx="3" fill={muted} opacity="0.1" />
-          <rect x="56" y="70" width="160" height="6" rx="3" fill={muted} opacity="0.08" />
-          {/* Shimmer sweep — diagonal band */}
-          <rect x="130" y="10" width="30" height="80" rx="0" fill="white" opacity="0.15" transform="skewX(-15)" />
+          <rect x="20" y="20" width="420" height="360" rx="10" fill={surfAlt} stroke={border} strokeWidth="1.5" />
+          <rect x="520" y="20" width="420" height="360" rx="10" fill={surfAlt} stroke={accent} strokeWidth="1.5" />
+          <text x="230" y="46" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="11" fontWeight="700" fill={primary}>Today</text>
+          <text x="730" y="46" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="11" fontWeight="700" fill={accent}>New</text>
+          <text x="480" y="204" textAnchor="middle" fontSize="18" fill={muted}>→</text>
+          <rect x="60" y="66" width="340" height="280" rx="6" fill="white" stroke={border} strokeWidth="1.5" />
+          <rect x="60" y="66" width="340" height="22" rx="6" fill={surfAlt} stroke={border} strokeWidth="1" />
+          <rect x="72" y="74" width="30" height="6" rx="2" fill={border} />
+          <circle cx="100" cy="112" r="16" fill={border} opacity="0.1" />
+          <rect x="126" y="102" width="100" height="8" rx="4" fill={border} opacity="0.12" />
+          <rect x="126" y="118" width="60" height="6" rx="3" fill={border} opacity="0.08" />
+          <rect x="80" y="144" width="280" height="6" rx="3" fill={border} opacity="0.1" />
+          <rect x="80" y="158" width="240" height="6" rx="3" fill={border} opacity="0.08" />
+          <rect x="180" y="66" width="40" height="280" rx="0" fill="white" opacity="0.12" transform="skewX(-15)" />
+          <rect x="560" y="66" width="340" height="280" rx="6" fill="white" stroke={accent} strokeWidth="1" />
+          <rect x="580" y="80" width="300" height="30" rx="6" fill={accent} opacity="0.06" stroke={accent} strokeWidth="0.5" />
+          <rect x="596" y="90" width="120" height="4" rx="2" fill={accent} opacity="0.12" />
+          <rect x="580" y="120" width="300" height="140" rx="6" fill="white" stroke={accent} strokeWidth="1.5" />
+          <rect x="596" y="132" width="100" height="6" rx="2" fill={accent} opacity="0.5" />
+          <rect x="596" y="146" width="260" height="4" rx="2" fill={accent} opacity="0.2" />
+          <rect x="596" y="156" width="240" height="4" rx="2" fill={accent} opacity="0.2" />
+          <rect x="596" y="166" width="250" height="4" rx="2" fill={accent} opacity="0.15" />
+          <rect x="596" y="190" width="2" height="12" rx="1" fill={accent} opacity="0.6" />
+          <rect x="580" y="322" width="300" height="22" rx="11" fill="white" stroke={accent} strokeWidth="1.5" />
+          <rect x="600" y="330" width="100" height="6" rx="3" fill={primary} opacity="0.25" />
+          <circle cx="866" cy="333" r="8" fill={accent} />
+          <path d="M866 338 L866 329 M863 332 L866 328 L869 332" stroke="white" strokeWidth="1.5" strokeLinecap="round" fill="none" />
         </svg>
       );
 
-    /* 37 — Progress Indicator: progress bar */
+    /* 37 — Progress Indicator: modal blocking vs non-blocking notification */
     case 37:
       return (
         <svg {...svgProps}>
-          {/* Track */}
-          <rect x="40" y="42" width="240" height="12" rx="6" fill={surfAlt} stroke={border} strokeWidth="0.5" />
-          {/* Fill */}
-          <rect x="40" y="42" width="156" height="12" rx="6" fill={accent} opacity="0.4" />
-          {/* Percentage */}
-          <text x="160" y="68" textAnchor="middle" fontSize="10" fill={accent}>65%</text>
-          {/* Label */}
-          <text x="160" y="34" textAnchor="middle" fontSize="7" fill={muted}>Exporting candidates...</text>
+          <rect x="20" y="20" width="420" height="360" rx="10" fill={surfAlt} stroke={border} strokeWidth="1.5" />
+          <rect x="520" y="20" width="420" height="360" rx="10" fill={surfAlt} stroke={accent} strokeWidth="1.5" />
+          <text x="230" y="46" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="11" fontWeight="700" fill={primary}>Today</text>
+          <text x="730" y="46" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="11" fontWeight="700" fill={accent}>New</text>
+          <text x="480" y="204" textAnchor="middle" fontSize="18" fill={muted}>→</text>
+          <rect x="60" y="66" width="340" height="280" rx="6" fill="white" stroke={border} strokeWidth="1.5" />
+          <rect x="80" y="80" width="120" height="6" rx="2" fill={border} opacity="0.15" />
+          <rect x="60" y="66" width="340" height="280" rx="6" fill="black" opacity="0.06" />
+          <rect x="140" y="150" width="180" height="80" rx="8" fill="white" stroke={border} strokeWidth="2" />
+          <rect x="164" y="168" width="80" height="5" rx="2" fill={border} opacity="0.3" />
+          <rect x="164" y="186" width="132" height="8" rx="4" fill={surfAlt} stroke={border} strokeWidth="0.5" />
+          <rect x="164" y="186" width="86" height="8" rx="4" fill={border} opacity="0.3" />
+          <rect x="560" y="66" width="340" height="280" rx="6" fill="white" stroke={accent} strokeWidth="1" />
+          <rect x="580" y="80" width="120" height="6" rx="2" fill={accent} opacity="0.4" />
+          <rect x="580" y="94" width="280" height="4" rx="2" fill={accent} opacity="0.15" />
+          <rect x="580" y="104" width="260" height="4" rx="2" fill={accent} opacity="0.15" />
+          <rect x="560" y="312" width="340" height="34" rx="0" fill={surfAlt} stroke={accent} strokeWidth="0.5" />
+          <rect x="580" y="318" width="200" height="5" rx="2" fill={accent} opacity="0.3" />
+          <rect x="580" y="328" width="200" height="6" rx="3" fill={surfAlt} stroke={accent} strokeWidth="0.5" />
+          <rect x="580" y="328" width="130" height="6" rx="3" fill={accent} opacity="0.4" />
+          <rect x="580" y="290" width="300" height="22" rx="11" fill="white" stroke={accent} strokeWidth="1.5" />
+          <rect x="600" y="298" width="100" height="6" rx="3" fill={primary} opacity="0.25" />
+          <circle cx="866" cy="301" r="8" fill={accent} />
+          <path d="M866 306 L866 297 M863 300 L866 296 L869 300" stroke="white" strokeWidth="1.5" strokeLinecap="round" fill="none" />
         </svg>
       );
 
-    /* 38 — Error State: X circle with error card */
+    /* 38 — Error State: page-level error vs localized error card */
     case 38:
       return (
         <svg {...svgProps}>
-          <rect x="60" y="12" width="200" height="72" rx="8" fill={surfAlt} stroke="#ef4444" strokeWidth="1.5" />
-          {/* X circle */}
-          <circle cx="160" cy="36" r="12" stroke="#ef4444" strokeWidth="2" fill="#ef4444" opacity="0.1" />
-          <line x1="154" y1="30" x2="166" y2="42" stroke="#ef4444" strokeWidth="2" strokeLinecap="round" />
-          <line x1="166" y1="30" x2="154" y2="42" stroke="#ef4444" strokeWidth="2" strokeLinecap="round" />
-          {/* Error text */}
-          <rect x="100" y="56" width="120" height="4" rx="1" fill={muted} opacity="0.4" />
-          {/* Retry button */}
-          <rect x="128" y="66" width="64" height="14" rx="4" fill="#ef4444" opacity="0.15" stroke="#ef4444" strokeWidth="1" />
-          <text x="160" y="76" textAnchor="middle" fontSize="7" fill="#ef4444">Retry</text>
+          <rect x="20" y="20" width="420" height="360" rx="10" fill={surfAlt} stroke={border} strokeWidth="1.5" />
+          <rect x="520" y="20" width="420" height="360" rx="10" fill={surfAlt} stroke={accent} strokeWidth="1.5" />
+          <text x="230" y="46" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="11" fontWeight="700" fill={primary}>Today</text>
+          <text x="730" y="46" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="11" fontWeight="700" fill={accent}>New</text>
+          <text x="480" y="204" textAnchor="middle" fontSize="18" fill={muted}>→</text>
+          <rect x="60" y="66" width="340" height="280" rx="6" fill="white" stroke={border} strokeWidth="1.5" />
+          <rect x="60" y="66" width="340" height="22" rx="6" fill={surfAlt} stroke={border} strokeWidth="1" />
+          <rect x="72" y="74" width="30" height="6" rx="2" fill={border} />
+          <circle cx="230" cy="170" r="20" stroke="#ef4444" strokeWidth="2" fill="#ef4444" opacity="0.08" />
+          <line x1="222" y1="162" x2="238" y2="178" stroke="#ef4444" strokeWidth="2.5" strokeLinecap="round" />
+          <line x1="238" y1="162" x2="222" y2="178" stroke="#ef4444" strokeWidth="2.5" strokeLinecap="round" />
+          <rect x="170" y="200" width="120" height="5" rx="2" fill={border} opacity="0.3" />
+          <rect x="560" y="66" width="340" height="280" rx="6" fill="white" stroke={accent} strokeWidth="1" />
+          <rect x="580" y="80" width="300" height="60" rx="6" fill="white" stroke={accent} strokeWidth="1" />
+          <rect x="596" y="92" width="80" height="5" rx="2" fill={accent} opacity="0.4" />
+          <rect x="596" y="104" width="200" height="4" rx="2" fill={accent} opacity="0.15" />
+          <rect x="580" y="160" width="300" height="80" rx="6" fill="white" stroke="#ef4444" strokeWidth="1.5" />
+          <circle cx="604" cy="180" r="8" fill="#ef4444" opacity="0.1" stroke="#ef4444" strokeWidth="1.5" />
+          <line x1="600" y1="176" x2="608" y2="184" stroke="#ef4444" strokeWidth="1.5" strokeLinecap="round" />
+          <line x1="608" y1="176" x2="600" y2="184" stroke="#ef4444" strokeWidth="1.5" strokeLinecap="round" />
+          <rect x="620" y="174" width="160" height="4" rx="2" fill="#ef4444" opacity="0.3" />
+          <rect x="620" y="186" width="200" height="4" rx="2" fill={accent} opacity="0.15" />
+          <rect x="596" y="208" width="60" height="16" rx="5" fill="#ef4444" opacity="0.1" stroke="#ef4444" strokeWidth="1" />
+          <rect x="670" y="208" width="80" height="16" rx="5" fill="white" stroke={accent} strokeWidth="0.8" />
+          <rect x="580" y="322" width="300" height="22" rx="11" fill="white" stroke={accent} strokeWidth="1.5" />
+          <rect x="600" y="330" width="100" height="6" rx="3" fill={primary} opacity="0.25" />
+          <circle cx="866" cy="333" r="8" fill={accent} />
+          <path d="M866 338 L866 329 M863 332 L866 328 L869 332" stroke="white" strokeWidth="1.5" strokeLinecap="round" fill="none" />
         </svg>
       );
 
-    /* 39 — Success Confirmation: check circle */
+    /* 39 — Success Confirmation: floating toast vs notification zone */
     case 39:
       return (
         <svg {...svgProps}>
-          <rect x="60" y="12" width="200" height="72" rx="8" fill={surfAlt} stroke="#22c55e" strokeWidth="1.5" />
-          {/* Check circle */}
-          <circle cx="160" cy="38" r="14" stroke="#22c55e" strokeWidth="2" fill="#22c55e" opacity="0.1" />
-          <polyline points="150,38 157,46 172,32" stroke="#22c55e" strokeWidth="2.5" fill="none" strokeLinecap="round" />
-          {/* Success text */}
-          <rect x="110" y="60" width="100" height="4" rx="1" fill={muted} opacity="0.4" />
-          {/* Undo link */}
-          <text x="160" y="76" textAnchor="middle" fontSize="7" fill={accent}>Undo?</text>
+          <rect x="20" y="20" width="420" height="360" rx="10" fill={surfAlt} stroke={border} strokeWidth="1.5" />
+          <rect x="520" y="20" width="420" height="360" rx="10" fill={surfAlt} stroke={accent} strokeWidth="1.5" />
+          <text x="230" y="46" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="11" fontWeight="700" fill={primary}>Today</text>
+          <text x="730" y="46" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="11" fontWeight="700" fill={accent}>New</text>
+          <text x="480" y="204" textAnchor="middle" fontSize="18" fill={muted}>→</text>
+          <rect x="60" y="66" width="340" height="280" rx="6" fill="white" stroke={border} strokeWidth="1.5" />
+          <rect x="60" y="66" width="340" height="22" rx="6" fill={surfAlt} stroke={border} strokeWidth="1" />
+          <rect x="72" y="74" width="30" height="6" rx="2" fill={border} />
+          <rect x="80" y="100" width="120" height="6" rx="2" fill={border} opacity="0.2" />
+          <rect x="260" y="96" width="120" height="30" rx="6" fill="white" stroke="#22c55e" strokeWidth="1.5" />
+          <circle cx="276" cy="111" r="5" fill="#22c55e" opacity="0.2" stroke="#22c55e" strokeWidth="1" />
+          <rect x="288" y="104" width="60" height="4" rx="1" fill="#22c55e" opacity="0.3" />
+          <rect x="560" y="66" width="340" height="280" rx="6" fill="white" stroke={accent} strokeWidth="1" />
+          <rect x="580" y="80" width="120" height="6" rx="2" fill={accent} opacity="0.4" />
+          <rect x="580" y="94" width="280" height="4" rx="2" fill={accent} opacity="0.15" />
+          <rect x="560" y="312" width="340" height="34" rx="0" fill={surfAlt} stroke={accent} strokeWidth="0.5" />
+          <rect x="580" y="318" width="280" height="22" rx="6" fill="#22c55e" opacity="0.08" stroke="#22c55e" strokeWidth="0.8" />
+          <circle cx="596" cy="329" r="5" fill="#22c55e" opacity="0.2" stroke="#22c55e" strokeWidth="1" />
+          <polyline points="593,329 595,332 600,326" stroke="#22c55e" strokeWidth="1.5" fill="none" strokeLinecap="round" />
+          <rect x="608" y="325" width="100" height="4" rx="2" fill="#22c55e" opacity="0.3" />
+          <rect x="800" y="322" width="44" height="16" rx="5" fill={accent} opacity="0.15" stroke={accent} strokeWidth="0.8" />
+          <rect x="580" y="290" width="300" height="22" rx="11" fill="white" stroke={accent} strokeWidth="1.5" />
+          <rect x="600" y="298" width="100" height="6" rx="3" fill={primary} opacity="0.25" />
+          <circle cx="866" cy="301" r="8" fill={accent} />
+          <path d="M866 306 L866 297 M863 300 L866 296 L869 300" stroke="white" strokeWidth="1.5" strokeLinecap="round" fill="none" />
         </svg>
       );
 
-    /* 40 — AI Thinking / Reasoning: animated thinking dots with steps */
+    /* 40 — AI Thinking / Reasoning: spinner vs structured step indicator */
     case 40:
       return (
         <svg {...svgProps}>
-          <rect x="40" y="12" width="240" height="76" rx="6" fill={surfAlt} stroke={border} strokeWidth="0.5" />
-          {/* Steps */}
-          {['Searching...', 'Fetching 3 profiles...', 'Generating...'].map((label, i) => {
-            const done = i < 2;
-            return (
-              <g key={i}>
-                <circle cx="60" cy={28 + i * 22} r="4" fill={done ? accent : 'none'} stroke={done ? accent : border} strokeWidth="1.5" opacity={done ? 0.5 : 1} />
-                {done && <polyline points={`57,${28 + i * 22} 59,${30 + i * 22} 63,${26 + i * 22}`} stroke={done ? accent : muted} strokeWidth="1.5" fill="none" strokeLinecap="round" />}
-                <text x="72" y={31 + i * 22} fontSize="7" fill={done ? accent : muted} opacity={done ? 0.7 : 0.4}>{label}</text>
-              </g>
-            );
-          })}
-          {/* Thinking dots */}
+          <rect x="20" y="20" width="420" height="360" rx="10" fill={surfAlt} stroke={border} strokeWidth="1.5" />
+          <rect x="520" y="20" width="420" height="360" rx="10" fill={surfAlt} stroke={accent} strokeWidth="1.5" />
+          <text x="230" y="46" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="11" fontWeight="700" fill={primary}>Today</text>
+          <text x="730" y="46" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="11" fontWeight="700" fill={accent}>New</text>
+          <text x="480" y="204" textAnchor="middle" fontSize="18" fill={muted}>→</text>
+          <rect x="60" y="66" width="340" height="280" rx="6" fill="white" stroke={border} strokeWidth="1.5" />
+          <rect x="60" y="66" width="340" height="22" rx="6" fill={surfAlt} stroke={border} strokeWidth="1" />
+          <rect x="72" y="74" width="30" height="6" rx="2" fill={border} />
+          <circle cx="230" cy="180" r="20" stroke={border} strokeWidth="2" fill="none" opacity="0.2" />
+          <path d="M230 160 A20 20 0 0 1 250 180" stroke={border} strokeWidth="2.5" fill="none" strokeLinecap="round" />
           {[0, 1, 2].map(i => (
-            <circle key={i} cx={230 + i * 10} cy="72" r="2.5" fill={accent} opacity={0.3 + i * 0.2} />
+            <circle key={i} cx={210 + i * 20} cy="220" r="3" fill={border} opacity={0.15 + i * 0.1} />
           ))}
+          <rect x="560" y="66" width="340" height="280" rx="6" fill="white" stroke={accent} strokeWidth="1" />
+          <rect x="580" y="80" width="300" height="160" rx="6" fill="white" stroke={accent} strokeWidth="1.5" />
+          <circle cx="600" cy="104" r="6" fill={accent} opacity="0.4" stroke={accent} strokeWidth="1.5" />
+          <polyline points="596,104 599,108 605,100" stroke={accent} strokeWidth="1.5" fill="none" strokeLinecap="round" />
+          <rect x="616" y="100" width="140" height="5" rx="2" fill={accent} opacity="0.3" />
+          <circle cx="600" cy="136" r="6" fill={accent} opacity="0.4" stroke={accent} strokeWidth="1.5" />
+          <polyline points="596,136 599,140 605,132" stroke={accent} strokeWidth="1.5" fill="none" strokeLinecap="round" />
+          <rect x="616" y="132" width="160" height="5" rx="2" fill={accent} opacity="0.3" />
+          <circle cx="600" cy="168" r="6" fill="none" stroke={accent} strokeWidth="1.5" />
+          <rect x="616" y="164" width="120" height="5" rx="2" fill={accent} opacity="0.15" />
+          {[0, 1, 2].map(i => (
+            <circle key={i} cx={620 + i * 12} cy="186" r="2.5" fill={accent} opacity={0.2 + i * 0.15} />
+          ))}
+          <circle cx="600" cy="204" r="6" fill="none" stroke={accent} strokeWidth="0.8" opacity="0.3" />
+          <rect x="616" y="200" width="100" height="5" rx="2" fill={accent} opacity="0.08" />
+          <rect x="580" y="322" width="300" height="22" rx="11" fill="white" stroke={accent} strokeWidth="1.5" />
+          <rect x="600" y="330" width="100" height="6" rx="3" fill={primary} opacity="0.25" />
+          <circle cx="866" cy="333" r="8" fill={accent} />
+          <path d="M866 338 L866 329 M863 332 L866 328 L869 332" stroke="white" strokeWidth="1.5" strokeLinecap="round" fill="none" />
         </svg>
       );
 
-    /* 41 — Rate Limit / Quota Warning: clock with quota bar */
+    /* 41 — Rate Limit / Quota Warning: sudden banner vs progressive notification */
     case 41:
       return (
         <svg {...svgProps}>
-          {/* Clock */}
-          <circle cx="100" cy="50" r="20" stroke={accent} strokeWidth="2" fill="none" />
-          <line x1="100" y1="50" x2="100" y2="38" stroke={accent} strokeWidth="1.5" strokeLinecap="round" />
-          <line x1="100" y1="50" x2="110" y2="50" stroke={accent} strokeWidth="1.5" strokeLinecap="round" />
-          {/* Quota bar */}
-          <rect x="150" y="38" width="120" height="10" rx="5" fill={surfAlt} stroke={border} strokeWidth="0.5" />
-          <rect x="150" y="38" width="100" height="10" rx="5" fill="#eab308" opacity="0.4" />
-          <text x="210" y="60" textAnchor="middle" fontSize="7" fill="#eab308">80% used</text>
+          <rect x="20" y="20" width="420" height="360" rx="10" fill={surfAlt} stroke={border} strokeWidth="1.5" />
+          <rect x="520" y="20" width="420" height="360" rx="10" fill={surfAlt} stroke={accent} strokeWidth="1.5" />
+          <text x="230" y="46" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="11" fontWeight="700" fill={primary}>Today</text>
+          <text x="730" y="46" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="11" fontWeight="700" fill={accent}>New</text>
+          <text x="480" y="204" textAnchor="middle" fontSize="18" fill={muted}>→</text>
+          <rect x="60" y="66" width="340" height="280" rx="6" fill="white" stroke={border} strokeWidth="1.5" />
+          <rect x="60" y="66" width="340" height="22" rx="6" fill={surfAlt} stroke={border} strokeWidth="1" />
+          <rect x="72" y="74" width="30" height="6" rx="2" fill={border} />
+          <rect x="60" y="88" width="340" height="30" rx="0" fill="#eab308" opacity="0.12" stroke="#eab308" strokeWidth="1" />
+          <rect x="80" y="98" width="140" height="4" rx="2" fill="#eab308" opacity="0.4" />
+          <rect x="80" y="108" width="100" height="3" rx="1" fill="#eab308" opacity="0.25" />
+          <rect x="560" y="66" width="340" height="280" rx="6" fill="white" stroke={accent} strokeWidth="1" />
+          <rect x="580" y="80" width="120" height="6" rx="2" fill={accent} opacity="0.4" />
+          <rect x="580" y="94" width="280" height="4" rx="2" fill={accent} opacity="0.15" />
+          <rect x="560" y="312" width="340" height="34" rx="0" fill={surfAlt} stroke={accent} strokeWidth="0.5" />
+          <rect x="580" y="318" width="120" height="4" rx="2" fill="#eab308" opacity="0.4" />
+          <rect x="580" y="328" width="200" height="6" rx="3" fill={surfAlt} stroke="#eab308" strokeWidth="0.5" />
+          <rect x="580" y="328" width="160" height="6" rx="3" fill="#eab308" opacity="0.35" />
+          <rect x="580" y="290" width="300" height="22" rx="11" fill="white" stroke={accent} strokeWidth="1.5" />
+          <rect x="600" y="298" width="100" height="6" rx="3" fill={primary} opacity="0.25" />
+          <circle cx="866" cy="301" r="8" fill={accent} />
+          <path d="M866 306 L866 297 M863 300 L866 296 L869 300" stroke="white" strokeWidth="1.5" strokeLinecap="round" fill="none" />
         </svg>
       );
 
     /* ===== CATEGORY H — Accessibility & Orientation (42-46) ===== */
 
-    /* 42 — Spatial Orientation: mini layout diagram with state announcement */
+    /* 42 — Spatial Orientation: no equivalent vs keyboard-triggered state summary */
     case 42:
       return (
         <svg {...svgProps}>
-          {/* Mini 5-region layout */}
-          <rect x="30" y="14" width="100" height="72" rx="4" fill="none" stroke={border} strokeWidth="1" />
-          <rect x="30" y="14" width="24" height="52" rx="2" fill={surfAlt} stroke={border} strokeWidth="0.5" />
-          <rect x="56" y="14" width="48" height="52" rx="0" fill="none" stroke={accent} strokeWidth="1" />
-          <rect x="106" y="14" width="24" height="52" rx="2" fill={surfAlt} stroke={border} strokeWidth="0.5" />
-          <rect x="30" y="68" width="100" height="18" rx="2" fill={surfAlt} stroke={accent} strokeWidth="0.5" />
-          {/* Speech bubble announcement */}
-          <rect x="148" y="16" width="140" height="52" rx="6" fill={surfAlt} stroke={accent} strokeWidth="1" />
-          <polygon points="145,40 155,36 155,44" fill={surfAlt} stroke={accent} strokeWidth="1" />
-          <text x="158" y="32" fontSize="6" fill={primary} fontFamily="var(--font-sans)">4 responses</text>
-          <text x="158" y="44" fontSize="6" fill={muted} fontFamily="var(--font-sans)">Left: 2 pinned · Right: closed</text>
-          <text x="158" y="56" fontSize="6" fill={muted} fontFamily="var(--font-sans)">Prompt input focused</text>
-          {/* Keyboard shortcut */}
-          <rect x="178" y="74" width="80" height="14" rx="3" fill={accent} opacity="0.1" />
-          <text x="218" y="84" textAnchor="middle" fontSize="6" fill={accent} fontFamily="var(--font-mono)">Ctrl + /</text>
+          <rect x="20" y="20" width="420" height="360" rx="10" fill={surfAlt} stroke={border} strokeWidth="1.5" />
+          <rect x="520" y="20" width="420" height="360" rx="10" fill={surfAlt} stroke={accent} strokeWidth="1.5" />
+          <text x="230" y="46" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="11" fontWeight="700" fill={primary}>Today</text>
+          <text x="730" y="46" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="11" fontWeight="700" fill={accent}>New</text>
+          <text x="480" y="204" textAnchor="middle" fontSize="18" fill={muted}>→</text>
+          <rect x="60" y="66" width="340" height="280" rx="6" fill="white" stroke={border} strokeWidth="1.5" />
+          <rect x="60" y="66" width="340" height="22" rx="6" fill={surfAlt} stroke={border} strokeWidth="1" />
+          <rect x="72" y="74" width="30" height="6" rx="2" fill={border} />
+          <rect x="80" y="100" width="120" height="6" rx="2" fill={border} opacity="0.15" />
+          <rect x="80" y="114" width="280" height="4" rx="2" fill={border} opacity="0.08" />
+          <rect x="80" y="124" width="260" height="4" rx="2" fill={border} opacity="0.08" />
+          <rect x="560" y="66" width="340" height="280" rx="6" fill="white" stroke={accent} strokeWidth="1" />
+          <rect x="580" y="80" width="60" height="100" rx="3" fill={surfAlt} stroke={accent} strokeWidth="0.5" />
+          <rect x="646" y="80" width="120" height="100" rx="0" fill="white" stroke={accent} strokeWidth="0.8" />
+          <rect x="772" y="80" width="60" height="100" rx="3" fill={surfAlt} stroke={accent} strokeWidth="0.5" />
+          <rect x="580" y="186" width="252" height="20" rx="3" fill={surfAlt} stroke={accent} strokeWidth="0.5" />
+          <rect x="600" y="220" width="260" height="70" rx="8" fill="white" stroke={accent} strokeWidth="1.5" />
+          <polygon points="660,218 670,220 680,218" fill="white" stroke={accent} strokeWidth="1" />
+          <rect x="616" y="234" width="160" height="4" rx="2" fill={accent} opacity="0.3" />
+          <rect x="616" y="246" width="200" height="4" rx="2" fill={accent} opacity="0.2" />
+          <rect x="616" y="258" width="140" height="4" rx="2" fill={accent} opacity="0.15" />
+          <rect x="580" y="322" width="300" height="22" rx="11" fill="white" stroke={accent} strokeWidth="1.5" />
+          <rect x="600" y="330" width="100" height="6" rx="3" fill={primary} opacity="0.25" />
+          <circle cx="866" cy="333" r="8" fill={accent} />
+          <path d="M866 338 L866 329 M863 332 L866 328 L869 332" stroke="white" strokeWidth="1.5" strokeLinecap="round" fill="none" />
         </svg>
       );
 
-    /* 43 — Landmark Navigation: brackets with region labels */
+    /* 43 — Landmark Navigation: hidden landmarks vs first-class navigation dialog */
     case 43:
       return (
         <svg {...svgProps}>
-          {/* Regions as labeled brackets */}
-          {[
-            { x: 20, w: 70, label: 'Left panel' },
-            { x: 100, w: 120, label: 'AI output' },
-            { x: 230, w: 70, label: 'Right panel' },
-          ].map((r, i) => (
-            <g key={i}>
-              <rect x={r.x} y="20" width={r.w} height="50" rx="4" fill={surfAlt} stroke={i === 1 ? accent : border} strokeWidth={i === 1 ? '1.5' : '1'} strokeDasharray={i === 1 ? 'none' : '4,3'} />
-              <text x={r.x + r.w / 2} y="50" textAnchor="middle" fontSize="7" fill={i === 1 ? accent : muted}>{r.label}</text>
-            </g>
-          ))}
-          {/* Bottom bar */}
-          <rect x="20" y="76" width="280" height="14" rx="3" fill={surfAlt} stroke={border} strokeWidth="0.5" />
-          <text x="160" y="86" textAnchor="middle" fontSize="6" fill={muted}>Control center</text>
+          <rect x="20" y="20" width="420" height="360" rx="10" fill={surfAlt} stroke={border} strokeWidth="1.5" />
+          <rect x="520" y="20" width="420" height="360" rx="10" fill={surfAlt} stroke={accent} strokeWidth="1.5" />
+          <text x="230" y="46" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="11" fontWeight="700" fill={primary}>Today</text>
+          <text x="730" y="46" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="11" fontWeight="700" fill={accent}>New</text>
+          <text x="480" y="204" textAnchor="middle" fontSize="18" fill={muted}>→</text>
+          <rect x="60" y="66" width="340" height="280" rx="6" fill="white" stroke={border} strokeWidth="1.5" />
+          <rect x="60" y="66" width="340" height="22" rx="6" fill={surfAlt} stroke={border} strokeWidth="1" />
+          <rect x="72" y="74" width="30" height="6" rx="2" fill={border} />
+          <rect x="60" y="90" width="80" height="256" fill={surfAlt} stroke={border} strokeWidth="0.5" />
+          <rect x="72" y="104" width="50" height="5" rx="2" fill={border} opacity="0.25" />
+          <rect x="72" y="118" width="40" height="5" rx="2" fill={border} opacity="0.25" />
+          <rect x="160" y="100" width="200" height="6" rx="2" fill={border} opacity="0.2" />
+          <rect x="560" y="66" width="340" height="280" rx="6" fill="white" stroke={accent} strokeWidth="1" />
+          <rect x="560" y="66" width="80" height="280" rx="0" fill={surfAlt} stroke={accent} strokeWidth="0.3" />
+          <rect x="840" y="66" width="60" height="280" rx="0" fill={surfAlt} stroke={accent} strokeWidth="0.3" />
+          <rect x="620" y="130" width="220" height="140" rx="8" fill="white" stroke={accent} strokeWidth="2" />
+          <rect x="640" y="146" width="80" height="5" rx="2" fill={accent} opacity="0.5" />
+          <rect x="640" y="162" width="180" height="16" rx="4" fill={accent} opacity="0.1" stroke={accent} strokeWidth="0.5" />
+          <rect x="652" y="167" width="60" height="5" rx="2" fill={accent} opacity="0.3" />
+          <rect x="640" y="186" width="180" height="16" rx="4" fill="white" stroke={accent} strokeWidth="0.5" />
+          <rect x="652" y="191" width="50" height="5" rx="2" fill={accent} opacity="0.2" />
+          <rect x="640" y="210" width="180" height="16" rx="4" fill="white" stroke={accent} strokeWidth="0.5" />
+          <rect x="652" y="215" width="70" height="5" rx="2" fill={accent} opacity="0.2" />
+          <rect x="640" y="234" width="180" height="16" rx="4" fill="white" stroke={accent} strokeWidth="0.5" />
+          <rect x="652" y="239" width="55" height="5" rx="2" fill={accent} opacity="0.2" />
+          <rect x="580" y="322" width="300" height="22" rx="11" fill="white" stroke={accent} strokeWidth="1.5" />
+          <rect x="600" y="330" width="100" height="6" rx="3" fill={primary} opacity="0.25" />
+          <circle cx="866" cy="333" r="8" fill={accent} />
+          <path d="M866 338 L866 329 M863 332 L866 328 L869 332" stroke="white" strokeWidth="1.5" strokeLinecap="round" fill="none" />
         </svg>
       );
 
-    /* 44 — Reading Mode: 3-column collapses to focused single column */
+    /* 44 — Reading Mode: cluttered 3-column vs focused single column */
     case 44:
       return (
         <svg {...svgProps}>
-          {/* Before: 3-column */}
-          <rect x="20" y="10" width="110" height="72" rx="4" fill="none" stroke={border} strokeWidth="1" />
-          <rect x="20" y="10" width="24" height="72" rx="2" fill={surfAlt} stroke={border} strokeWidth="0.5" opacity="0.5" />
-          <rect x="46" y="10" width="60" height="72" rx="0" fill="none" stroke={border} strokeWidth="0.5" />
-          <rect x="108" y="10" width="22" height="72" rx="2" fill={surfAlt} stroke={border} strokeWidth="0.5" opacity="0.5" />
-          <text x="76" y="50" textAnchor="middle" fontSize="6" fill={muted}>3-col</text>
-          {/* Arrow */}
-          <text x="148" y="50" textAnchor="middle" fontSize="12" fill={accent}>→</text>
-          {/* After: single focused column */}
-          <rect x="174" y="10" width="120" height="72" rx="4" fill={surfAlt} stroke={accent} strokeWidth="1.5" />
-          {[0,1,2,3,4].map(i => (
-            <rect key={i} x="190" y={22 + i * 12} width={88 - (i % 2) * 16} height="4" rx="1" fill={accent} opacity={0.25 - i * 0.03} />
-          ))}
-          <text x="234" y="94" textAnchor="middle" fontSize="6" fill={accent}>Focused reading</text>
+          <rect x="20" y="20" width="420" height="360" rx="10" fill={surfAlt} stroke={border} strokeWidth="1.5" />
+          <rect x="520" y="20" width="420" height="360" rx="10" fill={surfAlt} stroke={accent} strokeWidth="1.5" />
+          <text x="230" y="46" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="11" fontWeight="700" fill={primary}>Today</text>
+          <text x="730" y="46" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="11" fontWeight="700" fill={accent}>New</text>
+          <text x="480" y="204" textAnchor="middle" fontSize="18" fill={muted}>→</text>
+          <rect x="60" y="66" width="340" height="280" rx="6" fill="white" stroke={border} strokeWidth="1.5" />
+          <rect x="60" y="66" width="70" height="280" rx="0" fill={surfAlt} stroke={border} strokeWidth="0.5" />
+          <rect x="68" y="80" width="50" height="4" rx="1" fill={border} opacity="0.3" />
+          <rect x="68" y="92" width="40" height="4" rx="1" fill={border} opacity="0.2" />
+          <rect x="148" y="80" width="120" height="5" rx="2" fill={border} opacity="0.3" />
+          <rect x="330" y="66" width="70" height="280" rx="0" fill={surfAlt} stroke={border} strokeWidth="0.5" />
+          <rect x="338" y="80" width="50" height="4" rx="1" fill={border} opacity="0.2" />
+          <rect x="60" y="316" width="340" height="30" fill={surfAlt} stroke={border} strokeWidth="0.5" />
+          <rect x="560" y="66" width="340" height="280" rx="6" fill="white" stroke={accent} strokeWidth="1" />
+          <rect x="620" y="90" width="220" height="6" rx="2" fill={accent} opacity="0.5" />
+          <rect x="600" y="114" width="260" height="4" rx="2" fill={accent} opacity="0.2" />
+          <rect x="600" y="128" width="240" height="4" rx="2" fill={accent} opacity="0.2" />
+          <rect x="600" y="142" width="250" height="4" rx="2" fill={accent} opacity="0.2" />
+          <rect x="600" y="162" width="220" height="4" rx="2" fill={accent} opacity="0.15" />
+          <rect x="600" y="176" width="260" height="4" rx="2" fill={accent} opacity="0.15" />
+          <rect x="600" y="190" width="230" height="4" rx="2" fill={accent} opacity="0.15" />
+          <rect x="580" y="322" width="300" height="22" rx="11" fill="white" stroke={accent} strokeWidth="1.5" />
+          <rect x="600" y="330" width="100" height="6" rx="3" fill={primary} opacity="0.25" />
+          <circle cx="866" cy="333" r="8" fill={accent} />
+          <path d="M866 338 L866 329 M863 332 L866 328 L869 332" stroke="white" strokeWidth="1.5" strokeLinecap="round" fill="none" />
         </svg>
       );
 
-    /* 45 — Focus Indicator: element with visible focus ring */
+    /* 45 — Focus Indicator: suppressed vs visible branded focus ring */
     case 45:
       return (
         <svg {...svgProps}>
-          {/* Button without focus */}
-          <rect x="40" y="36" width="80" height="28" rx="6" fill={surfAlt} stroke={border} strokeWidth="1" />
-          <rect x="56" y="47" width="48" height="4" rx="1" fill={muted} opacity="0.3" />
-          {/* Button with focus ring */}
-          <rect x="180" y="36" width="80" height="28" rx="6" fill={surfAlt} stroke={accent} strokeWidth="1.5" />
-          <rect x="176" y="32" width="88" height="36" rx="9" stroke={accent} strokeWidth="2" strokeDasharray="none" fill="none" opacity="0.5" />
-          <rect x="196" y="47" width="48" height="4" rx="1" fill={accent} opacity="0.5" />
+          <rect x="20" y="20" width="420" height="360" rx="10" fill={surfAlt} stroke={border} strokeWidth="1.5" />
+          <rect x="520" y="20" width="420" height="360" rx="10" fill={surfAlt} stroke={accent} strokeWidth="1.5" />
+          <text x="230" y="46" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="11" fontWeight="700" fill={primary}>Today</text>
+          <text x="730" y="46" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="11" fontWeight="700" fill={accent}>New</text>
+          <text x="480" y="204" textAnchor="middle" fontSize="18" fill={muted}>→</text>
+          <rect x="60" y="66" width="340" height="280" rx="6" fill="white" stroke={border} strokeWidth="1.5" />
+          <rect x="60" y="66" width="340" height="22" rx="6" fill={surfAlt} stroke={border} strokeWidth="1" />
+          <rect x="72" y="74" width="30" height="6" rx="2" fill={border} />
+          <rect x="80" y="120" width="120" height="24" rx="6" fill={surfAlt} stroke={border} strokeWidth="1" />
+          <rect x="96" y="128" width="60" height="6" rx="2" fill={border} opacity="0.3" />
+          <rect x="80" y="160" width="120" height="24" rx="6" fill={surfAlt} stroke={border} strokeWidth="1" />
+          <rect x="96" y="168" width="60" height="6" rx="2" fill={border} opacity="0.3" />
+          <rect x="80" y="200" width="120" height="24" rx="6" fill={surfAlt} stroke={border} strokeWidth="1" />
+          <rect x="96" y="208" width="60" height="6" rx="2" fill={border} opacity="0.3" />
+          <rect x="560" y="66" width="340" height="280" rx="6" fill="white" stroke={accent} strokeWidth="1" />
+          <rect x="580" y="120" width="120" height="24" rx="6" fill={surfAlt} stroke={accent} strokeWidth="0.8" />
+          <rect x="596" y="128" width="60" height="6" rx="2" fill={accent} opacity="0.2" />
+          <rect x="580" y="160" width="120" height="24" rx="6" fill={surfAlt} stroke={accent} strokeWidth="1.5" />
+          <rect x="574" y="154" width="132" height="36" rx="10" stroke={accent} strokeWidth="2.5" fill="none" opacity="0.4" />
+          <rect x="596" y="168" width="60" height="6" rx="2" fill={accent} opacity="0.4" />
+          <rect x="580" y="200" width="120" height="24" rx="6" fill={surfAlt} stroke={accent} strokeWidth="0.8" />
+          <rect x="596" y="208" width="60" height="6" rx="2" fill={accent} opacity="0.2" />
+          <rect x="580" y="322" width="300" height="22" rx="11" fill="white" stroke={accent} strokeWidth="1.5" />
+          <rect x="600" y="330" width="100" height="6" rx="3" fill={primary} opacity="0.25" />
+          <circle cx="866" cy="333" r="8" fill={accent} />
+          <path d="M866 338 L866 329 M863 332 L866 328 L869 332" stroke="white" strokeWidth="1.5" strokeLinecap="round" fill="none" />
         </svg>
       );
 
-    /* 46 — Reduced Motion: motion toggle icon */
+    /* 46 — Reduced Motion: global override vs per-component contract */
     case 46:
       return (
         <svg {...svgProps}>
-          {/* Motion waves (crossed out) */}
-          <path d="M110 30 C120 20, 120 60, 110 50" stroke={muted} strokeWidth="1.5" fill="none" />
-          <path d="M120 26 C134 16, 134 64, 120 54" stroke={muted} strokeWidth="1.5" fill="none" />
-          <path d="M130 22 C148 10, 148 70, 130 58" stroke={muted} strokeWidth="1.5" fill="none" />
-          {/* Strike-through */}
-          <line x1="100" y1="60" x2="150" y2="20" stroke={accent} strokeWidth="2" strokeLinecap="round" />
-          {/* Label */}
-          <text x="200" y="44" textAnchor="middle" fontSize="8" fill={muted}>prefers-</text>
-          <text x="200" y="56" textAnchor="middle" fontSize="8" fill={accent}>reduced-motion</text>
+          <rect x="20" y="20" width="420" height="360" rx="10" fill={surfAlt} stroke={border} strokeWidth="1.5" />
+          <rect x="520" y="20" width="420" height="360" rx="10" fill={surfAlt} stroke={accent} strokeWidth="1.5" />
+          <text x="230" y="46" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="11" fontWeight="700" fill={primary}>Today</text>
+          <text x="730" y="46" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="11" fontWeight="700" fill={accent}>New</text>
+          <text x="480" y="204" textAnchor="middle" fontSize="18" fill={muted}>→</text>
+          <rect x="60" y="66" width="340" height="280" rx="6" fill="white" stroke={border} strokeWidth="1.5" />
+          <rect x="60" y="66" width="340" height="22" rx="6" fill={surfAlt} stroke={border} strokeWidth="1" />
+          <rect x="72" y="74" width="30" height="6" rx="2" fill={border} />
+          <path d="M180 140 C196 120, 196 180, 180 160" stroke={border} strokeWidth="1.5" fill="none" />
+          <path d="M194 134 C216 112, 216 188, 194 166" stroke={border} strokeWidth="1.5" fill="none" />
+          <path d="M208 128 C236 102, 236 198, 208 172" stroke={border} strokeWidth="1.5" fill="none" />
+          <line x1="170" y1="175" x2="240" y2="120" stroke={border} strokeWidth="2.5" strokeLinecap="round" />
+          <rect x="120" y="200" width="200" height="16" rx="4" fill={surfAlt} stroke={border} strokeWidth="0.5" />
+          <rect x="132" y="205" width="130" height="5" rx="2" fill={border} opacity="0.2" />
+          <rect x="560" y="66" width="340" height="280" rx="6" fill="white" stroke={accent} strokeWidth="1" />
+          <rect x="580" y="80" width="300" height="50" rx="6" fill="white" stroke={accent} strokeWidth="1" />
+          <rect x="596" y="90" width="80" height="5" rx="2" fill={accent} opacity="0.4" />
+          <rect x="596" y="102" width="140" height="4" rx="2" fill={accent} opacity="0.15" />
+          <rect x="820" y="86" width="40" height="12" rx="6" fill={accent} opacity="0.1" stroke={accent} strokeWidth="0.5" />
+          <rect x="580" y="140" width="300" height="50" rx="6" fill="white" stroke={accent} strokeWidth="1" />
+          <rect x="596" y="150" width="80" height="5" rx="2" fill={accent} opacity="0.4" />
+          <rect x="596" y="162" width="120" height="4" rx="2" fill={accent} opacity="0.15" />
+          <rect x="820" y="146" width="40" height="12" rx="6" fill={accent} opacity="0.1" stroke={accent} strokeWidth="0.5" />
+          <rect x="580" y="200" width="300" height="50" rx="6" fill="white" stroke={accent} strokeWidth="1" />
+          <rect x="596" y="210" width="80" height="5" rx="2" fill={accent} opacity="0.4" />
+          <rect x="596" y="222" width="160" height="4" rx="2" fill={accent} opacity="0.15" />
+          <rect x="820" y="206" width="40" height="12" rx="6" fill={accent} opacity="0.1" stroke={accent} strokeWidth="0.5" />
+          <rect x="580" y="322" width="300" height="22" rx="11" fill="white" stroke={accent} strokeWidth="1.5" />
+          <rect x="600" y="330" width="100" height="6" rx="3" fill={primary} opacity="0.25" />
+          <circle cx="866" cy="333" r="8" fill={accent} />
+          <path d="M866 338 L866 329 M863 332 L866 328 L869 332" stroke="white" strokeWidth="1.5" strokeLinecap="round" fill="none" />
         </svg>
       );
 
     /* ===== CATEGORY I — Settings & Preferences (47-50) ===== */
 
-    /* 47 — User Preferences Panel: panel with toggles */
+    /* 47 — User Preferences: settings page vs right column panel */
     case 47:
       return (
         <svg {...svgProps}>
-          <rect x="60" y="8" width="200" height="84" rx="6" fill={surfAlt} stroke={border} strokeWidth="0.5" />
-          <text x="160" y="22" textAnchor="middle" fontSize="8" fill={primary} fontWeight="600">Preferences</text>
+          <rect x="20" y="20" width="420" height="360" rx="10" fill={surfAlt} stroke={border} strokeWidth="1.5" />
+          <rect x="520" y="20" width="420" height="360" rx="10" fill={surfAlt} stroke={accent} strokeWidth="1.5" />
+          <text x="230" y="46" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="11" fontWeight="700" fill={primary}>Today</text>
+          <text x="730" y="46" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="11" fontWeight="700" fill={accent}>New</text>
+          <text x="480" y="204" textAnchor="middle" fontSize="18" fill={muted}>→</text>
+          <rect x="60" y="66" width="340" height="280" rx="6" fill="white" stroke={border} strokeWidth="1.5" />
+          <rect x="60" y="66" width="340" height="22" rx="6" fill={surfAlt} stroke={border} strokeWidth="1" />
+          <rect x="72" y="74" width="30" height="6" rx="2" fill={border} />
+          <rect x="80" y="100" width="80" height="6" rx="2" fill={border} opacity="0.4" />
+          {[0, 1, 2, 3].map(i => (
+            <g key={i}>
+              <rect x="80" y={124 + i * 34} width="120" height="5" rx="2" fill={border} opacity="0.25" />
+              <rect x="320" y={120 + i * 34} width="30" height="14" rx="7" fill={i === 1 ? border : surfAlt} opacity={i === 1 ? 0.3 : 1} stroke={border} strokeWidth="0.8" />
+              <circle cx={i === 1 ? 340 : 328} cy={127 + i * 34} r="5" fill={border} opacity="0.3" />
+            </g>
+          ))}
+          <rect x="560" y="66" width="340" height="280" rx="6" fill="white" stroke={accent} strokeWidth="1" />
+          <rect x="580" y="80" width="180" height="6" rx="2" fill={accent} opacity="0.3" />
+          <rect x="580" y="94" width="160" height="4" rx="2" fill={accent} opacity="0.15" />
+          <rect x="780" y="66" width="120" height="280" rx="0" fill={surfAlt} stroke={accent} strokeWidth="0.8" />
+          <rect x="790" y="80" width="60" height="5" rx="2" fill={accent} opacity="0.5" />
           {[0, 1, 2].map(i => {
-            const y = 32 + i * 20;
+            const y = 100 + i * 30;
             const on = i !== 1;
             return (
               <g key={i}>
-                <rect x="76" y={y} width="100" height="4" rx="1" fill={muted} opacity="0.4" />
-                <rect x="210" y={y - 3} width="24" height="12" rx="6" fill={on ? accent : border} opacity={on ? 0.4 : 0.2} />
-                <circle cx={on ? 228 : 216} cy={y + 3} r="4.5" fill={on ? accent : muted} opacity={on ? 0.8 : 0.4} />
+                <rect x="790" y={y} width="60" height="4" rx="1" fill={accent} opacity="0.2" />
+                <rect x="860" y={y - 3} width="24" height="12" rx="6" fill={on ? accent : surfAlt} opacity={on ? 0.4 : 1} stroke={accent} strokeWidth="0.8" />
+                <circle cx={on ? 878 : 866} cy={y + 3} r="4.5" fill={on ? accent : muted} opacity={on ? 0.7 : 0.3} />
               </g>
             );
           })}
+          <rect x="580" y="322" width="300" height="22" rx="11" fill="white" stroke={accent} strokeWidth="1.5" />
+          <rect x="600" y="330" width="100" height="6" rx="3" fill={primary} opacity="0.25" />
+          <circle cx="866" cy="333" r="8" fill={accent} />
+          <path d="M866 338 L866 329 M863 332 L866 328 L869 332" stroke="white" strokeWidth="1.5" strokeLinecap="round" fill="none" />
         </svg>
       );
 
-    /* 48 — Theme Toggle: sun and moon */
+    /* 48 — Theme Toggle: page reload vs instant cross-fade */
     case 48:
       return (
         <svg {...svgProps}>
-          {/* Sun */}
-          <circle cx="110" cy="50" r="14" fill={accent} opacity="0.2" stroke={accent} strokeWidth="1.5" />
-          {[0, 1, 2, 3, 4, 5, 6, 7].map(i => {
-            const angle = (i * 45) * Math.PI / 180;
-            const x1 = 110 + Math.cos(angle) * 20;
-            const y1 = 50 + Math.sin(angle) * 20;
-            const x2 = 110 + Math.cos(angle) * 24;
-            const y2 = 50 + Math.sin(angle) * 24;
-            return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke={accent} strokeWidth="1.5" strokeLinecap="round" />;
-          })}
-          {/* Divider */}
-          <line x1="160" y1="30" x2="160" y2="70" stroke={border} strokeWidth="1" />
-          {/* Moon */}
-          <circle cx="210" cy="50" r="14" fill={primary} opacity="0.2" stroke={primary} strokeWidth="1.5" />
-          <circle cx="220" cy="42" r="12" fill={surfAlt} />
+          <rect x="20" y="20" width="420" height="360" rx="10" fill={surfAlt} stroke={border} strokeWidth="1.5" />
+          <rect x="520" y="20" width="420" height="360" rx="10" fill={surfAlt} stroke={accent} strokeWidth="1.5" />
+          <text x="230" y="46" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="11" fontWeight="700" fill={primary}>Today</text>
+          <text x="730" y="46" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="11" fontWeight="700" fill={accent}>New</text>
+          <text x="480" y="204" textAnchor="middle" fontSize="18" fill={muted}>→</text>
+          <rect x="60" y="66" width="340" height="280" rx="6" fill="white" stroke={border} strokeWidth="1.5" />
+          <rect x="60" y="66" width="340" height="22" rx="6" fill={surfAlt} stroke={border} strokeWidth="1" />
+          <rect x="72" y="74" width="30" height="6" rx="2" fill={border} />
+          <rect x="80" y="100" width="80" height="6" rx="2" fill={border} opacity="0.4" />
+          <rect x="80" y="120" width="120" height="5" rx="2" fill={border} opacity="0.25" />
+          <rect x="80" y="162" width="80" height="5" rx="2" fill={border} opacity="0.3" />
+          <rect x="320" y="158" width="30" height="14" rx="7" fill={border} opacity="0.3" stroke={border} strokeWidth="0.8" />
+          <circle cx="340" cy="165" r="5" fill={border} opacity="0.4" />
+          <rect x="60" y="200" width="340" height="40" rx="0" fill="white" opacity="0.5" />
+          <rect x="60" y="200" width="340" height="40" rx="0" fill="none" stroke={border} strokeWidth="0.5" strokeDasharray="4,3" />
+          <rect x="560" y="66" width="340" height="280" rx="6" fill="white" stroke={accent} strokeWidth="1" />
+          <rect x="580" y="80" width="120" height="6" rx="2" fill={accent} opacity="0.4" />
+          <rect x="580" y="94" width="280" height="4" rx="2" fill={accent} opacity="0.15" />
+          <rect x="580" y="130" width="150" height="120" rx="6" fill="white" stroke={accent} strokeWidth="0.8" />
+          <rect x="590" y="140" width="80" height="5" rx="2" fill={accent} opacity="0.3" />
+          <rect x="590" y="152" width="120" height="3" rx="1" fill={accent} opacity="0.15" />
+          <rect x="730" y="130" width="150" height="120" rx="6" fill={primary} opacity="0.1" stroke={accent} strokeWidth="0.8" />
+          <rect x="740" y="140" width="80" height="5" rx="2" fill={accent} opacity="0.5" />
+          <rect x="740" y="152" width="120" height="3" rx="1" fill={accent} opacity="0.25" />
+          <rect x="700" y="270" width="40" height="18" rx="9" fill={accent} opacity="0.3" stroke={accent} strokeWidth="1" />
+          <circle cx="730" cy="279" r="7" fill={accent} opacity="0.7" />
+          <rect x="580" y="322" width="300" height="22" rx="11" fill="white" stroke={accent} strokeWidth="1.5" />
+          <rect x="600" y="330" width="100" height="6" rx="3" fill={primary} opacity="0.25" />
+          <circle cx="866" cy="333" r="8" fill={accent} />
+          <path d="M866 338 L866 329 M863 332 L866 328 L869 332" stroke="white" strokeWidth="1.5" strokeLinecap="round" fill="none" />
         </svg>
       );
 
-    /* 49 — Notification Preferences: bell with settings */
+    /* 49 — Notification Preferences: isolated settings vs contextual from notification */
     case 49:
       return (
         <svg {...svgProps}>
-          {/* Bell */}
-          <path d="M150 24 C150 16, 170 16, 170 24 L172 44 L148 44 Z" stroke={accent} strokeWidth="1.5" fill={accent} opacity="0.15" />
-          <circle cx="160" cy="48" r="3" fill={accent} opacity="0.4" />
-          <line x1="146" y1="44" x2="174" y2="44" stroke={accent} strokeWidth="1.5" strokeLinecap="round" />
-          {/* Settings toggles */}
+          <rect x="20" y="20" width="420" height="360" rx="10" fill={surfAlt} stroke={border} strokeWidth="1.5" />
+          <rect x="520" y="20" width="420" height="360" rx="10" fill={surfAlt} stroke={accent} strokeWidth="1.5" />
+          <text x="230" y="46" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="11" fontWeight="700" fill={primary}>Today</text>
+          <text x="730" y="46" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="11" fontWeight="700" fill={accent}>New</text>
+          <text x="480" y="204" textAnchor="middle" fontSize="18" fill={muted}>→</text>
+          <rect x="60" y="66" width="340" height="280" rx="6" fill="white" stroke={border} strokeWidth="1.5" />
+          <rect x="60" y="66" width="340" height="22" rx="6" fill={surfAlt} stroke={border} strokeWidth="1" />
+          <rect x="72" y="74" width="30" height="6" rx="2" fill={border} />
+          <rect x="80" y="100" width="100" height="6" rx="2" fill={border} opacity="0.4" />
+          {[0, 1, 2, 3].map(i => (
+            <g key={i}>
+              <rect x="80" y={124 + i * 28} width="80" height="4" rx="2" fill={border} opacity="0.2" />
+              <rect x="200" y={124 + i * 28} width="40" height="4" rx="2" fill={border} opacity="0.15" />
+              <rect x="320" y={120 + i * 28} width="24" height="12" rx="6" fill={i < 2 ? border : surfAlt} opacity={i < 2 ? 0.25 : 1} stroke={border} strokeWidth="0.8" />
+            </g>
+          ))}
+          <rect x="560" y="66" width="340" height="280" rx="6" fill="white" stroke={accent} strokeWidth="1" />
+          <rect x="580" y="80" width="120" height="6" rx="2" fill={accent} opacity="0.3" />
+          <rect x="560" y="312" width="340" height="34" rx="0" fill={surfAlt} stroke={accent} strokeWidth="0.5" />
+          <rect x="580" y="320" width="200" height="18" rx="6" fill={accent} opacity="0.06" stroke={accent} strokeWidth="0.5" />
+          <rect x="594" y="326" width="80" height="4" rx="2" fill={accent} opacity="0.2" />
+          <rect x="780" y="66" width="120" height="246" rx="0" fill={surfAlt} stroke={accent} strokeWidth="0.8" />
+          <rect x="790" y="80" width="80" height="5" rx="2" fill={accent} opacity="0.5" />
           {[0, 1, 2].map(i => {
-            const y = 58 + i * 14;
+            const y = 100 + i * 28;
             const on = i !== 2;
             return (
               <g key={i}>
-                <rect x="100" y={y} width="50" height="3" rx="1" fill={muted} opacity="0.3" />
-                <rect x="200" y={y - 2} width="20" height="8" rx="4" fill={on ? accent : border} opacity={on ? 0.4 : 0.2} />
-                <circle cx={on ? 216 : 204} cy={y + 2} r="3" fill={on ? accent : muted} opacity={on ? 0.8 : 0.4} />
+                <rect x="790" y={y} width="50" height="4" rx="1" fill={accent} opacity="0.2" />
+                <rect x="860" y={y - 3} width="24" height="12" rx="6" fill={on ? accent : surfAlt} opacity={on ? 0.3 : 1} stroke={accent} strokeWidth="0.5" />
+                <circle cx={on ? 878 : 866} cy={y + 3} r="4" fill={on ? accent : muted} opacity={on ? 0.6 : 0.3} />
               </g>
             );
           })}
+          <path d="M780 330 L790 260" fill="none" stroke={accent} strokeWidth="1" strokeDasharray="4 3" opacity="0.4" />
+          <rect x="580" y="290" width="190" height="22" rx="11" fill="white" stroke={accent} strokeWidth="1.5" />
+          <rect x="600" y="298" width="80" height="6" rx="3" fill={primary} opacity="0.25" />
+          <circle cx="756" cy="301" r="8" fill={accent} />
+          <path d="M756 306 L756 297 M753 300 L756 296 L759 300" stroke="white" strokeWidth="1.5" strokeLinecap="round" fill="none" />
         </svg>
       );
 
-    /* 50 — AI Behavior Settings: slider controls */
+    /* 50 — AI Behavior Settings: no equivalent vs preferences with live preview */
     case 50:
       return (
         <svg {...svgProps}>
-          <rect x="60" y="8" width="200" height="84" rx="6" fill={surfAlt} stroke={border} strokeWidth="0.5" />
-          <text x="160" y="22" textAnchor="middle" fontSize="7" fill={primary} fontWeight="600">AI Behavior</text>
-          {['Verbosity', 'Format', 'Transparency'].map((label, i) => {
-            const y = 34 + i * 20;
+          <rect x="20" y="20" width="420" height="360" rx="10" fill={surfAlt} stroke={border} strokeWidth="1.5" />
+          <rect x="520" y="20" width="420" height="360" rx="10" fill={surfAlt} stroke={accent} strokeWidth="1.5" />
+          <text x="230" y="46" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="11" fontWeight="700" fill={primary}>Today</text>
+          <text x="730" y="46" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="11" fontWeight="700" fill={accent}>New</text>
+          <text x="480" y="204" textAnchor="middle" fontSize="18" fill={muted}>→</text>
+          <rect x="60" y="66" width="340" height="280" rx="6" fill="white" stroke={border} strokeWidth="1.5" />
+          <rect x="60" y="66" width="340" height="22" rx="6" fill={surfAlt} stroke={border} strokeWidth="1" />
+          <rect x="72" y="74" width="30" height="6" rx="2" fill={border} />
+          <rect x="80" y="100" width="120" height="6" rx="2" fill={border} opacity="0.15" />
+          <rect x="80" y="114" width="280" height="4" rx="2" fill={border} opacity="0.08" />
+          <rect x="80" y="124" width="260" height="4" rx="2" fill={border} opacity="0.08" />
+          <rect x="560" y="66" width="340" height="280" rx="6" fill="white" stroke={accent} strokeWidth="1" />
+          <rect x="580" y="80" width="180" height="80" rx="6" fill="white" stroke={accent} strokeWidth="1" />
+          <rect x="596" y="92" width="60" height="5" rx="2" fill={accent} opacity="0.4" />
+          <rect x="596" y="104" width="140" height="4" rx="2" fill={accent} opacity="0.15" />
+          <rect x="596" y="114" width="120" height="4" rx="2" fill={accent} opacity="0.15" />
+          <rect x="780" y="66" width="120" height="280" rx="0" fill={surfAlt} stroke={accent} strokeWidth="0.8" />
+          <rect x="790" y="80" width="70" height="5" rx="2" fill={accent} opacity="0.5" />
+          {[0, 1, 2].map(i => {
+            const y = 104 + i * 40;
             const pos = [0.7, 0.4, 0.9][i];
             return (
               <g key={i}>
-                <text x="76" y={y + 3} fontSize="6" fill={muted}>{label}</text>
-                <rect x="140" y={y} width="100" height="4" rx="2" fill={border} opacity="0.3" />
-                <rect x="140" y={y} width={100 * pos} height="4" rx="2" fill={accent} opacity="0.4" />
-                <circle cx={140 + 100 * pos} cy={y + 2} r="5" fill={accent} opacity="0.7" stroke={accent} strokeWidth="1" />
+                <rect x="790" y={y} width="50" height="4" rx="1" fill={accent} opacity="0.2" />
+                <rect x="790" y={y + 12} width="90" height="4" rx="2" fill={surfAlt} stroke={accent} strokeWidth="0.5" />
+                <rect x="790" y={y + 12} width={90 * pos} height="4" rx="2" fill={accent} opacity="0.3" />
+                <circle cx={790 + 90 * pos} cy={y + 14} r="5" fill={accent} opacity="0.6" stroke={accent} strokeWidth="0.8" />
               </g>
             );
           })}
+          <rect x="580" y="322" width="300" height="22" rx="11" fill="white" stroke={accent} strokeWidth="1.5" />
+          <rect x="600" y="330" width="100" height="6" rx="3" fill={primary} opacity="0.25" />
+          <circle cx="866" cy="333" r="8" fill={accent} />
+          <path d="M866 338 L866 329 M863 332 L866 328 L869 332" stroke="white" strokeWidth="1.5" strokeLinecap="round" fill="none" />
         </svg>
       );
 
