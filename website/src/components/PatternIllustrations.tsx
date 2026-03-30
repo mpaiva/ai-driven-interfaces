@@ -70,7 +70,7 @@ export function PatternIllustration({ patternNumber }: { patternNumber: number }
           <rect x="204" y="248" width="44" height="16" rx="5" fill="white" stroke={border} strokeWidth="1.5" />
           <rect x="260" y="248" width="44" height="16" rx="5" fill={border} />
           {/* Annotation */}
-          <text x="230" y="314" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="8" fill={muted}>focus returns... where?</text>
+          <text x="230" y="395" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="8" fill={muted}>focus returns... where?</text>
 
           {/* === RIGHT: AI-Driven === */}
           <rect x="560" y="66" width="340" height="280" rx="6" fill="white" stroke={accent} strokeWidth="1" />
@@ -89,7 +89,7 @@ export function PatternIllustration({ patternNumber }: { patternNumber: number }
           <rect x="774" y="218" width="50" height="16" rx="5" fill={accent} />
           {/* Focus annotation */}
           <path d="M730 238 L730 286 L820 304" fill="none" stroke={accent} strokeWidth="1.5" strokeDasharray="4 3" opacity="0.6" />
-          <text x="640" y="278" fontFamily="var(--font-sans)" fontSize="8" fill={accent} opacity="0.8">focus → prompt ↓</text>
+          <text x="730" y="395" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="8" fill={accent} opacity="0.8">focus → prompt ↓</text>
           {/* Prompt bar */}
           <rect x="580" y="322" width="300" height="22" rx="11" fill="white" stroke={accent} strokeWidth="1.5" />
           <rect x="600" y="330" width="100" height="6" rx="3" fill={primary} opacity="0.25" />
@@ -126,7 +126,7 @@ export function PatternIllustration({ patternNumber }: { patternNumber: number }
           <rect x="200" y="220" width="50" height="16" rx="5" fill="white" stroke={border} strokeWidth="1.5" />
           <rect x="262" y="220" width="50" height="16" rx="5" fill={border} />
           {/* Annotation */}
-          <text x="230" y="260" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="8" fill={muted}>Full-page flow — no context behind</text>
+          <text x="230" y="395" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="8" fill={muted}>Full-page flow — no context behind</text>
 
           {/* === RIGHT: Wizard floating over canvas === */}
           <rect x="560" y="66" width="340" height="280" rx="6" fill="white" stroke={accent} strokeWidth="1" />
@@ -153,7 +153,7 @@ export function PatternIllustration({ patternNumber }: { patternNumber: number }
           <rect x="718" y="218" width="50" height="16" rx="5" fill="white" stroke={accent} strokeWidth="1.5" />
           <rect x="780" y="218" width="50" height="16" rx="5" fill={accent} />
           {/* Minimize annotation */}
-          <text x="730" y="290" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="8" fill={accent} opacity="0.6">can minimize to bottom bar</text>
+          <text x="730" y="395" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="8" fill={accent} opacity="0.8">can minimize to bottom bar</text>
           {/* Prompt bar */}
           <rect x="580" y="322" width="300" height="22" rx="11" fill="white" stroke={accent} strokeWidth="1.5" />
           <rect x="600" y="330" width="80" height="6" rx="3" fill={primary} opacity="0.2" />
