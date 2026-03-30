@@ -98,22 +98,67 @@ export function PatternIllustration({ patternNumber }: { patternNumber: number }
         </svg>
       );
 
-    /* 2 — Multi-Step Wizard: three numbered circles with connecting lines */
+    /* 2 — Multi-Step Wizard: full-page flow vs floating over canvas */
     case 2:
       return (
         <svg {...svgProps}>
-          {[0, 1, 2].map(i => {
-            const cx = 80 + i * 80;
-            const isActive = i === 1;
-            const isDone = i === 0;
-            return (
-              <g key={i}>
-                {i < 2 && <line x1={cx + 16} y1="50" x2={cx + 64} y2="50" stroke={isDone ? accent : border} strokeWidth="2" />}
-                <circle cx={cx} cy="50" r="16" fill={isDone || isActive ? accent : surfAlt} opacity={isDone || isActive ? 0.2 : 1} stroke={isDone || isActive ? accent : border} strokeWidth="1.5" />
-                <text x={cx} y="55" textAnchor="middle" fontSize="12" fill={isDone || isActive ? accent : muted} fontWeight="600">{i + 1}</text>
-              </g>
-            );
-          })}
+          {/* Panel backgrounds */}
+          <rect x="20" y="20" width="420" height="360" rx="10" fill={surfAlt} stroke={border} strokeWidth="1.5" />
+          <rect x="520" y="20" width="420" height="360" rx="10" fill={surfAlt} stroke={accent} strokeWidth="1.5" />
+          <text x="230" y="46" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="11" fontWeight="700" fill={primary}>Today</text>
+          <text x="730" y="46" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="11" fontWeight="700" fill={accent}>New</text>
+          <text x="480" y="204" textAnchor="middle" fontSize="18" fill={muted}>→</text>
+
+          {/* === LEFT: Full-page wizard === */}
+          <rect x="60" y="66" width="340" height="280" rx="6" fill="white" stroke={border} strokeWidth="1.5" />
+          {/* Step indicators */}
+          {[0,1,2].map(i => (
+            <g key={i}>
+              {i < 2 && <line x1={138 + i * 70} y1="96" x2={178 + i * 70} y2="96" stroke={i === 0 ? border : border} strokeWidth="1" opacity="0.4" />}
+              <circle cx={120 + i * 70} cy="96" r="14" fill={i === 0 ? border : surfAlt} opacity={i === 0 ? 0.3 : 1} stroke={border} strokeWidth="1.5" />
+            </g>
+          ))}
+          {/* Form fields taking over entire page */}
+          <rect x="100" y="130" width="220" height="14" rx="3" fill={surfAlt} stroke={border} strokeWidth="1" />
+          <rect x="100" y="158" width="220" height="14" rx="3" fill={surfAlt} stroke={border} strokeWidth="1" />
+          <rect x="100" y="186" width="220" height="14" rx="3" fill={surfAlt} stroke={border} strokeWidth="1" />
+          {/* Buttons */}
+          <rect x="200" y="220" width="50" height="16" rx="5" fill="white" stroke={border} strokeWidth="1.5" />
+          <rect x="262" y="220" width="50" height="16" rx="5" fill={border} />
+          {/* Annotation */}
+          <text x="230" y="300" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="8" fill={muted}>Full-page flow — no context behind</text>
+
+          {/* === RIGHT: Wizard floating over canvas === */}
+          <rect x="560" y="66" width="340" height="280" rx="6" fill="white" stroke={accent} strokeWidth="1" />
+          {/* Canvas content visible behind */}
+          <rect x="580" y="80" width="120" height="5" rx="2" fill={accent} opacity="0.08" />
+          <rect x="580" y="92" width="200" height="4" rx="2" fill={accent} opacity="0.05" />
+          <rect x="580" y="104" width="160" height="4" rx="2" fill={accent} opacity="0.04" />
+          {/* Floating wizard modal */}
+          <rect x="610" y="88" width="240" height="180" rx="8" fill="white" stroke={accent} strokeWidth="2" />
+          {/* Title bar */}
+          <rect x="634" y="106" width="80" height="7" rx="2" fill={accent} opacity="0.5" />
+          <line x1="634" y1="122" x2="826" y2="122" stroke={accent} strokeWidth="0.8" />
+          {/* Step indicators */}
+          {[0,1,2].map(i => (
+            <g key={i}>
+              {i < 2 && <line x1={688 + i * 50} y1="140" x2={708 + i * 50} y2="140" stroke={accent} strokeWidth="1" opacity="0.3" />}
+              <circle cx={676 + i * 50} cy="140" r="10" fill={i === 0 ? accent : 'none'} opacity={i === 0 ? 0.3 : 1} stroke={accent} strokeWidth="1.2" />
+            </g>
+          ))}
+          {/* Form fields */}
+          <rect x="634" y="162" width="192" height="14" rx="3" fill={surfAlt} stroke={accent} strokeWidth="1" />
+          <rect x="634" y="188" width="192" height="14" rx="3" fill={surfAlt} stroke={accent} strokeWidth="1" />
+          {/* Buttons */}
+          <rect x="718" y="218" width="50" height="16" rx="5" fill="white" stroke={accent} strokeWidth="1.5" />
+          <rect x="780" y="218" width="50" height="16" rx="5" fill={accent} />
+          {/* Minimize annotation */}
+          <text x="730" y="256" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="7" fill={accent} opacity="0.6">can minimize to bottom bar</text>
+          {/* Prompt bar */}
+          <rect x="580" y="322" width="300" height="22" rx="11" fill="white" stroke={accent} strokeWidth="1.5" />
+          <rect x="600" y="330" width="80" height="6" rx="3" fill={primary} opacity="0.2" />
+          <circle cx="866" cy="333" r="8" fill={accent} />
+          <path d="M866 338 L866 329 M863 332 L866 328 L869 332" stroke="white" strokeWidth="1.5" strokeLinecap="round" fill="none" />
         </svg>
       );
 
