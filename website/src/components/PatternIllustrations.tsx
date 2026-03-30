@@ -164,20 +164,88 @@ export function PatternIllustration({ patternNumber }: { patternNumber: number }
     case 3:
       return (
         <svg {...svgProps}>
-          {divider}{labels}
-          {/* Left: plain rows */}
-          {[0, 1, 2, 3].map(i => (
-            <rect key={i} x="16" y={22 + i * 16} width="120" height="12" rx="2" fill={surfAlt} stroke={border} strokeWidth="0.5" />
-          ))}
-          {/* Right: filtered — some rows highlighted */}
-          {[0, 1, 2, 3].map(i => (
-            <rect key={i} x="176" y={22 + i * 16} width="120" height="12" rx="2"
-              fill={i === 1 || i === 3 ? accent : surfAlt}
-              opacity={i === 1 || i === 3 ? 0.2 : 1}
-              stroke={i === 1 || i === 3 ? accent : border}
-              strokeWidth={i === 1 || i === 3 ? '1' : '0.5'}
-            />
-          ))}
+          {/* Panel backgrounds */}
+          <rect x="20" y="20" width="420" height="360" rx="10" fill={surfAlt} stroke={border} strokeWidth="1.5" />
+          <rect x="520" y="20" width="420" height="360" rx="10" fill={surfAlt} stroke={accent} strokeWidth="1.5" />
+          {/* Labels */}
+          <text x="230" y="46" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="11" fontWeight="700" fill={primary}>Today</text>
+          <text x="730" y="46" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="11" fontWeight="700" fill={accent}>New</text>
+          {/* Arrow */}
+          <text x="480" y="204" textAnchor="middle" fontSize="18" fill={muted}>→</text>
+
+          {/* === LEFT: Traditional page with full unfiltered table === */}
+          <rect x="60" y="66" width="340" height="280" rx="6" fill="white" stroke={border} strokeWidth="1.5" />
+          {/* Header bar */}
+          <rect x="60" y="66" width="340" height="22" rx="6" fill={surfAlt} stroke={border} strokeWidth="1" />
+          <rect x="72" y="74" width="30" height="6" rx="2" fill={border} />
+          {/* Nav bar */}
+          <rect x="60" y="90" width="340" height="16" fill={surfAlt} stroke={border} strokeWidth="1" />
+          <rect x="80" y="94" width="24" height="6" rx="2" fill={border} opacity="0.5" />
+          <rect x="116" y="94" width="20" height="6" rx="2" fill={border} opacity="0.5" />
+          <rect x="148" y="94" width="28" height="6" rx="2" fill={border} opacity="0.5" />
+          {/* Page title */}
+          <rect x="80" y="118" width="70" height="6" rx="2" fill={primary} opacity="0.5" />
+          {/* Table header row */}
+          <rect x="80" y="134" width="300" height="14" rx="2" fill={surfAlt} stroke={border} strokeWidth="0.8" />
+          <rect x="90" y="139" width="50" height="4" rx="1" fill={border} opacity="0.6" />
+          <rect x="200" y="139" width="60" height="4" rx="1" fill={border} opacity="0.6" />
+          <rect x="310" y="139" width="44" height="4" rx="1" fill={border} opacity="0.6" />
+          {/* Table data rows — many rows, unfiltered */}
+          <rect x="80" y="152" width="300" height="16" rx="0" fill="white" stroke={border} strokeWidth="0.5" />
+          <rect x="90" y="158" width="50" height="4" rx="1" fill={border} opacity="0.2" />
+          <rect x="200" y="158" width="60" height="4" rx="1" fill={border} opacity="0.2" />
+          <rect x="310" y="158" width="44" height="4" rx="1" fill={border} opacity="0.2" />
+
+          <rect x="80" y="170" width="300" height="16" rx="0" fill={surfAlt} stroke={border} strokeWidth="0.5" />
+          <rect x="90" y="176" width="44" height="4" rx="1" fill={border} opacity="0.2" />
+          <rect x="200" y="176" width="52" height="4" rx="1" fill={border} opacity="0.2" />
+          <rect x="310" y="176" width="38" height="4" rx="1" fill={border} opacity="0.2" />
+
+          <rect x="80" y="188" width="300" height="16" rx="0" fill="white" stroke={border} strokeWidth="0.5" />
+          <rect x="90" y="194" width="56" height="4" rx="1" fill={border} opacity="0.2" />
+          <rect x="200" y="194" width="46" height="4" rx="1" fill={border} opacity="0.2" />
+          <rect x="310" y="194" width="42" height="4" rx="1" fill={border} opacity="0.2" />
+
+          <rect x="80" y="206" width="300" height="16" rx="0" fill={surfAlt} stroke={border} strokeWidth="0.5" />
+          <rect x="90" y="212" width="48" height="4" rx="1" fill={border} opacity="0.2" />
+          <rect x="200" y="212" width="58" height="4" rx="1" fill={border} opacity="0.2" />
+          <rect x="310" y="212" width="36" height="4" rx="1" fill={border} opacity="0.2" />
+
+          <rect x="80" y="224" width="300" height="16" rx="0" fill="white" stroke={border} strokeWidth="0.5" />
+          <rect x="90" y="230" width="40" height="4" rx="1" fill={border} opacity="0.15" />
+          <rect x="200" y="230" width="50" height="4" rx="1" fill={border} opacity="0.15" />
+          <rect x="310" y="230" width="40" height="4" rx="1" fill={border} opacity="0.15" />
+
+          {/* === RIGHT: AI canvas with pre-filtered compact table === */}
+          <rect x="560" y="66" width="340" height="280" rx="6" fill="white" stroke={accent} strokeWidth="1" />
+          {/* Filter badge */}
+          <rect x="580" y="82" width="64" height="16" rx="8" fill={accent} opacity="0.15" stroke={accent} strokeWidth="1" />
+          <rect x="590" y="88" width="44" height="4" rx="2" fill={accent} opacity="0.6" />
+          {/* Compact table header */}
+          <rect x="580" y="112" width="300" height="16" rx="2" fill={surfAlt} stroke={accent} strokeWidth="0.8" />
+          <rect x="592" y="118" width="50" height="4" rx="1" fill={accent} opacity="0.6" />
+          <rect x="700" y="118" width="60" height="4" rx="1" fill={accent} opacity="0.6" />
+          <rect x="810" y="118" width="44" height="4" rx="1" fill={accent} opacity="0.6" />
+          {/* Row 1 */}
+          <rect x="580" y="130" width="300" height="20" rx="0" fill="white" stroke={accent} strokeWidth="0.5" />
+          <rect x="592" y="138" width="44" height="4" rx="1" fill={accent} opacity="0.25" />
+          <rect x="700" y="138" width="52" height="4" rx="1" fill={accent} opacity="0.25" />
+          <rect x="810" y="138" width="38" height="4" rx="1" fill={accent} opacity="0.25" />
+          {/* Row 2 */}
+          <rect x="580" y="152" width="300" height="20" rx="0" fill={surfAlt} stroke={accent} strokeWidth="0.5" />
+          <rect x="592" y="160" width="50" height="4" rx="1" fill={accent} opacity="0.25" />
+          <rect x="700" y="160" width="46" height="4" rx="1" fill={accent} opacity="0.25" />
+          <rect x="810" y="160" width="42" height="4" rx="1" fill={accent} opacity="0.25" />
+          {/* Row 3 */}
+          <rect x="580" y="174" width="300" height="20" rx="0" fill="white" stroke={accent} strokeWidth="0.5" />
+          <rect x="592" y="182" width="38" height="4" rx="1" fill={accent} opacity="0.25" />
+          <rect x="700" y="182" width="56" height="4" rx="1" fill={accent} opacity="0.25" />
+          <rect x="810" y="182" width="36" height="4" rx="1" fill={accent} opacity="0.25" />
+          {/* Prompt bar */}
+          <rect x="580" y="322" width="300" height="22" rx="11" fill="white" stroke={accent} strokeWidth="1.5" />
+          <rect x="600" y="330" width="100" height="6" rx="3" fill={primary} opacity="0.25" />
+          <circle cx="866" cy="333" r="8" fill={accent} />
+          <path d="M866 338 L866 329 M863 332 L866 328 L869 332" stroke="white" strokeWidth="1.5" strokeLinecap="round" fill="none" />
         </svg>
       );
 
