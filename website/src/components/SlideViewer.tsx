@@ -1852,6 +1852,13 @@ function SlideIllustration({ order }: { order: number }) {
         <path d="M76 267 Q76 271 80 271 Q84 271 84 267" fill="none" stroke="white" stroke-width="1" />
       </svg>
     ),
+    41: () => (
+      // Closing — tagline from the prototype blank slate
+      <svg viewBox="0 0 480 380" class="w-full" aria-hidden="true">
+        <text x="240" y="170" text-anchor="middle" fill={F.text} font-size="22" font-family="var(--font-sans)" font-weight="700">What do you need today?</text>
+        <text x="240" y="200" text-anchor="middle" fill={F.muted} font-size="11" font-family="var(--font-sans)">Ask anything or start with one of these</text>
+      </svg>
+    ),
   };
 
   // Default illustration for slides without a custom one
