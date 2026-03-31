@@ -1,3 +1,32 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+.astro/
+
+# Environment
 .env
+.env.*
+
+# OS files
 .DS_Store
+Thumbs.db
+
+# Editor configs
+.idea/
+.vscode/
+*.swp
+*~
+
+# Internal tooling (Claude Code, session logs, plans, reports)
+.claude/
+**/.plans/
+**/.reports/
+**/.about/
+
+# Netlify
+.netlify/
+
+# Backup files
 *.bak
