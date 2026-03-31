@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-AI Interface Prototype — a working proof-of-concept for an AI-driven interface paradigm from a UX dissertation by Marcelo Paiva (ClearCo). The core thesis: AI enables a bottom-up, intent-driven layout model where the UI builds itself in response to user prompts, replacing traditional header/nav/main/footer with semantic regions.
+AI Interface Prototype — a working proof-of-concept for an AI-driven interface paradigm from a UX dissertation by Marcelo Paiva, Naomi Durman, and Badredine Aniba. The core thesis: AI enables a bottom-up, intent-driven layout model where the UI builds itself in response to user prompts, replacing traditional header/nav/main/footer with semantic regions.
 
 ## Repository Structure
 
@@ -87,5 +87,5 @@ Design file: https://www.figma.com/design/Ssddg83FlaQUKgF5OxYHEz/AI-drive-interf
 
 ## Author
 
-Marcelo Paiva — Head of UX and Accessibility, ClearCo
+Marcelo Paiva, Naomi Durman, and Badredine Aniba
 Dissertation: "Rethinking the Web Interface for the Age of AI"

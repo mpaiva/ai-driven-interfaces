@@ -2,7 +2,7 @@
 
 A UX dissertation proposing a bottom-up, intent-driven layout model where AI builds the interface in response to the user — replacing the 30-year-old header/nav/main/footer paradigm.
 
-**Authors:** Marcelo Paiva, Naomi Durman, and Badredine Aniba — ClearCo
+**Authors:** Marcelo Paiva, Naomi Durman, and Badredine Aniba
 
 ---
 
@@ -84,7 +84,6 @@ You are free to share and adapt this material with appropriate credit.
   author    = {Paiva, Marcelo and Durman, Naomi and Aniba, Badredine},
   year      = {2025},
   type      = {UX Dissertation},
-  institution = {ClearCo},
   url       = {https://ai-interface-thesis.netlify.app}
 }
 ```
