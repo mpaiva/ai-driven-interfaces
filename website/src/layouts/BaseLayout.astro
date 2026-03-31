@@ -7,7 +7,7 @@ interface Props {
   description?: string;
 }
 
-const { title, description = 'Rethinking the Web Interface for the Age of AI — a UX dissertation by Marcelo Paiva' } = Astro.props;
+const { title, description = 'Rethinking the Web Interface for the Age of AI — a UX dissertation by Marcelo Paiva, Naomi Durman, and Badredine Aniba' } = Astro.props;
 const siteTitle = 'AI Interface Thesis';
 const fullTitle = title === siteTitle ? title : `${title} — ${siteTitle}`;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
@@ -20,7 +20,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
     <meta name="description" content={description} />
-    <meta name="author" content="Marcelo Paiva" />
+    <meta name="author" content="Marcelo Paiva, Naomi Durman, Badredine Aniba" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="article" />
